@@ -238,7 +238,7 @@ public static class CourseFileEndpoints
         {
             fileId = f.FileId,
             fileName = f.FileName,
-            uploadedAt = f.UploadedAt
+            uploadedAt = DateTime.SpecifyKind(f.UploadedAt, DateTimeKind.Utc)
         }).ToList();
 
         return Results.Ok(new { files });

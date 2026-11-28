@@ -55,12 +55,12 @@ public class AdminModerationService
                 ReportId = report.ReportId,
                 Reason = report.Reason,
                 Status = report.Status.ToString(),
-                CreatedAt = report.CreatedAt,
+                CreatedAt = DateTime.SpecifyKind(report.CreatedAt, DateTimeKind.Utc),
                 Message = new AdminReportMessageResponse
                 {
                     MessageId = report.MessageId,
                     Content = report.MessageContent,
-                    SentAt = report.MessageSentAt
+                    SentAt = DateTime.SpecifyKind(report.MessageSentAt, DateTimeKind.Utc)
                 },
                 ReportedBy = new AdminReportStudentResponse
                 {
@@ -104,12 +104,12 @@ public class AdminModerationService
             ReportId = report.ReportId,
             Reason = report.Reason,
             Status = report.Status.ToString(),
-            CreatedAt = report.CreatedAt,
+            CreatedAt = DateTime.SpecifyKind(report.CreatedAt, DateTimeKind.Utc),
             Message = new AdminReportDetailMessageResponse
             {
                 MessageId = report.MessageId,
                 Content = report.MessageContent,
-                SentAt = report.MessageSentAt,
+                SentAt = DateTime.SpecifyKind(report.MessageSentAt, DateTimeKind.Utc),
                 Sender = new AdminReportStudentResponse
                 {
                     StudentId = report.SenderId,
