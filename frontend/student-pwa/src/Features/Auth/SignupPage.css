@@ -30,7 +30,6 @@ body:has(.zumrah-signup) {
   color-scheme: light;
   background: var(--color-background);
   color: var(--color-neutral-900);
-  font-family: Alexandria, Tahoma, Arial, sans-serif;
   text-align: start;
 }
 

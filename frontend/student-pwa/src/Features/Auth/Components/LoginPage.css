@@ -1,5 +1,5 @@
 /* Zumrah Login Page */
-/* Original design colours and Alexandria typography */
+/* Original design colours and layout */
 
 /* Prevent Vite default styles from changing the layout */
 body:has(.zumrah-login) {
@@ -28,7 +28,6 @@ body:has(.zumrah-login) {
   color-scheme: light;
   color: var(--color-neutral-900);
   background: var(--color-background);
-  font-family: Alexandria, Tahoma, Arial, sans-serif;
   text-align: start;
 }
 

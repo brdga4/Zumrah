@@ -24,6 +24,7 @@
   /* Shared soft purple surface */
   --color-primary-light: #EFEAFD;
 
+  /* Shared font stack for both apps. */
   --sans: 'Alexandria', Tahoma, Arial, sans-serif;
   --heading: var(--sans);
 

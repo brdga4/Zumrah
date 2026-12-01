@@ -36,7 +36,6 @@ body:has(.zumrah-home) {
   direction: rtl;
   color: var(--color-neutral-900);
   background: transparent;
-  font-family: 'Alexandria', sans-serif;
   text-align: right;
 }
 
