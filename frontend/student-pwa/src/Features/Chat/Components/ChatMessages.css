@@ -46,6 +46,13 @@
   text-align: right;
 }
 
+@media (max-width: 640px) {
+  .chat-composer > input {
+    /* Prevent iOS Safari from zooming when the input receives focus. */
+    font-size: 16px;
+  }
+}
+
 .chat-composer > input:focus-visible {
   border-radius: 14px;
   outline: 2px solid var(--color-primary);
