@@ -136,59 +136,13 @@ body:has(.zumrah-login) {
   margin: 0 0 38px;
 }
 
-/* Form fields */
-.zumrah-login .signup-field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
+/* Shared fields keep their login spacing and inherited line height. */
+.zumrah-login .zumrah-field {
   margin-bottom: 20px;
 }
 
-.zumrah-login .signup-field label {
-  color: var(--color-neutral-900);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.zumrah-login .signup-field input {
-  height: 49px;
-  width: 100%;
-  min-width: 0;
-  padding: 0 14px;
-  border: 1px solid var(--color-neutral-200);
-  border-radius: 11px;
-  color: var(--color-neutral-900);
-  background: var(--color-white);
-  outline: none;
-  font: inherit;
-  font-size: 12px;
-}
-
-.zumrah-login .signup-field input::placeholder {
-  color: #9B9DAA;
-}
-
-.zumrah-login .signup-field input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px #6847E817;
-}
-
-.zumrah-login .field-error {
-  display: block;
-  color: var(--color-error);
-  font-size: 11px;
-  line-height: 1.8;
-  margin-top: 1px;
-}
-
-.zumrah-login .field-error:empty {
-  display: none;
-}
-
-.zumrah-login .signup-field input[aria-invalid='true'] {
-  border-color: var(--color-error);
-  box-shadow: 0 0 0 2px #C52C4518;
+.zumrah-login .zumrah-field > input {
+  line-height: inherit;
 }
 
 /* Login-specific button layout, border, and focus styling. */
@@ -202,19 +156,6 @@ body:has(.zumrah-login) {
 
 .zumrah-login .login-card .zumrah-button:focus-visible {
   outline: 3px solid #B9ACFF;
-}
-
-.zumrah-login .message {
-  min-height: 25px;
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--color-primary-dark);
-  margin-top: 12px;
-  text-align: center;
-}
-
-.zumrah-login .message:empty {
-  display: none;
 }
 
 /* Create account link */
@@ -246,13 +187,6 @@ body:has(.zumrah-login) {
   border-radius: 3px;
 }
 
-.zumrah-login .login-bottom {
-  color: #A0A0AD;
-  font-size: 11px;
-  margin-top: 80px;
-  text-align: center;
-}
-
 /* Responsive mobile layout */
 @media (max-width: 800px) {
   .zumrah-login {
@@ -279,10 +213,6 @@ body:has(.zumrah-login) {
 
   .zumrah-login .login-panel {
     padding: 50px 22px 30px;
-  }
-
-  .zumrah-login .login-bottom {
-    margin-top: 45px;
   }
 }
 
