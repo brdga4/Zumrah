@@ -1,34 +1,17 @@
-import { API_BASE_URL } from '../../config';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from '../../Components/Button';
 import InputField from '../../Components/InputField';
 import SelectField from '../../Components/SelectField';
+import { API_BASE_URL } from '../../config';
+import {
+  INVALID_EMAIL_MESSAGE,
+  signupEmailError,
+  UNIVERSITY_EMAIL_PLACEHOLDER,
+  universityForEmail,
+} from './Components/authValidation';
+import './authForm.css';
 import './SignupPage.css';
-import { useNavigate } from 'react-router-dom';
-// Demo university data. Replace with backend data later.
-const universities = {
-  'ksu.edu.sa': 'جامعة الملك سعود',
-  'kku.edu.sa': 'جامعة الملك خالد',
-};
-
-
-
-// Identify the university from the email domain.
-function universityForEmail(email) {
-  const address = email.trim().toLowerCase();
-
-  if (!/^[^\s@]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(address)) {
-    return '';
-  }
-
-  const domain = address.split('@')[1];
-
-  const knownDomain = Object.keys(universities).find(
-    (item) => domain === item || domain.endsWith(`.${item}`)
-  );
-
-  return knownDomain ? universities[knownDomain] : '';
-}
 
 // Validate each signup field.
 function getFieldError(field, values) {
@@ -43,16 +26,7 @@ function getFieldError(field, values) {
       return '';
 
     case 'universityEmail':
-      if (!value.trim()) {
-        return 'يرجى إدخال البريد الإلكتروني الجامعي';
-      }
-      if (!/^[^\s@]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value.trim())) {
-        return 'صيغة البريد الإلكتروني غير صحيحة';
-      }
-      if (!value.trim().toLowerCase().endsWith('@student.ksu.edu.sa')) {
-        return 'يجب أن ينتهي بريد الطالب الجامعي  بـ @student.ksu.edu.sa';
-      }
-      return '';
+      return signupEmailError(value);
 
     case 'password':
       if (!value) return 'يرجى إدخال كلمة المرور';
@@ -85,7 +59,7 @@ function getFieldError(field, values) {
 
 export default function SignupPage() {
   const navigate = useNavigate();
-  
+
   const [values, setValues] = useState({
     fullName: '',
     universityEmail: '',
@@ -98,7 +72,7 @@ export default function SignupPage() {
   const [collegeData, setCollegeData] = useState([]);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
-  
+
   // Fetch colleges and majors from the backend.
   useEffect(() => {
     async function fetchColleges() {
@@ -119,14 +93,8 @@ export default function SignupPage() {
     fetchColleges();
   }, []);
 
-
   const university = universityForEmail(values.universityEmail);
-  
-const colleges = collegeData;
-
-const majors =
-  colleges.find((college) => college.collegeId === values.college)?.majors || [];
-
+  const majors = collegeData.find((college) => college.collegeId === values.college)?.majors || [];
 
   // Update input values and reset dependent fields.
   function handleChange(event) {
@@ -137,24 +105,27 @@ const majors =
 
       if (name === 'universityEmail') {
         updated.college = '';
-        updated.major = '';
       }
 
-      if (name === 'college') {
+      if (name === 'universityEmail' || name === 'college') {
         updated.major = '';
       }
 
       return updated;
     });
 
-    setErrors((previous) => ({
-      ...previous,
-      [name]: '',
-      ...(name === 'universityEmail'
-        ? { college: '', major: '' }
-        : {}),
-      ...(name === 'college' ? { major: '' } : {}),
-    }));
+    setErrors((previous) => {
+      const updated = { ...previous, [name]: '' };
+      // Recheck the email during edits only when an error is already visible.
+      if (name === 'universityEmail') {
+        updated.universityEmail = previous.universityEmail ? signupEmailError(value) : '';
+        updated.college = '';
+      }
+      if (name === 'universityEmail' || name === 'college') {
+        updated.major = '';
+      }
+      return updated;
+    });
 
     setMessage('');
   }
@@ -170,20 +141,12 @@ const majors =
     }));
   }
 
-  // Validate the whole form before backend integration.
   async function handleSubmit(event) {
     event.preventDefault();
+    const form = event.currentTarget;
     setMessage('');
 
-    const fields = [
-      'fullName',
-      'universityEmail',
-      'password',
-      'confirmPassword',
-      'college',
-      'major',
-    ];
-
+    const fields = Object.keys(values);
     const nextErrors = {};
 
     fields.forEach((field) => {
@@ -195,49 +158,43 @@ const majors =
     const firstInvalid = fields.find((field) => nextErrors[field]);
 
     if (firstInvalid) {
-      event.currentTarget.elements.namedItem(firstInvalid)?.focus();
+      form.elements.namedItem(firstInvalid)?.focus();
       return;
     }
 
-    
-try {
-  // Send registration data to the backend.
-  const response = await fetch(`${API_BASE_URL}/api/auth/student/register`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      name: values.fullName.trim(),
-      universityEmail: values.universityEmail.trim(),
-      password: values.password,
-      majorId: values.major,
-    }),
-  });
+    const universityEmail = values.universityEmail.trim();
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/auth/student/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.fullName.trim(),
+          universityEmail,
+          password: values.password,
+          majorId: values.major,
+        }),
+      });
 
-  if (!response.ok) {
-    setMessage('تعذر إنشاء الحساب تأكد من البيانات وحاول مجددًا');
-    return;
-  }
-  if (!response.ok) {
-  setMessage('تعذر إنشاء الحساب تأكد من البيانات وحاول مجددًا');
-  return;
-}
+      if (!response.ok) {
+        const error = response.status === 400 ? await response.json().catch(() => null) : null;
+        if (error?.code === 'INVALID_EMAIL') {
+          // The response applies to the submitted address, which may have been edited.
+          if (form.elements.namedItem('universityEmail').value.trim() === universityEmail) {
+            setErrors((previous) => ({ ...previous, universityEmail: INVALID_EMAIL_MESSAGE }));
+          }
+        } else {
+          setMessage('تعذر إنشاء الحساب تأكد من البيانات وحاول مجددًا');
+        }
+        return;
+      }
 
-// Save the email for OTP verification.
-sessionStorage.setItem(
-  'pendingSignupEmail',
-  values.universityEmail.trim()
-);
-  navigate('/verify-email');
-
-setMessage('تم إرسال رمز التحقق إلى بريدك الجامعي');
-  setMessage('تم إرسال رمز التحقق إلى بريدك الجامعي');
-} catch (error) {
-  console.error('Registration failed:', error);
-  setMessage('تعذر الاتصال بالخادم حاول مجددًا');
-}
-
+      // The OTP page uses this address to complete verification.
+      sessionStorage.setItem('pendingSignupEmail', universityEmail);
+      navigate('/verify-email');
+    } catch (error) {
+      console.error('Registration failed:', error);
+      setMessage('تعذر الاتصال بالخادم حاول مجددًا');
+    }
   }
 
   return (
@@ -298,7 +255,7 @@ setMessage('تم إرسال رمز التحقق إلى بريدك الجامعي
               inputMode="email"
               autoComplete="email"
               dir="ltr"
-              placeholder="name@student.ksu.edu.sa"
+              placeholder={UNIVERSITY_EMAIL_PLACEHOLDER}
               value={values.universityEmail}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -347,7 +304,7 @@ setMessage('تم إرسال رمز التحقق إلى بريدك الجامعي
                 label="الكلية"
                 placeholder="اختر الكلية"
                 placeholderDisabled={false}
-                options={colleges.map((college) => ({
+                options={collegeData.map((college) => ({
                   value: college.collegeId,
                   label: college.collegeName,
                 }))}
@@ -378,14 +335,10 @@ setMessage('تم إرسال رمز التحقق إلى بريدك الجامعي
 
             {/* Reuse the shared Zumrah button */}
             <div className="signup-action">
-              <Button type="submit">إنشاء الحساب</Button>
+              <Button type="submit" fullWidth>إنشاء الحساب</Button>
             </div>
 
-            <div
-              className="message signup-message"
-              role="status"
-              aria-live="polite"
-            >
+            <div className="zumrah-field-error auth-form-error" role="alert">
               {message}
             </div>
           </form>

@@ -24,6 +24,7 @@
   /* Shared soft purple surface */
   --color-primary-light: #EFEAFD;
 
+  /* Shared font stack for both apps. */
   --sans: 'Alexandria', Tahoma, Arial, sans-serif;
   --heading: var(--sans);
 
@@ -53,6 +54,10 @@ input,
 select,
 textarea {
   font-family: inherit;
+}
+
+input:is(:not([type]), [type='text'], [type='search'], [type='email'], [type='password']) {
+  font-family: 'Alexandria Input', var(--sans);
 }
 
 #root {

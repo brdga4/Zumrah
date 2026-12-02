@@ -32,7 +32,6 @@ body:has(.zumrah-login) {
   color-scheme: light;
   color: var(--ink);
   background: var(--background);
-  font-family: Alexandria, Tahoma, Arial, sans-serif;
   text-align: start;
 }
 
