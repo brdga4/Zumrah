@@ -1,25 +1,12 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Ellipsis, Flag } from "lucide-react";
-
-// Import the report dialog component
 import ReportMessageDialog from "./ReportMessageDialog";
-
 import "./ChatMessageBubble.css";
 
-// Receive the message data and whether it belongs to the current student
 export default function ChatMessageBubble({ message, isOutgoing }) {
-
-  // State: Controls whether the three-dot menu is visible
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  // State: Controls whether the report dialog is visible
   const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
-
-  // State: Tracks successful reports during this component's lifetime
   const [isReported, setIsReported] = useState(false);
-
-  // Ref: Holds a reference to the message actions HTML element
   const menuRef = useRef(null);
 
   // Only allow reporting other students' messages with a valid message ID
@@ -27,96 +14,63 @@ export default function ChatMessageBubble({ message, isOutgoing }) {
 
   // Close the three-dot menu when clicking outside of it
   useEffect(() => {
-
-    // Do not register the event listener if the menu is closed
     if (!isMenuOpen) return;
 
     function handleOutsideClick(event) {
-
-      // Check whether the clicked element is outside the menu container
       if (!menuRef.current?.contains(event.target)) {
         setIsMenuOpen(false);
       }
     }
 
-    // Listen for clicks outside the menu
     document.addEventListener("pointerdown", handleOutsideClick);
 
-    // Remove the listener when the menu closes or component unmounts
     return () => {
       document.removeEventListener("pointerdown", handleOutsideClick);
     };
-
   }, [isMenuOpen]);
 
-  // Render the message bubble and its available actions
   return (
     <>
-      <div
-        className={`chat-message ${isOutgoing ? "outgoing" : "incoming"}`}
-      >
-
-        {/* Show message options only for incoming messages */}
-        {canReport && (
-          <div className="chat-message-actions" ref={menuRef}>
-
-            {/* Button that opens or closes the options menu */}
-            <button
-              type="button"
-              className="chat-message-options-button"
-              aria-label="خيارات الرسالة"
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              <Ellipsis size={18} aria-hidden="true" />
-            </button>
-
-            {/* Render the dropdown only when the menu is open */}
-            {isMenuOpen && (
-              <div className="chat-message-menu" dir="rtl">
-
-                {/* Option to report this specific message */}
-                <button
-                  type="button"
-                  className="chat-message-report-option"
-                  disabled={isReported}
-                  onClick={() => {
-
-                    // Close the dropdown menu
-                    setIsMenuOpen(false);
-
-                    // Open the report dialog
-                    setIsReportDialogOpen(true);
-                  }}
-                >
-
-                  <Flag size={18} strokeWidth={1.8} aria-hidden="true" />
-
-                  {/* Display the report status */}
-                  {isReported
-                    ? "تم الإبلاغ عن الرسالة"
-                    : "الإبلاغ عن الرسالة"}
-
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Original message bubble */}
+      <div className={`chat-message ${isOutgoing ? "outgoing" : "incoming"}`}>
         <div className="chat-bubble">
+          {!isOutgoing && (
+            <div className="chat-bubble-header">
+              <span className="chat-sender">{message.studentName}</span>
+              {canReport && (
+                <div className="chat-message-actions" ref={menuRef}>
+                  <button
+                    type="button"
+                    className="chat-message-options-button"
+                    aria-label="خيارات الرسالة"
+                    aria-expanded={isMenuOpen}
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  >
+                    <Ellipsis size={18} aria-hidden="true" />
+                  </button>
 
-          {/* Name of the student who sent the message */}
-          <span className="chat-sender">
-            {message.studentName}
-          </span>
+                  {isMenuOpen && (
+                    <div className="chat-message-menu">
+                      <button
+                        type="button"
+                        className="chat-message-report-option"
+                        disabled={isReported}
+                        onClick={() => {
+                          setIsMenuOpen(false);
+                          setIsReportDialogOpen(true);
+                        }}
+                      >
+                        <Flag size={18} strokeWidth={1.8} aria-hidden="true" />
+                        {isReported ? "تم الإبلاغ عن الرسالة" : "الإبلاغ عن الرسالة"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
-          {/* Message text */}
-          <p className="chat-text">
-            {message.content}
-          </p>
+          <p className="chat-text" dir="auto">{message.content}</p>
 
-          {/* Show the timestamp only when sentAt exists */}
           {message.sentAt && (
             <time className="chat-time" dateTime={message.sentAt}>
               {new Date(message.sentAt).toLocaleTimeString("en-US", {
@@ -129,10 +83,8 @@ export default function ChatMessageBubble({ message, isOutgoing }) {
         </div>
       </div>
 
-      {/* Render the report dialog for the selected message */}
       {isReportDialogOpen && (
         <ReportMessageDialog
-
           message={message}
           onClose={() => setIsReportDialogOpen(false)}
           onReported={() => setIsReported(true)}
@@ -141,4 +93,3 @@ export default function ChatMessageBubble({ message, isOutgoing }) {
     </>
   );
 }
-
