@@ -1,2 +1,14 @@
 /* Load Alexandria once for both apps. */
 @import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap');
+
+/* Reuse the Arabic font file and give native text inputs room to render the dots below ي. */
+@font-face {
+  font-family: 'Alexandria Input';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2') format('woff2');
+  descent-override: 55%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC,
+    U+102E0-102FB, U+10E60-10E7E, U+10EC0-10EFF, U+1EE00-1EEFF;
+}

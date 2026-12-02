@@ -22,7 +22,6 @@
   color: var(--color-neutral-900);
   background: var(--color-white);
   outline: none;
-  font-family: inherit;
   font-size: 12px;
   font-weight: 400;
 }

@@ -56,6 +56,10 @@ textarea {
   font-family: inherit;
 }
 
+input:is(:not([type]), [type='text'], [type='search'], [type='email'], [type='password']) {
+  font-family: 'Alexandria Input', var(--sans);
+}
+
 #root {
   width: 100%;
   min-height: 100svh;
