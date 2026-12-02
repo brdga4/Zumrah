@@ -28,7 +28,7 @@ export default function UploadFileDialog({ courseId, courseName, onClose, onUplo
 
     if (selectedFile.size > 10 * 1024 * 1024) {
       setFile(null);
-      setError("حجم الملف يجب ألا يتجاوز 10 ميبيبايت");
+      setError("الحد الأقصى لحجم الملف 10 ميغابايت");
       return;
     }
 

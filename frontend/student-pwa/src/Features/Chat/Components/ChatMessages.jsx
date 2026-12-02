@@ -8,7 +8,8 @@ import "./ChatMessages.css";
 import ChatMessageBubble from "./ChatMessageBubble";
 
 import { createChatConnection } from "../chatConnection";
-//------------------------------------------------------------------------------------------------------------------------------------------------------
+
+const MAX_MESSAGE_LENGTH = 2000;
 
 // Fetch and display messages for the selected chat room
 export default function ChatMessages({ roomId, studentId }) {
@@ -44,6 +45,8 @@ export default function ChatMessages({ roomId, studentId }) {
 const olderRequestRef = useRef(null);
   // State for the message input
   const [messageText, setMessageText] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const pendingSendRef = useRef(null);
 
   //------------------------------------------------------------------------------------------------------------------------------------------------------ 
   useEffect(() => {
@@ -183,8 +186,17 @@ useEffect(() => {
 
   connection.on("MessageRemoved", handleMessageRemoved);
 
+  function handleMessageRejected() {
+    const pendingSend = pendingSendRef.current;
+    if (!cancelled && pendingSend?.connection === connection) {
+      pendingSend.rejected = true;
+    }
+  }
+
+  connection.on("MessageRejected", handleMessageRejected);
+
   // Receive new messages from the backend
-  connection.on("ReceiveMessage", (message) => {
+  function handleReceiveMessage(message) {
     if (cancelled || String(message.chatRoomId).toLowerCase() !== activeRoomId) return;
 
     const id = String(message.messageId).toLowerCase();
@@ -202,7 +214,9 @@ useEffect(() => {
       }
       return [...previous, message];
     });
-  });
+  }
+
+  connection.on("ReceiveMessage", handleReceiveMessage);
 
   // Rejoin the room after reconnecting
   connection.onreconnected(() => {
@@ -221,6 +235,7 @@ useEffect(() => {
       }
 
       await connection.invoke("JoinRoom", roomId);
+      if (cancelled) return;
       connectionRef.current = connection;
       console.log("SignalR joined room:", roomId);
     } catch (error) {
@@ -233,7 +248,14 @@ useEffect(() => {
   // Disconnect when leaving the room
   return () => {
     cancelled = true;
+    if (connectionRef.current === connection) {
+      connectionRef.current = null;
+      pendingSendRef.current = null;
+      setIsSending(false);
+    }
     connection.off("MessageRemoved", handleMessageRemoved);
+    connection.off("MessageRejected", handleMessageRejected);
+    connection.off("ReceiveMessage", handleReceiveMessage);
     connection.stop();
   };
 }, [roomId]);
@@ -264,21 +286,38 @@ useEffect(() => {
   if (loading) return <LoadingIndicator label="جارٍ تحميل الرسائل" />;
   //--------------------------------------------------------------------------------------------------------------------------------
 
+  const content = messageText.trim();
+  const canSend = content.length > 0 && content.length <= MAX_MESSAGE_LENGTH;
+
   async function handleSendMessage() {
-    if (!messageText.trim() || !connectionRef.current) return;
+    if (!canSend || pendingSendRef.current) return;
+
+    const connection = connectionRef.current;
+    if (!connection) return;
+
+    // The rejection event has no request ID, so only one send can be pending.
+    const pendingSend = { connection, rejected: false, draftChanged: false };
+    pendingSendRef.current = pendingSend;
+    setIsSending(true);
 
     try {
-      await connectionRef.current.invoke(
-      "SendMessage",
-      roomId,
-      messageText.trim()
-    );
+      await connection.invoke("SendMessage", roomId, content);
+      if (pendingSendRef.current !== pendingSend) return;
 
-    setMessageText("");
-  } catch (error) {
-    console.error("Failed to send message:", error);
+      // The hub sends MessageRejected to this connection before completing a rejected send.
+      if (!pendingSend.rejected && !pendingSend.draftChanged) {
+        setMessageText("");
+      }
+    } catch (error) {
+      if (pendingSendRef.current !== pendingSend) return;
+      console.error("Failed to send message:", error);
+    } finally {
+      if (pendingSendRef.current === pendingSend) {
+        pendingSendRef.current = null;
+        setIsSending(false);
+      }
+    }
   }
-}
 
   //--------------------------------------------------------------------------------------------------------------------------------
   return (
@@ -309,8 +348,13 @@ useEffect(() => {
           type="text"
           placeholder="اكتب رسالتك..."
           aria-label="نص الرسالة"
+          maxLength={MAX_MESSAGE_LENGTH}
           value={messageText}
-          onChange={(event) => setMessageText(event.target.value)}
+          onChange={(event) => {
+            const pendingSend = pendingSendRef.current;
+            if (pendingSend) pendingSend.draftChanged = true;
+            setMessageText(event.target.value);
+          }}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
               event.preventDefault();
@@ -321,7 +365,7 @@ useEffect(() => {
         <button
           type="button"
           onClick={handleSendMessage}
-          disabled={!messageText.trim()}
+          disabled={!canSend || isSending}
           aria-label="إرسال الرسالة"
         >
           <Send size={22} aria-hidden="true" />

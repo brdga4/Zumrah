@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Avatar from "../../Components/Avatar";
 import Button from "../../Components/Button";
 import Card from "../../Components/Card";
+import ConfirmDialog from "../../Components/ConfirmDialog";
 import Heading from "../../Components/Heading";
 import InputField from "../../Components/InputField";
 import LoadingIndicator from "../../Components/LoadingIndicator";
@@ -39,6 +40,7 @@ export default function ProfilePage() {
   // Track loading and saving operations
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isMajorConfirmationOpen, setIsMajorConfirmationOpen] = useState(false);
 
   // Store success or error feedback
   const [feedback, setFeedback] = useState(null);
@@ -129,11 +131,11 @@ export default function ProfilePage() {
   // 3. SAVE PROFILE CHANGES
   // ---------------------------------------------------------
 
-  async function handleSave(event) {
+  function handleSave(event) {
     // Prevent the browser from reloading the page
     event.preventDefault();
 
-    if (!student || !hasChanges || isSaving) return;
+    if (!student || !hasChanges || isSaving || isMajorConfirmationOpen) return;
 
     // Validate the student's name
     if (!name.trim()) {
@@ -152,6 +154,19 @@ export default function ProfilePage() {
       });
       return;
     }
+
+    // Confirm enrollment removal after the form passes validation.
+    if (majorChanged) {
+      setFeedback(null);
+      setIsMajorConfirmationOpen(true);
+      return;
+    }
+
+    saveProfile();
+  }
+
+  async function saveProfile() {
+    if (isSaving) return;
 
     setIsSaving(true);
     setFeedback(null);
@@ -185,6 +200,7 @@ export default function ProfilePage() {
       );
 
       setMajors(savedCollege?.majors ?? []);
+      setIsMajorConfirmationOpen(false);
 
       // Show success feedback
       setFeedback({
@@ -342,7 +358,7 @@ export default function ProfilePage() {
                 )}
               </section>
 
-              {feedback && (
+              {feedback && !isMajorConfirmationOpen && (
                 <p
                   className={`profile-feedback profile-feedback--${feedback.type}`}
                   role={feedback.type === "error" ? "alert" : "status"}
@@ -374,6 +390,23 @@ export default function ProfilePage() {
             </form>
           )}
         </Card>
+      )}
+      {isMajorConfirmationOpen && (
+        <ConfirmDialog
+          open
+          title="تغيير التخصص"
+          message="سيؤدي تغيير التخصص إلى إلغاء تسجيلك في جميع مقرراتك الحالية"
+          confirmLabel="تأكيد"
+          cancelLabel="إلغاء"
+          destructive
+          loading={isSaving}
+          error={feedback?.type === "error" ? feedback.message : undefined}
+          onConfirm={saveProfile}
+          onClose={() => {
+            setIsMajorConfirmationOpen(false);
+            setFeedback(null);
+          }}
+        />
       )}
     </PlatformLayout>
   );
