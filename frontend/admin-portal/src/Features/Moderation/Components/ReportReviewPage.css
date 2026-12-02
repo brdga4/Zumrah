@@ -20,6 +20,13 @@
   gap: 16px;
 }
 
+.report-review-page__title.heading-1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3.25rem);
+  line-height: 1.2;
+}
+
 .report-review-page__header .zumrah-text {
   max-width: 760px;
   margin-top: 12px;
@@ -61,6 +68,12 @@
   font-weight: 800;
 }
 
+.report-card__status,
+.report-review-page__count {
+  background: #fff8e6;
+  color: #8a5b00;
+}
+
 .report-review-page__empty-icon {
   width: 78px;
   height: 78px;
@@ -78,47 +91,53 @@
 .report-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 14px;
 }
 
 .report-card {
   display: flex;
-  min-height: 328px;
+  min-height: 208px;
   flex-direction: column;
-  padding: 32px;
+  padding: 18px;
 }
 
 .report-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
 }
 
 .report-card__icon {
-  width: 58px;
-  height: 58px;
-  font-size: 1.75rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  background: var(--color-error-background);
+  color: var(--color-error);
 }
 
-.report-card > .zumrah-heading {
-  margin-top: 24px;
+.report-card__title.heading-2 {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  line-height: 1.35;
 }
 
 .report-card__message {
   display: -webkit-box;
   overflow: hidden;
-  margin-top: 12px;
+  margin-top: 6px;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-height: 1.85;
+  -webkit-line-clamp: 2;
+  font-size: 0.84rem;
+  line-height: 1.55;
 }
 
 .report-card__details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 24px 0;
+  gap: 8px;
+  margin: 12px 0;
 }
 
 .report-card__details div,
@@ -130,7 +149,7 @@
 .report-card__details dt,
 .report-panel__details dt {
   color: #938aa4;
-  font-size: 0.88rem;
+  font-size: 0.74rem;
 }
 
 .report-card__details dd,
@@ -138,7 +157,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   color: #3b3451;
-  font-size: 0.97rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 

@@ -7,6 +7,7 @@ import Heading from '@student/Components/Heading';
 import InputField from '@student/Components/InputField';
 import LoadingIndicator from '@student/Components/LoadingIndicator';
 import Text from '@student/Components/Text';
+import AdminPageHeader from '../../../Components/AdminPageHeader';
 import {
   createCourse,
   getCourses,
@@ -177,30 +178,7 @@ export default function CourseManagementPage() {
 
   return (
     <section className="course-page" dir="rtl">
-      <header className="course-page__header">
-        <div>
-          <div className="course-page__title-row">
-            <Heading level={1}>جميع المقررات</Heading>
-
-            <Badge variant="soft" className="course-page__count">
-              {courses.length} {courses.length === 1 ? 'مقرر' : 'مقررات'}
-            </Badge>
-          </div>
-
-          <Text tone="muted">
-            كتالوج المقررات في زمرة. أسند المقرر إلى تخصص ليظهر لطلابه.
-          </Text>
-        </div>
-
-        <Button
-          className="course-page__add-button"
-          onClick={openCreateModal}
-          disabled={isLoading}
-        >
-          <PlusIcon />
-          إضافة مقرر
-        </Button>
-      </header>
+      <AdminPageHeader title="جميع المقررات" />
 
       {!isLoading && !error && courses.length > 0 && (
         <div className="course-page__toolbar">
@@ -212,6 +190,15 @@ export default function CourseManagementPage() {
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="ابحث برمز المقرر أو اسمه"
           />
+
+          <Button
+            className="admin-page-header__primary-action"
+            onClick={openCreateModal}
+            disabled={isLoading}
+          >
+            <PlusIcon />
+            إضافة مقرر
+          </Button>
 
           {searchQuery.trim() && (
             <Text tone="muted" className="course-page__results-count">

@@ -27,6 +27,12 @@ export function assignCourseToMajor(majorId, courseId) {
   });
 }
 
+export function unassignCourseFromMajor(majorId, courseId) {
+  return apiRequest(`/api/admin/majors/${majorId}/courses/${courseId}`, {
+    method: 'DELETE',
+  });
+}
+
 
 export function updateCourse(courseId, courseCode, courseName) {
   return apiRequest(`/api/admin/courses/${courseId}`, {

@@ -8,6 +8,7 @@ import Heading from '@student/Components/Heading';
 import InputField from '@student/Components/InputField';
 import LoadingIndicator from '@student/Components/LoadingIndicator';
 import Text from '@student/Components/Text';
+import AdminPageHeader from '../../../Components/AdminPageHeader';
 import {
   createCollege,
   getColleges,
@@ -157,26 +158,14 @@ export default function CollegeManagementPage() {
 
   return (
     <section className="college-page" dir="rtl">
-      <div className="college-page__header">
-        <div>
-          <div className="college-page__title-row">
-            <Heading level={1}>الكليات وتخصصاتها</Heading>
-
-            <Badge variant="soft" className="college-page__count">
-              {colleges.length} كليات
-            </Badge>
-          </div>
-
-          <Text tone="muted" className="college-page__description">
-            الكليات المتاحة في زُمرة، مع التخصصات التابعة لكل كلية.
-          </Text>
-        </div>
-
-        <Button onClick={openCreateDialog}>
+      <AdminPageHeader
+        title="الكليات وتخصصاتها"
+      >
+        <Button className="admin-page-header__primary-action" onClick={openCreateDialog}>
           <PlusIcon />
           إضافة كلية
         </Button>
-      </div>
+      </AdminPageHeader>
 
       {isLoading ? (
         <Card className="college-state">
