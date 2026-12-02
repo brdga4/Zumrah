@@ -30,7 +30,6 @@ body:has(.zumrah-signup) {
   color-scheme: light;
   background: var(--color-background);
   color: var(--color-neutral-900);
-  font-family: Alexandria, Tahoma, Arial, sans-serif;
   text-align: start;
 }
 
@@ -183,53 +182,20 @@ body:has(.zumrah-signup) {
   min-height: 20px;
 }
 
-/* Shared Button component */
+/* Keep the signup button's existing dimensions and spacing. */
 .zumrah-signup .signup-action .zumrah-button {
-  width: 100%;
   min-height: 53px;
   margin-top: 3px;
   padding: 14px 24px;
-  background: var(--color-primary);
-  color: var(--color-white);
   border: 1px solid var(--color-primary);
-  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 10px 24px #6847e820;
-  transition:
-    background 0.15s,
-    transform 0.15s,
-    box-shadow 0.15s;
-}
-
-.zumrah-signup .signup-action .zumrah-button:hover {
-  background: var(--color-primary-dark);
-  box-shadow: 0 12px 25px #6847e82e;
-  transform: translateY(-1px);
 }
 
 .zumrah-signup .signup-action .zumrah-button:focus-visible {
   outline: 3px solid #B9ACFF;
   outline-offset: 3px;
-}
-
-/* Signup feedback */
-.zumrah-signup .signup-message {
-  min-height: 25px;
-  color: var(--color-primary-dark);
-  font-size: 11px;
-  line-height: 1.8;
-  margin-top: 8px;
-  text-align: center;
-}
-
-.zumrah-signup .signup-message:empty {
-  display: none;
 }
 
 /* Login link */
@@ -261,14 +227,6 @@ body:has(.zumrah-signup) {
   border-radius: 3px;
 }
 
-/* Footer */
-.zumrah-signup .signup-bottom {
-  color: #A0A0AD;
-  font-size: 11px;
-  margin-top: 22px;
-  text-align: center;
-}
-
 /* Tablet and mobile */
 @media (max-width: 800px) {
   .zumrah-signup {
@@ -295,10 +253,6 @@ body:has(.zumrah-signup) {
 
   .zumrah-signup .signup-panel {
     padding: 34px 22px 28px;
-  }
-
-  .zumrah-signup .signup-bottom {
-    margin-top: 25px;
   }
 }
 

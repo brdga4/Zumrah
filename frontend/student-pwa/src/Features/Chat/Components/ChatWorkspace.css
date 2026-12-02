@@ -28,35 +28,35 @@
   grid-column: 1 / -1;
 }
 
-/* Keep high-contrast scrollbars native and style only the room scroll container. */
+/* Style the room and message scrollbars together while preserving native high-contrast styling. */
 @media (forced-colors: none) {
   /* Standard properties override WebKit pseudo-elements, so use them separately. */
   @supports not selector(::-webkit-scrollbar) {
-    .chat-workspace-rooms {
+    :is(.chat-workspace-rooms, .chat-messages-list) {
       scrollbar-width: thin;
       scrollbar-color: var(--color-neutral-200) transparent;
     }
 
     /* Firefox exposes hover colors through the scroll container. */
-    .chat-workspace-rooms:hover {
+    :is(.chat-workspace-rooms, .chat-messages-list):hover {
       scrollbar-color: color-mix(in srgb, var(--color-neutral-200) 75%, var(--color-neutral-600)) transparent;
     }
   }
 
-  .chat-workspace-rooms::-webkit-scrollbar {
+  :is(.chat-workspace-rooms, .chat-messages-list)::-webkit-scrollbar {
     width: 6px;
   }
 
-  .chat-workspace-rooms::-webkit-scrollbar-track {
+  :is(.chat-workspace-rooms, .chat-messages-list)::-webkit-scrollbar-track {
     background: transparent;
   }
 
-  .chat-workspace-rooms::-webkit-scrollbar-thumb {
+  :is(.chat-workspace-rooms, .chat-messages-list)::-webkit-scrollbar-thumb {
     background: var(--color-neutral-200);
     border-radius: 999px;
   }
 
-  .chat-workspace-rooms::-webkit-scrollbar-thumb:hover {
+  :is(.chat-workspace-rooms, .chat-messages-list)::-webkit-scrollbar-thumb:hover {
     background: color-mix(in srgb, var(--color-neutral-200) 75%, var(--color-neutral-600));
   }
 }
@@ -144,14 +144,11 @@
   /* Show one chat panel at a time */
   .chat-workspace {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
   }
 
   /* Show the room list by default */
   .chat-workspace-rooms {
-    max-height: none;
     height: 100%;
-    overflow-y: auto;
   }
 
   /* Hide messages until a room is selected */
@@ -168,7 +165,6 @@
   .chat-workspace.mobile-chat-open .chat-workspace-main {
     display: flex;
     height: 100%;
-    min-height: 0;
     border-inline-start: none;
   }
 

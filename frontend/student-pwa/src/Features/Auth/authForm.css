@@ -1,0 +1,11 @@
+/* The email stays LTR while its text follows the form's right edge. */
+:is(.zumrah-login, .zumrah-signup) input[type='email'] {
+  text-align: right;
+}
+
+/* Request errors use the shared field error typography and color. */
+:is(.zumrah-login, .zumrah-signup) .auth-form-error {
+  min-block-size: 25px;
+  margin-block-start: 12px;
+  text-align: center;
+}

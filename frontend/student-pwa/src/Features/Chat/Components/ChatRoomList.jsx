@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import Badge from "../../../Components/Badge";
 import Heading from "../../../Components/Heading";
 import Text from "../../../Components/Text";
-// Import ChatRoomList styles
-import "./ChatRoomList.css"; 
+import "./ChatRoomList.css";
 
 // ==========================================
 // 2. DISPLAY THE CHAT ROOM LIST
@@ -59,18 +58,14 @@ export default function ChatRoomList({ rooms, activeRoom, onOpenRoom }) {
       <div className="chat-room-group">
         <Text>غرف المقررات</Text>
 
-        {courseRooms.length > 0 ? (
-          courseRooms.map((room) => (
-            <ChatRoomEntry
-              key={room.id}
-              room={room}
-              isActive={activeRoom?.id === room.id}
-              onOpen={() => onOpenRoom(room)}
-            />
-          ))
-        ) : (
-          <Text tone="muted" size="small"></Text>
-        )}
+        {courseRooms.map((room) => (
+          <ChatRoomEntry
+            key={room.id}
+            room={room}
+            isActive={activeRoom?.id === room.id}
+            onOpen={() => onOpenRoom(room)}
+          />
+        ))}
       </div>
       {/* Open the Courses homepage directly instead of its compatibility redirect. */}
       <Link to="/home" className="chat-room-discover">
@@ -89,7 +84,7 @@ function ChatRoomEntry({ room, onOpen, isActive }) {
   return (
     <button
       type="button"
-      className={`chat-room-entry chat-room-entry-${room.kind} ${isActive ? "chat-room-entry--active" : ""}`}
+      className={`chat-room-entry${isActive ? " chat-room-entry--active" : ""}`}
       onClick={onOpen}
     >
       <span className="chat-room-entry-top">
