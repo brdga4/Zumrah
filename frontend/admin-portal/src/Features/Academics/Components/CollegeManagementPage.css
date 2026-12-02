@@ -32,7 +32,8 @@
   font-size: 18px;
 }
 
-.college-page__header .zumrah-button {
+.college-page__header .zumrah-button,
+.college-page__add-button {
   display: inline-flex;
   min-width: 190px;
   align-items: center;
@@ -41,7 +42,8 @@
   white-space: nowrap;
 }
 
-.college-page__header .zumrah-button svg {
+.college-page__header .zumrah-button svg,
+.college-page__add-button svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -54,25 +56,25 @@
 .college-items {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  gap: 18px;
 }
 
 .college-item {
   display: flex;
-  padding: 32px;
+  padding: 20px;
   flex-direction: column;
 }
 
 .college-item__head {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .college-item__icon {
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   place-items: center;
   border-radius: 16px;
@@ -81,8 +83,8 @@
 }
 
 .college-item__icon svg {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
@@ -97,25 +99,25 @@
 .college-item h2 {
   margin: 0;
   color: #211c34;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
 }
 
 .college-item__majors-count {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   color: #716b80;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .college-item__majors {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
+  gap: 8px;
+  margin-top: 18px;
 }
 
 .college-major {
-  font-size: 15px;
+  font-size: 13px;
 }
 
 .college-item__no-majors {
@@ -131,7 +133,7 @@
 .college-item__footer {
   display: flex;
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 16px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;

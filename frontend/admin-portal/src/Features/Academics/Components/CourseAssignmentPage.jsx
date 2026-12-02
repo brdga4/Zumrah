@@ -7,11 +7,13 @@ import Heading from '@student/Components/Heading';
 import InputField from '@student/Components/InputField';
 import LoadingIndicator from '@student/Components/LoadingIndicator';
 import Text from '@student/Components/Text';
+import AdminPageHeader from '../../../Components/AdminPageHeader';
 import { getColleges } from '../api/collegesApi';
 import {
   assignCourseToMajor,
   getCourses,
   getMajorCourses,
+  unassignCourseFromMajor,
 } from '../api/coursesApi';
 import './CourseAssignmentPage.css';
 
@@ -29,7 +31,7 @@ export default function CourseAssignmentPage() {
   const [error, setError] = useState('');
   const [majorCoursesError, setMajorCoursesError] = useState('');
   const [assignmentError, setAssignmentError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+  const [unassignmentError, setUnassignmentError] = useState('');
 
   const majors = colleges.flatMap((college) => college.majors || []);
 
@@ -75,7 +77,7 @@ export default function CourseAssignmentPage() {
     setSearchQuery('');
     setMajorCoursesError('');
     setAssignmentError('');
-    setSuccessMessage('');
+    setUnassignmentError('');
     setIsMajorCoursesLoading(Boolean(majorId));
   }
 
@@ -86,7 +88,7 @@ export default function CourseAssignmentPage() {
 
     setPendingCourseId(course.courseId);
     setAssignmentError('');
-    setSuccessMessage('');
+    setUnassignmentError('');
 
     try {
       await assignCourseToMajor(selectedMajorId, course.courseId);
@@ -94,14 +96,33 @@ export default function CourseAssignmentPage() {
       const data = await getMajorCourses(selectedMajorId);
 
       setMajorCourses(data.courses || []);
-      setSuccessMessage(
-        `تم إسناد ${course.courseCode} إلى ${selectedMajor.majorName} بنجاح.`,
-      );
     } catch (requestError) {
       console.error('Failed to assign course:', requestError);
       setAssignmentError(
         'تعذر إسناد المقرر. قد يكون مسندًا لهذا التخصص مسبقًا.',
       );
+    } finally {
+      setPendingCourseId(null);
+    }
+  }
+
+  async function handleUnassign(course) {
+    if (!selectedMajorId || pendingCourseId) {
+      return;
+    }
+
+    setPendingCourseId(course.courseId);
+    setUnassignmentError('');
+
+    try {
+      await unassignCourseFromMajor(selectedMajorId, course.courseId);
+
+      const data = await getMajorCourses(selectedMajorId);
+
+      setMajorCourses(data.courses || []);
+    } catch (requestError) {
+      console.error('Failed to unassign course:', requestError);
+      setUnassignmentError('تعذر إلغاء إسناد المقرر. حاول مجددًا.');
     } finally {
       setPendingCourseId(null);
     }
@@ -201,31 +222,24 @@ export default function CourseAssignmentPage() {
 
   return (
     <section className="assignment-page" dir="rtl">
-      <header className="assignment-page__header">
-        <Badge variant="soft" className="assignment-page__eyebrow">الإدارة الأكاديمية</Badge>
-        <Heading level={1}>إسناد المقررات</Heading>
-        <Text tone="muted" className="assignment-page__description">
-          اربط المقررات بالتخصصات لتظهر للطلاب عند التسجيل.
-        </Text>
-      </header>
+      <AdminPageHeader
+        title="إسناد المقررات"
+        description="اربط المقررات بالتخصصات لتظهر للطلاب عند التسجيل."
+      />
 
       <Card className="assignment-picker" aria-labelledby="major-picker-title">
         <div>
           <Heading level={2} id="major-picker-title">اختر التخصص</Heading>
-          <Text tone="muted">
-            اختر تخصصًا لعرض مقرراته المسندة وإسناد مقررات جديدة إليه.
-          </Text>
         </div>
 
         <FormField
           as="select"
-            id="major"
-          label="التخصص"
-            value={selectedMajorId}
-            onChange={handleMajorChange}
-            disabled={pendingCourseId !== null}
-          >
-            <option value="">اختر التخصص</option>
+          id="major"
+          value={selectedMajorId}
+          onChange={handleMajorChange}
+          disabled={pendingCourseId !== null}
+        >
+          <option value="">التخصصات</option>
 
             {colleges
               .filter((college) => college.majors.length > 0)
@@ -250,11 +264,6 @@ export default function CourseAssignmentPage() {
                 <Text tone="muted">{selectedCollege?.collegeName}</Text>
               </div>
 
-              {!isMajorCoursesLoading && (
-                <Badge variant="soft" className="assignment-count">
-                  {majorCourses.length} مقرر
-                </Badge>
-              )}
             </header>
 
             {isMajorCoursesLoading && (
@@ -267,12 +276,17 @@ export default function CourseAssignmentPage() {
               </Text>
             )}
 
+            {unassignmentError && (
+              <Text className="assignment-error" role="alert">
+                {unassignmentError}
+              </Text>
+            )}
+
             {!isMajorCoursesLoading &&
               !majorCoursesError &&
               majorCourses.length === 0 && (
                 <div className="assignment-panel__empty">
                   <Heading level={3}>لا توجد مقررات مسندة بعد</Heading>
-                  <Text tone="muted">اختر مقررًا من القائمة الأخرى ثم اضغط إسناد.</Text>
                 </div>
               )}
 
@@ -290,7 +304,18 @@ export default function CourseAssignmentPage() {
                         {course.courseName}
                       </span>
 
-                      <Badge variant="success" className="assignment-status">مُسند</Badge>
+                      <Button
+                        className="assignment-unassign-button"
+                        variant="danger"
+                        size="sm"
+                        onClick={() => handleUnassign(course)}
+                        disabled={pendingCourseId !== null}
+                        loading={pendingCourseId === course.courseId}
+                      >
+                        {pendingCourseId === course.courseId
+                          ? 'جارٍ الإلغاء...'
+                          : 'إلغاء الإسناد'}
+                      </Button>
                     </li>
                   ))}
                 </ul>
@@ -319,10 +344,6 @@ export default function CourseAssignmentPage() {
               <Text className="assignment-error" role="alert">
                 {assignmentError}
               </Text>
-            )}
-
-            {successMessage && (
-              <Text className="assignment-success">{successMessage}</Text>
             )}
 
             {isMajorCoursesLoading && (

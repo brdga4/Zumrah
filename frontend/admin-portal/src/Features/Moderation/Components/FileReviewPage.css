@@ -46,9 +46,9 @@
 
 .file-review-row {
   display: flex;
-  padding: 24px 28px;
+  padding: 16px 20px;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   border-bottom: 1px solid #e8e3f3;
   transition: background 160ms ease;
 }
@@ -64,15 +64,15 @@
 .file-review-row__type,
 .review-file-heading__type {
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   color: #6542ec;
   font-size: 12px;
   font-weight: 800;
   place-items: center;
   background: #eee9ff;
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .file-review-row__info {
@@ -85,7 +85,7 @@
 
 .file-review-row__info strong {
   overflow: hidden;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -97,12 +97,15 @@
   align-items: center;
   gap: 5px 9px;
   color: #777087;
-  font-size: 13px;
+  font-size: 12px;
 }
 
-.file-review-row__status {
+.file-review-row__status,
+.file-review-page__count {
   flex-shrink: 0;
   white-space: nowrap;
+  background: #fff8e6;
+  color: #8a5b00;
 }
 
 .file-review-page__status,

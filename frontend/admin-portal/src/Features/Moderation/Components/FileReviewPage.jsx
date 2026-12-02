@@ -6,6 +6,7 @@ import ConfirmDialog from '@student/Components/ConfirmDialog';
 import Heading from '@student/Components/Heading';
 import LoadingIndicator from '@student/Components/LoadingIndicator';
 import Text from '@student/Components/Text';
+import AdminPageHeader from '../../../Components/AdminPageHeader';
 import { useToast } from '@student/Components/ToastContext';
 
 import {
@@ -157,23 +158,10 @@ export default function FileReviewPage() {
   return (
       <main className="file-review-page" dir="rtl">
         <section className="file-review-page__section">
-          <header className="file-review-page__header">
-            <div>
-              <div className="file-review-page__title-row">
-                <Heading level={1}>الملفات بانتظار المراجعة</Heading>
-                {!isLoading && (
-                  <Badge variant="soft" className="file-review-page__count">
-                    {files.length} ملف
-                  </Badge>
-                )}
-              </div>
-
-              <Text tone="muted">
-                ملفات رفعها الطلاب، ولن تظهر في صفحات المقررات قبل اعتمادها.
-                الأقدم أولًا.
-              </Text>
-            </div>
-          </header>
+          <AdminPageHeader
+            title="الملفات بانتظار المراجعة"
+        description="ملفات رفعها الطلاب ولن تظهر في صفحات المقررات قبل اعتمادها الأقدم أولًا"
+          />
 
           {isLoading && (
             <Card className="file-review-page__status">
