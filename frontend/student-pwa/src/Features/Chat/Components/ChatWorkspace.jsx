@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Folder } from "lucide-react";
 import Button from "../../../Components/Button";
 import ChatRoomList from "./ChatRoomList";
 import "./ChatWorkspace.css";
@@ -71,19 +71,7 @@ export default function ChatWorkspace({
                   navigate(`/courses/${activeRoom.courseId}/files`)
                 }
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2Z" />
-                </svg>
+                <Folder size={18} aria-hidden="true" />
                 <span>الملفات</span>
               </button>
             )}

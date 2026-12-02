@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
-import { Ellipsis } from "lucide-react";
+import { Ellipsis, Flag } from "lucide-react";
 
 // Import the report dialog component
 import ReportMessageDialog from "./ReportMessageDialog";
@@ -90,21 +90,7 @@ export default function ChatMessageBubble({ message, isOutgoing }) {
                   }}
                 >
 
-                  {/* Flag icon */}
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 22V4" />
-                    <path d="M4 4c4-3 8 3 12 0v12c-4 3-8-3-12 0" />
-                  </svg>
+                  <Flag size={18} strokeWidth={1.8} aria-hidden="true" />
 
                   {/* Display the report status */}
                   {isReported

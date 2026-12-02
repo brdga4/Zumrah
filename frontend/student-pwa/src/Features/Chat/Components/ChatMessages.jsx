@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import { Send } from "lucide-react";
 import { getChatHistory } from "../chatApi";
 import LoadingIndicator from "../../../Components/LoadingIndicator";
 
@@ -307,6 +308,7 @@ useEffect(() => {
         <input
           type="text"
           placeholder="اكتب رسالتك..."
+          aria-label="نص الرسالة"
           value={messageText}
           onChange={(event) => setMessageText(event.target.value)}
           onKeyDown={(event) => {
@@ -322,20 +324,7 @@ useEffect(() => {
           disabled={!messageText.trim()}
           aria-label="إرسال الرسالة"
         >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m22 2-7 20-4-9-9-4Z" />
-            <path d="M22 2 11 13" />
-          </svg>
+          <Send size={22} aria-hidden="true" />
         </button>
       </div>
     </div>
