@@ -6,6 +6,7 @@ import ConfirmDialog from '@student/Components/ConfirmDialog';
 import Heading from '@student/Components/Heading';
 import LoadingIndicator from '@student/Components/LoadingIndicator';
 import Text from '@student/Components/Text';
+import AdminPageHeader from '../../../Components/AdminPageHeader';
 import { useToast } from '@student/Components/ToastContext';
 import {
   getAdminReportById,
@@ -149,20 +150,10 @@ export default function ReportReviewPage() {
 
   return (
     <main className="report-review-page" dir="rtl">
-      <section className="report-review-page__header">
-        <div>
-          <div className="report-review-page__title-row">
-            <span className="report-review-page__count">
-              <Badge variant="soft">{reports.length} بلاغ</Badge>
-            </span>
-            <Heading level={1}>بلاغات الرسائل</Heading>
-          </div>
-
-          <Text tone="muted">
-            راجع الرسائل التي أبلغ عنها الطلاب للحفاظ على مجتمع آمن وموثوق.
-          </Text>
-        </div>
-      </section>
+      <AdminPageHeader
+        title="بلاغات الرسائل"
+        description="راجع الرسائل التي أبلغ عنها الطلاب للحفاظ على مجتمع آمن وموثوق."
+      />
 
       {isLoading && (
         <Card className="report-review-page__state">
@@ -198,7 +189,9 @@ export default function ReportReviewPage() {
                 </div>
               </div>
 
-              <Heading level={2}>بلاغ عن رسالة</Heading>
+              <Heading level={2} className="report-card__title">
+                بلاغ عن رسالة
+              </Heading>
 
               <Text tone="muted" className="report-card__message">
                 {report.message?.content || 'لا يوجد نص للرسالة.'}

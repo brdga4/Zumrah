@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import Badge from '@student/Components/Badge';
 import Button from '@student/Components/Button';
 import Card from '@student/Components/Card';
 import Dialog from '@student/Components/Dialog';
 import Heading from '@student/Components/Heading';
 import InputField from '@student/Components/InputField';
 import LoadingIndicator from '@student/Components/LoadingIndicator';
-import SelectField from '@student/Components/SelectField';
+import FormField from '@student/Components/FormField';
 import Text from '@student/Components/Text';
+import AdminPageHeader from '../../../Components/AdminPageHeader';
 import { getColleges } from '../api/collegesApi';
 import { createMajor, updateMajor } from '../api/majorsApi';
 import './MajorManagementPage.css';
@@ -171,48 +171,26 @@ export default function MajorManagementPage() {
 
   return (
     <section className="major-page" dir="rtl">
-      <header className="major-page__header">
-        <div>
-          <div className="major-page__title-row">
-            <Heading level={1}>التخصصات حسب الكلية</Heading>
-
-            {activeCollege && (
-              <Badge variant="soft" className="major-page__count">
-                {activeCollege.majors.length}{' '}
-                {activeCollege.majors.length === 1 ? 'تخصص' : 'تخصصات'}
-              </Badge>
-            )}
-          </div>
-
-          <Text tone="muted">
-            اختر كلية لعرض تخصصاتها وإضافة تخصص جديد أو تعديل تخصص موجود.
-          </Text>
-        </div>
-
-        <Button
-          className="major-page__add-button"
-          type="button"
-          onClick={openCreateModal}
-          disabled={isLoading || colleges.length === 0 || !activeCollegeId}
-        >
-          <PlusIcon />
-          إضافة تخصص
-        </Button>
-      </header>
+      <AdminPageHeader
+        title="التخصصات حسب الكلية"
+        description="اختر كلية لعرض تخصصاتها وإضافة تخصص جديد أو تعديل تخصص موجود."
+      />
 
       {!isLoading && !error && colleges.length > 0 && (
         <div className="major-page__toolbar">
-          <SelectField
+          <FormField
+            as="select"
             id="college-filter"
             label="اختر الكلية"
-            options={colleges.map((college) => ({
-              value: college.collegeId,
-              label: college.collegeName,
-            }))}
-            placeholder="اختر كلية لعرض تخصصاتها"
             value={activeCollegeId}
             onChange={handleCollegeChange}
-          />
+          >
+            {colleges.map((college) => (
+              <option key={college.collegeId} value={college.collegeId}>
+                {college.collegeName}
+              </option>
+            ))}
+          </FormField>
         </div>
       )}
 

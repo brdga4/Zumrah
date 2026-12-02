@@ -53,8 +53,7 @@ export default function AdminLayout() {
   const location = useLocation();
 
   const activeItem =
-    adminItems.find((item) => item.href === location.pathname)?.id ||
-    'dashboard';
+    adminItems.find((item) => item.href === location.pathname)?.id;
 
   function handleLogout() {
     localStorage.removeItem('accessToken');

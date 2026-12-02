@@ -57,7 +57,7 @@ public class AdminFileReviewService
                 FileId = file.FileId,
                 FileName = file.FileName,
                 Status = file.Status.ToString(),
-                UploadedAt = file.UploadedAt,
+                UploadedAt = DateTime.SpecifyKind(file.UploadedAt, DateTimeKind.Utc),
                 Course = new AdminFileCourseResponse
                 {
                     CourseId = file.CourseId,
@@ -104,7 +104,7 @@ public class AdminFileReviewService
             FileId = file.FileId,
             FileName = file.FileName,
             Status = file.Status.ToString(),
-            UploadedAt = file.UploadedAt,
+            UploadedAt = DateTime.SpecifyKind(file.UploadedAt, DateTimeKind.Utc),
             Course = new AdminFileCourseResponse
             {
                 CourseId = file.CourseId,

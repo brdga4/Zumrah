@@ -56,7 +56,7 @@ public static class GetEnrolledCoursesEndpoint
                 CourseCode = e.Course.CourseCode,
                 CourseName = e.Course.CourseName,
                 ChatRoomId = e.Course.ChatRoom!.ChatRoomId,
-                EnrolledAt = e.EnrolledAt
+                EnrolledAt = DateTime.SpecifyKind(e.EnrolledAt, DateTimeKind.Utc)
             }).ToList()
         };
 
