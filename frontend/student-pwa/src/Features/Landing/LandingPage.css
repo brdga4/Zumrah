@@ -299,17 +299,6 @@
   opacity: 0.42;
 }
 
-.landing-page .landing-repository-link {
-  display: inline-flex;
-  min-block-size: 44px;
-  align-items: center;
-  margin-block-start: 0.35rem;
-  color: var(--color-primary);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-underline-offset: 0.2em;
-}
-
 /* Keep the light signup panel and add a compact contact area to the footer. */
 .landing-page .landing-cta-panel,
 .landing-page .landing-footer-content {
@@ -363,7 +352,18 @@
   font-size: 0.875rem;
 }
 
-.landing-page .landing-contact-channels img {
+.landing-page .landing-contact-channels > a {
+  display: grid;
+  padding: 2px;
+  border-radius: 0.25rem;
+}
+
+.landing-page .landing-contact-channels > a:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.landing-page .landing-contact-channels img,
+.landing-page .landing-contact-channels > a > svg {
   filter: brightness(0) invert(1);
 }
 

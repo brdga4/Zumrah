@@ -8,7 +8,6 @@ import linkedinIcon from "./assets/linkedin.svg";
 import "../../Components/Button.css";
 import "./LandingPage.css";
 
-const repositoryUrl = "https://github.com/brdga4/Zumrah";
 const sectionLinks = [
   { href: "#landing-about", label: "عن زمرة" },
   { href: "#landing-team", label: "فريق زمرة" },
@@ -164,7 +163,6 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <a className="landing-repository-link" href={repositoryUrl}>مستودع GitHub</a>
             </section>
           </div>
         </section>
@@ -190,15 +188,18 @@ export default function LandingPage() {
             <Logo tone="inverse" />
             <Text>مجتمع جامعي يصنعه الطلاب للطلاب</Text>
           </div>
-          {/* Contact details are display-only until the channels are active. */}
           <section className="landing-footer-contact" aria-labelledby="landing-contact-title">
             <Heading level={2} id="landing-contact-title">تواصل معنا</Heading>
             <div className="landing-contact-channels">
+              {/* Keep email and LinkedIn display-only until those channels are active. */}
               <span className="landing-contact-email" dir="ltr">
                 <Mail size={20} aria-hidden="true" />
                 contact@zumrah.tech
               </span>
               <img src={linkedinIcon} width="20" height="20" alt="صفحة زمرة على LinkedIn قيد الإعداد" />
+              <a href="https://github.com/brdga4/Zumrah" aria-label="مستودع زمرة على GitHub">
+                <svg width="20" height="20" aria-hidden="true"><use href="/icons.svg#github-icon" /></svg>
+              </a>
             </div>
           </section>
         </div>
