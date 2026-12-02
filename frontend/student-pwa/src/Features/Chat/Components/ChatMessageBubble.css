@@ -18,8 +18,9 @@
 
 /* Message bubble */
 .chat-bubble {
-  min-width: 0;
-  max-width: min(85%, 42rem);
+  --chat-bubble-max-width: min(85%, 42rem);
+  min-width: min(150px, var(--chat-bubble-max-width));
+  max-width: var(--chat-bubble-max-width);
   padding: 12px 16px;
   background-color: #F3F0FF;
   border-radius: 16px;
@@ -32,7 +33,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 1px;
 }
 
 .chat-sender {
@@ -50,13 +51,14 @@
 }
 
 .chat-message.outgoing .chat-bubble {
+  min-width: 0;
   background-color: var(--color-primary);
   color: var(--color-white);
 }
 
 .chat-time {
   display: block;
-  margin-top: 5px;
+  margin-top: 4px;
   font-size: 11px;
   font-weight: 400;
   color: var(--color-neutral-600);
@@ -65,6 +67,7 @@
 }
 
 .chat-message.outgoing .chat-time {
+  margin-top: 5px;
   color: var(--color-white);
 }
 
@@ -77,7 +80,7 @@
   display: grid;
   place-items: center;
   inline-size: 44px;
-  block-size: 44px;
+  block-size: 24px;
   padding: 0;
   background: transparent;
   color: var(--color-primary);
@@ -144,7 +147,11 @@
 
 @media (max-width: 640px) {
   .chat-bubble {
-    max-width: 90%;
-    padding: 10px 12px;
+    --chat-bubble-max-width: 90%;
+    padding-inline: 12px;
+  }
+
+  .chat-message.outgoing .chat-bubble {
+    padding-block: 10px;
   }
 }
