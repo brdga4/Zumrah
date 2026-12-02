@@ -40,8 +40,8 @@
 
 .module-card {
   display: flex;
-  min-height: 270px;
-  padding: 32px;
+  min-height: 190px;
+  padding: 20px;
   flex-direction: column;
 }
 
@@ -54,28 +54,29 @@
 
 .module-card__icon {
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   place-items: center;
-  border-radius: 18px;
+  border-radius: 16px;
   color: #6847e8;
   background: #f0ecff;
 }
 
 .module-card__icon svg {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
 }
 
 .module-card h3 {
-  margin-top: 24px;
-  font-size: 25px;
+  margin-top: 14px;
+  font-size: 19px;
 }
 
 .module-card p {
-  margin-top: 12px;
+  margin-top: 8px;
   color: #716b80;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .module-card .zumrah-button {
@@ -124,52 +125,3 @@
   }
 }
 
-.dashboard-page__heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 36px;
-}
-
-.dashboard-page__heading h1 {
-  font-size: 32px;
-}
-
-.dashboard-page__heading p {
-  margin-top: 8px;
-  color: #716b80;
-  font-size: 17px;
-}
-
-.dashboard-page__admin {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 14px 8px 18px;
-  border: 1px solid #e8e4f0;
-  border-radius: 999px;
-  background: #ffffff;
-}
-
-.dashboard-page__admin > div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.dashboard-page__admin strong {
-  color: #211c34;
-}
-
-.dashboard-page__admin small {
-  color: #716b80;
-  font-size: 13px;
-}
-
-@media (max-width: 650px) {
-  .dashboard-page__heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}

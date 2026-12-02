@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import Avatar from '@student/Components/Avatar';
 import Badge from '@student/Components/Badge';
 import Button from '@student/Components/Button';
 import Card from '@student/Components/Card';
@@ -10,7 +9,6 @@ import './AdminDashboard.css';
 
 const academicModules = [
   {
-    step: 1,
     title: 'الكليات',
     description: 'عرض الكليات وتخصصاتها، وإضافة كلية جديدة أو تعديل اسمها.',
     action: 'إدارة الكليات',
@@ -18,15 +16,6 @@ const academicModules = [
     icon: 'college',
   },
   {
-    step: 2,
-    title: 'التخصصات',
-    description: 'التخصصات مجمّعة حسب الكلية، مع إمكانية إضافة تخصص أو تعديله.',
-    action: 'إدارة التخصصات',
-    path: '/academics/majors',
-    icon: 'major',
-  },
-  {
-    step: 3,
     title: 'المقررات',
     description: 'جدول قابل للبحث لجميع المقررات، لإضافة مقرر أو تعديل بياناته.',
     action: 'إدارة المقررات',
@@ -34,7 +23,6 @@ const academicModules = [
     icon: 'course',
   },
   {
-    step: 4,
     title: 'إسناد المقررات',
     description: 'اختر تخصصًا واربط به المقررات التي تظهر لطلابه عند التسجيل.',
     action: 'إسناد المقررات',
@@ -62,29 +50,12 @@ const moderationModules = [
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  const adminName = getAdminName();
 
   return (
     <section className="dashboard-page" dir="rtl">
-      <header className="dashboard-page__heading">
-        <div>
-          <Heading level={1}>لوحة التحكم</Heading>
-          <Text tone="muted">نظرة عامة على وحدات إدارة زمرة</Text>
-        </div>
-
-        <div className="dashboard-page__admin">
-          <Avatar name={adminName} />
-
-          <div>
-            <strong>{adminName}</strong>
-            <small>مشرف المنصة</small>
-          </div>
-        </div>
-      </header>
-
       <WelcomeSection
         student={{
-          name: adminName,
+          name: 'مسؤول',
           college: { collegeName: 'لوحة الإدارة · زمرة' },
         }}
       />
@@ -154,11 +125,6 @@ function ModuleCard({ module, onNavigate }) {
           <ModuleIcon name={module.icon} />
         </span>
 
-        {module.step && (
-          <Badge variant="soft" className="module-card__step">
-            الخطوة {module.step}
-          </Badge>
-        )}
       </div>
 
       <Heading level={3}>{module.title}</Heading>
@@ -174,20 +140,6 @@ function ModuleCard({ module, onNavigate }) {
       )}
     </Card>
   );
-}
-
-function getAdminName() {
-  const savedAdmin = localStorage.getItem('admin');
-
-  if (!savedAdmin) {
-    return 'المسؤول';
-  }
-
-  try {
-    return JSON.parse(savedAdmin).username || 'المسؤول';
-  } catch {
-    return 'المسؤول';
-  }
 }
 
 function ModuleIcon({ name }) {
