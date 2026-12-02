@@ -46,7 +46,7 @@ const team = [
   },
   {
     name: "أحمد الشهراني",
-    role: "Frontend Lead",
+    role: "Frontend Developer",
     githubUrl: "https://github.com/AhmedAlshahrani1",
     linkedinUrl: "https://www.linkedin.com/in/ahmed-alshahrani-35275138a/",
   },
