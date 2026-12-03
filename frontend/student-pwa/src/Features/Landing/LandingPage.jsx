@@ -1,4 +1,4 @@
-import { BookOpen, FolderOpen, Mail, MessageCircle, MessagesSquare } from "lucide-react";
+import { BookOpen, ChevronDown, FolderOpen, Mail, MessageCircle, MessagesSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 import Card from "../../Components/Card";
 import Heading from "../../Components/Heading";
@@ -11,6 +11,7 @@ import "./LandingPage.css";
 const sectionLinks = [
   { href: "#landing-about", label: "عن زمرة" },
   { href: "#landing-team", label: "فريق زمرة" },
+  { href: "#landing-faq", label: "أسئلة" },
 ];
 
 const features = [
@@ -53,6 +54,29 @@ const team = [
   { name: "علي الصياح", role: "Frontend Developer", githubUrl: "https://github.com/Bro-coder01" },
 ];
 
+const faqItems = [
+  {
+    question: "ما هي زمرة؟",
+    answer: "زمرة تعني جماعة من الناس يجمعهم هدف مشترك، وهي منصة جامعية تجمع الطلاب حول مقرراتهم وتسهّل عليهم التواصل وتبادل المعرفة ومشاركة الملفات الدراسية",
+  },
+  {
+    question: "من يستطيع التسجيل في زمرة؟",
+    answer: "زمرة متاحة حاليًا لطلاب جامعة الملك سعود باستخدام بريدهم الجامعي",
+  },
+  {
+    question: "كيف أنضم إلى المقررات الدراسية؟",
+    answer: "يمكنك استكشاف المقررات المتاحة لتخصصك والانضمام إليها",
+  },
+  {
+    question: "هل يمكنني مشاركة الملفات الدراسية؟",
+    answer: "نعم، يمكنك رفع الملفات الدراسية ومشاركتها مع زملائك من خلال صفحة ملفات المقرر، وتظهر الملفات بعد موافقة الإدارة",
+  },
+  {
+    question: "ماذا يحدث عند تغيير تخصصي؟",
+    answer: "يتم إلغاء تسجيلك في جميع مقرراتك الحالية",
+  },
+];
+
 export default function LandingPage() {
   return (
     <div className="landing-page" lang="ar" dir="rtl">
@@ -60,16 +84,15 @@ export default function LandingPage() {
 
       <header className="landing-header">
         <div className="landing-container landing-header-content">
-          <Logo />
-          <nav className="landing-section-links" aria-label="أقسام الصفحة">
-            {sectionLinks.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-          </nav>
-          {/* Router links keep signup and login on the current Zumrah instance. */}
+          <Logo className="landing-header-logo" />
           <nav className="landing-actions landing-header-actions" aria-label="روابط الحساب">
             <Link className="landing-auth-link" to="/login">تسجيل الدخول</Link>
-            <Link className="landing-action zumrah-button zumrah-button--primary zumrah-button--sm" to="/signup">
+            <Link className="landing-action landing-desktop-action zumrah-button zumrah-button--primary zumrah-button--sm" to="/signup">
               إنشاء حساب
             </Link>
+          </nav>
+          <nav className="landing-section-links" aria-label="أقسام الصفحة">
+            {sectionLinks.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
           </nav>
         </div>
       </header>
@@ -93,7 +116,7 @@ export default function LandingPage() {
               <Link className="landing-action zumrah-button zumrah-button--primary zumrah-button--md" to="/signup">
                 انضم إلى زمرة
               </Link>
-              <Link className="landing-action zumrah-button zumrah-button--secondary zumrah-button--md" to="/login">
+              <Link className="landing-action landing-desktop-action zumrah-button zumrah-button--secondary zumrah-button--md" to="/login">
                 تسجيل الدخول
               </Link>
             </div>
@@ -124,25 +147,25 @@ export default function LandingPage() {
           </ul>
         </section>
 
-        <section className="landing-project" aria-labelledby="landing-story-title">
+        <div className="landing-project">
           <div className="landing-container">
-            <div className="landing-story">
+            <section className="landing-story" aria-labelledby="landing-story-title">
               <Heading level={2} id="landing-story-title" className="landing-section-title">قصة زمرة</Heading>
               <Text tone="muted" className="landing-description">
-                زمرة تعني جماعة من الناس يجمعهم هدف مشترك، ومن هذا المعنى جاءت فكرة بناء مجتمع يجمع الطلاب حول مقرراتهم ويعالج مشكلة تشتّت مجموعات المحادثات وصعوبة الوصول إلى الملفات الدراسية
+                من تشتّت مجموعات المحادثات وصعوبة الوصول إلى الملفات الدراسية، جاءت فكرة زمرة لبناء مجتمع جامعي يجمع الطلاب في مكان واحد
               </Text>
-              <Text tone="muted" className="landing-description">
-                بدأت زمرة كمشروع تخرج ضمن معسكر هولبرتون بأكاديمية طويق
+              <Text tone="muted" className="landing-description landing-story-origin">
+                بدأت رحلتنا كمشروع تخرج ضمن معسكر هولبرتون بأكاديمية طويق
               </Text>
-            </div>
+            </section>
 
             <section className="landing-team" id="landing-team" aria-labelledby="landing-team-title">
-              <Heading level={3} id="landing-team-title">فريق زمرة</Heading>
+              <Heading level={2} id="landing-team-title" className="landing-section-title">فريق زمرة</Heading>
               <ul className="landing-team-list" role="list">
                 {team.map(({ name, role, linkedinUrl, githubUrl }) => (
                   <li key={name}>
                     <Card className="landing-member">
-                      <Heading level={4} className="landing-member-name">{name}</Heading>
+                      <Heading level={3} className="landing-member-name">{name}</Heading>
                       <Text tone="muted" lang="en" dir="ltr">{role}</Text>
                       <div className="landing-member-links" dir="ltr">
                         <a href={githubUrl} aria-label={`GitHub ${name}`}>
@@ -165,19 +188,20 @@ export default function LandingPage() {
               </ul>
             </section>
           </div>
-        </section>
+        </div>
 
-        <section className="landing-container landing-cta" aria-labelledby="landing-cta-title">
-          <div className="landing-cta-panel">
-            <div>
-              <Heading level={2} id="landing-cta-title" className="landing-section-title">انضم إلى زمرة تخصصك</Heading>
-              <Text tone="muted" className="landing-description">
-                تواصل مع زملائك وشارك المعرفة وابدأ رحلتك الجامعية مع زمرة
-              </Text>
-            </div>
-            <Link className="landing-action zumrah-button zumrah-button--primary zumrah-button--sm" to="/signup">
-              إنشاء حساب
-            </Link>
+        <section className="landing-container landing-faq" id="landing-faq" aria-labelledby="landing-faq-title">
+          <Heading level={2} id="landing-faq-title" className="landing-section-title">أسئلة</Heading>
+          <div className="landing-faq-list">
+            {faqItems.map(({ question, answer }) => (
+              <details key={question} className="card">
+                <summary>
+                  {question}
+                  <ChevronDown size={20} aria-hidden="true" />
+                </summary>
+                <Text tone="muted" className="landing-description">{answer}</Text>
+              </details>
+            ))}
           </div>
         </section>
       </main>
