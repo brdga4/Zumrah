@@ -2,12 +2,12 @@
 
 :root {
   /* Zumrah Design Tokens - Colors */
-  --color-primary: #6847E8;
-  --color-primary-dark: #4B35B5;
+  --color-primary: #5A3C83C
+  --color-primary-dark: #402A5DE
   --color-primary-subtle: #F5F3FF;
   --color-primary-border: #E3DDFE;
 
-  --color-background: #FAF9FE;
+  --color-background: #FDDCD
   --color-white: #FFFFFF;
 
   --color-neutral-900: #211C34;
