@@ -240,8 +240,8 @@ For future projects, Ali would focus on clarifying requirements before making ch
 ## 10. Presentation and MVP Demonstration
 
 - [Final Zumrah presentation (PDF)](docs/Zumrah_Presentation.pdf) — 15 slides covering the project journey, technical implementation, results, lessons learned, and live MVP demo.
-- [MVP demo (MP4)](docs/demo.mp4) — reserved link for the 2–3 minute walkthrough of student and administrator features.
-- **YouTube demo:** ` `
+- [MVP demo (MP4)](docs/demo.mp4) — 3-minute walkthrough of student and administrator features.
+- [YouTube demo](https://youtu.be/u6FjyFM-HP0)
 
 
 ## 11. Conclusion
