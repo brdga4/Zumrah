@@ -5,7 +5,7 @@
   --color-primary: #6F00FF;
   --color-primary-dark: #3B0270;
   --color-accent: #E9B3FB;
-  --color-background: #FFF1F1;
+  --color-background: #FCF6F0;
   --color-primary-subtle: color-mix(in srgb, var(--color-accent) 14%, var(--color-background));
   --color-primary-light: color-mix(in srgb, var(--color-accent) 28%, var(--color-background));
   --color-primary-border: color-mix(in srgb, var(--color-primary) 13%, var(--color-background));
