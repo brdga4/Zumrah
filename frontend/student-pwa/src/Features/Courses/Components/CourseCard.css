@@ -14,12 +14,12 @@
 
 .card.course-card:hover {
   border-color: var(--color-primary-border);
-  box-shadow: 0 16px 48px rgb(50 35 105 / 7%);
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--color-primary-dark) 7%, transparent);
 }
 
 /* Highlight enrolled courses */
 .course-card-enrolled {
-  background: linear-gradient(180deg, #f6f3ff 0%, var(--color-white) 45%);
+  background: linear-gradient(180deg, var(--color-primary-subtle) 0%, var(--color-background) 45%);
 }
 
 
@@ -78,6 +78,14 @@
 .course-card-primary-actions .zumrah-button {
   flex: 1;
   min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.course-card-primary-actions svg {
+  flex-shrink: 0;
 }
 
 .course-card-pending-content {
@@ -88,41 +96,13 @@
 }
 
 
-/* ==========================================
-   4. LEAVE COURSE BUTTON
-   Separate red action for leaving a course.
-   ========================================== */
-
 .course-card-leave {
   align-self: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px 12px;
-  background: transparent;
-  border: none;
-  color: var(--color-error);
-  font-family: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.course-card-leave:hover:not(:disabled) {
-  color: #a32f42;
-}
-
-.course-card-leave:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.course-card-leave:focus-visible {
-  outline: 2px solid var(--color-error);
-  outline-offset: 3px;
 }
 
 
 /* ==========================================
-   5. RESPONSIVE DESIGN
+   4. RESPONSIVE DESIGN
    Reduce padding on mobile screens.
    ========================================== */
 

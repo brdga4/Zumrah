@@ -9,5 +9,5 @@
   border-radius: var(--radius-lg, 1rem);
 
   /* Set the card background color */
-  background: var(--color-white);
+  background: var(--color-background);
 }

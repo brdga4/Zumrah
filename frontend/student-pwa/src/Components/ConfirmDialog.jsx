@@ -11,7 +11,7 @@ export default function ConfirmDialog({
   message,
   confirmLabel = "تأكيد",
   cancelLabel = "إلغاء",
-  loadingLabel = "جارٍ التأكيد...",
+  loadingLabel = "جارٍ التأكيد",
   destructive = false,
   loading = false,
   error,

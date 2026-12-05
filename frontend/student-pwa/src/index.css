@@ -1,31 +1,32 @@
 @import './fonts.css';
 
 :root {
-  /* Zumrah Design Tokens - Colors */
-  --color-primary: #6847E8;
-  --color-primary-dark: #4B35B5;
-  --color-primary-subtle: #F5F3FF;
-  --color-primary-border: #E3DDFE;
+  /* Shared brand colors and surfaces. */
+  --color-primary: #6F00FF;
+  --color-primary-dark: #3B0270;
+  --color-accent: #E9B3FB;
+  --color-background: #FFF1F1;
+  --color-primary-subtle: color-mix(in srgb, var(--color-accent) 14%, var(--color-background));
+  --color-primary-light: color-mix(in srgb, var(--color-accent) 28%, var(--color-background));
+  --color-primary-border: color-mix(in srgb, var(--color-primary) 13%, var(--color-background));
 
-  --color-background: #FAF9FE;
   --color-white: #FFFFFF;
 
   --color-neutral-900: #211C34;
-  --color-neutral-600: #716B80;
+  /* Keep muted labels readable on tinted surfaces. */
+  --color-neutral-600: color-mix(in srgb, var(--color-neutral-900) 8%, #716B80);
   --color-neutral-200: #E8E4F0;
 
   --color-error: #C63C52;
   --color-error-background: #FFF1F3;
 
-  --color-success: #16A34A;
-  --color-success-dark: #15803D;
-  --color-success-background: #F0FDF4;
+  /* Muted greens complement the brand and keep status text readable on the tint. */
+  --color-success: #2D7657;
+  --color-success-dark: #215943;
+  --color-success-background: #EAF5EE;
 
-  /* Shared soft purple surface */
-  --color-primary-light: #EFEAFD;
-
-  /* Shared font stack for both apps. */
-  --sans: 'Alexandria', Tahoma, Arial, sans-serif;
+  /* To restore Alexandria, change this stack and the input face below. */
+  --sans: 'Rubik', Tahoma, Arial, sans-serif;
   --heading: var(--sans);
 
 
@@ -57,7 +58,7 @@ textarea {
 }
 
 input:is(:not([type]), [type='text'], [type='search'], [type='email'], [type='password']) {
-  font-family: 'Alexandria Input', var(--sans);
+  font-family: 'Rubik Input', var(--sans);
 }
 
 #root {

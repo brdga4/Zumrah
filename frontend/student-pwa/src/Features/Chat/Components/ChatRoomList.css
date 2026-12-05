@@ -9,7 +9,7 @@
   gap: 16px;
   padding: 0 16px 20px;
   min-width: 0;
-  background: var(--color-white);
+  background: var(--color-background);
 }
 
 /* Chat room list heading */
@@ -30,7 +30,7 @@
   box-sizing: border-box;
   padding: 12px 14px;
 
-  background: #F8F7FC;
+  background: color-mix(in srgb, var(--color-primary-subtle) 45%, var(--color-background));
   border: 1px solid var(--color-neutral-200);
   border-radius: 12px;
 
@@ -41,13 +41,13 @@
 }
 
 .chat-room-search::placeholder {
-  color: #928CA0;
+  color: var(--color-neutral-600);
 }
 
 .chat-room-search:focus {
-  background: var(--color-white);
+  background: var(--color-background);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(104, 71, 232, 0.1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 
 /* ==========================================
@@ -73,21 +73,21 @@
   padding: 14px;
   border: 1px solid var(--color-neutral-200);
   border-radius: 12px;
-  background: var(--color-white);
+  background: var(--color-background);
   color: var(--color-neutral-900);
   font-family: inherit;
   text-align: start;
   cursor: pointer;
 }
 
-.chat-room-entry:hover {
+.chat-room-entry:hover:not(.chat-room-entry--active) {
   border-color: var(--color-primary);
-  background: #f6f3ff;
+  background: var(--color-primary-subtle);
 }
 
 /* Highlight the currently selected chat room */
 .chat-room-entry--active {
-  background: #F3EFFF;
+  background: var(--color-primary-light);
   border-color: var(--color-primary);
 }
 
@@ -169,7 +169,7 @@
   padding: 14px;
   border: 1px solid var(--color-primary-border);
   border-radius: 12px;
-  background: #F6F3FF;
+  background: var(--color-primary-subtle);
   color: var(--color-primary);
   font-size: 14px;
   font-weight: 600;
@@ -178,5 +178,5 @@
 }
 
 .chat-room-discover:hover {
-  background: #EDE7FF;
+  background: var(--color-primary-light);
 }

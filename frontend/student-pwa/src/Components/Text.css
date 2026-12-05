@@ -13,14 +13,13 @@
   color: var(--color-neutral-600);
 }
 
-/* Normal text size */
+/* Increase text sizes without scaling the rem-based layout. */
 .text-body {
-  font-size: var(--font-size-md, 1rem);
+  font-size: calc(1rem + 1px);
 }
 
-/* Small text size */
 .text-small {
-  font-size: var(--font-size-sm, 0.875rem);
+  font-size: calc(0.875rem + 1px);
 }
 
 /* Font weights */

@@ -1,5 +1,5 @@
 .college-page {
-  color: #211c34;
+  color: var(--color-neutral-900);
 }
 
 .college-page__header {
@@ -18,7 +18,7 @@
 
 .college-page h1 {
   margin: 0;
-  color: #211c34;
+  color: var(--color-neutral-900);
   font-size: 36px;
 }
 
@@ -28,7 +28,7 @@
 
 .college-page__description {
   margin: 12px 0 0;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-size: 18px;
 }
 
@@ -78,8 +78,8 @@
   flex-shrink: 0;
   place-items: center;
   border-radius: 16px;
-  color: #6847e8;
-  background: #f0ecff;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 
 .college-item__icon svg {
@@ -98,14 +98,14 @@
 
 .college-item h2 {
   margin: 0;
-  color: #211c34;
+  color: var(--color-neutral-900);
   font-size: 20px;
   font-weight: 700;
 }
 
 .college-item__majors-count {
   margin: 6px 0 0;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-size: 14px;
 }
 
@@ -124,9 +124,9 @@
   width: 100%;
   margin: 0;
   padding: 18px;
-  border: 1px dashed #e8e4f0;
+  border: 1px dashed var(--color-neutral-200);
   border-radius: 14px;
-  color: #716b80;
+  color: var(--color-neutral-600);
   text-align: center;
 }
 
@@ -137,7 +137,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-top: 1px solid #e8e4f0;
+  border-top: 1px solid var(--color-neutral-200);
 }
 
 .college-item__edit-button,
@@ -169,7 +169,7 @@
 }
 
 .college-state .text {
-  color: #716b80;
+  color: var(--color-neutral-600);
 }
 
 .college-state .zumrah-button {
@@ -192,9 +192,9 @@
   margin: 0;
   padding: 14px 18px;
   border-radius: 14px;
-  color: #14532d;
-  background: #f0fdf4;
-  box-shadow: 0 10px 30px rgb(33 28 52 / 14%);
+  color: var(--color-success-dark);
+  background: var(--color-success-background);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-neutral-900) 14%, transparent);
 }
 
 @media (max-width: 900px) {

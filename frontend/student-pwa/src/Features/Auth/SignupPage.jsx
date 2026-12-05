@@ -205,19 +205,8 @@ export default function SignupPage() {
           زُمْرَة
         </div>
 
-        <div className="hero">
-          <span className="eyebrow">
-            مساحتك الجامعية في مكان واحد
-          </span>
-
-          <p>
-            تواصل مع طلاب جامعتك واكتشف مقرراتك
-            وشارك المعرفة مع مجتمع يفهم رحلتك
-          </p>
-        </div>
-
         <div className="welcome-foot">
-          مجتمع جامعي يصنعه الطلاب للطلاب
+          زمرة مجتمع جامعي يصنعه الطلاب للطلاب
         </div>
       </section>
 

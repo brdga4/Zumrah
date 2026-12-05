@@ -26,7 +26,6 @@ body:has(.otp-page) {
   width: 100%;
   background: var(--color-background);
   color: var(--color-neutral-900);
-  font-family: 'Alexandria', sans-serif;
 }
 
 .otp-welcome {
@@ -37,7 +36,7 @@ body:has(.otp-page) {
   isolation: isolate;
   overflow: hidden;
   padding: clamp(32px, 5vw, 80px);
-  background: linear-gradient(148deg, #6948E8, var(--color-primary-dark));
+  background: linear-gradient(148deg, var(--color-primary), var(--color-primary-dark));
   color: var(--color-white);
 }
 
@@ -46,7 +45,7 @@ body:has(.otp-page) {
   content: '';
   position: absolute;
   z-index: -1;
-  border: 1px solid #ffffff24;
+  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
   border-radius: 50%;
 }
 
@@ -75,18 +74,18 @@ body:has(.otp-page) {
 }
 
 .otp-hero span {
-  color: #E0D9FF;
+  color: var(--color-primary-light);
   font-size: 13px;
 }
 
 .otp-hero p {
-  color: #E9E4FF;
+  color: var(--color-primary-light);
   font-size: 16px;
   line-height: 2.2;
 }
 
 .otp-footer {
-  color: #D8D0FF;
+  color: var(--color-primary-light);
   font-size: 12px;
 }
 
@@ -127,7 +126,7 @@ body:has(.otp-page) {
   padding: 17px 18px;
   border: 1px solid var(--color-primary-border);
   border-radius: 12px;
-  background: #F5F2FF;
+  background: var(--color-primary-light);
 }
 
 .otp-email-box span {

@@ -50,7 +50,7 @@
 /* Header and shared button styles on navigation links */
 .landing-page .landing-header {
   border-block-end: 1px solid var(--color-neutral-200);
-  background: var(--color-white);
+  background: var(--color-background);
 }
 
 .landing-page .landing-header-content {
@@ -113,9 +113,13 @@
   text-decoration: none;
 }
 
-/* The cover sits behind the copy on wide screens. */
 .landing-page .landing-hero {
-  background: linear-gradient(150deg, var(--color-white), var(--color-primary-subtle));
+  background: linear-gradient(
+    to bottom,
+    var(--color-background),
+    var(--color-primary-subtle) 45%,
+    var(--color-background)
+  );
 }
 
 .landing-page .landing-hero-content {
@@ -144,7 +148,7 @@
   inline-size: clamp(7rem, 15vw, 12rem);
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid var(--color-primary-border);
+  border: 1px solid var(--color-accent);
   border-radius: 50%;
   color: var(--color-primary);
   background: var(--color-primary-light);
@@ -217,6 +221,8 @@
 
 .landing-page .landing-team-list {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Give both rows the height of the tallest card on smaller screens. */
+  grid-auto-rows: 1fr;
   gap: 0.85rem;
   margin: 1rem 0 0;
 }
@@ -252,7 +258,7 @@
 
 /* Keep the project story readable above the team grid. */
 .landing-page .landing-project {
-  background: var(--color-primary-subtle);
+  background: color-mix(in srgb, var(--color-primary-subtle) 55%, var(--color-background));
   text-align: center;
 }
 
@@ -285,7 +291,6 @@
 }
 
 .landing-page .landing-member .text {
-  font-size: 0.875rem;
   line-height: 1.5;
   text-wrap: balance;
 }
@@ -293,6 +298,7 @@
 .landing-page .landing-member-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.45rem;
 }
 
@@ -426,10 +432,6 @@
     gap: 0 0.75rem;
   }
 
-  .landing-page .landing-desktop-action {
-    display: none;
-  }
-
   .landing-page .landing-hero-content {
     padding-block-start: 1rem;
   }
@@ -468,7 +470,8 @@
 }
 
 @media (max-width: 420px) {
-  .landing-page .landing-team-list {
-    grid-template-columns: minmax(0, 1fr);
+  .landing-page .landing-member {
+    /* Keep both 44px social buttons on one line in narrow cards. */
+    padding-inline: 0.65rem;
   }
 }

@@ -1,4 +1,4 @@
-import { BookOpen, ChevronDown, FolderOpen, Mail, MessageCircle, MessagesSquare } from "lucide-react";
+import { BookOpen, ChevronDown, FolderOpen, Mail, MessagesSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 import Card from "../../Components/Card";
 import Heading from "../../Components/Heading";
@@ -11,7 +11,7 @@ import "./LandingPage.css";
 const sectionLinks = [
   { href: "#landing-about", label: "عن زمرة" },
   { href: "#landing-team", label: "فريق زمرة" },
-  { href: "#landing-faq", label: "أسئلة" },
+  { href: "#landing-faq", label: "الأسئلة الشائعة" },
 ];
 
 const features = [
@@ -21,7 +21,7 @@ const features = [
     description: "انضم إلى مقررات تخصصك وتواصل مع زملائك",
   },
   {
-    Icon: MessageCircle,
+    Icon: MessagesSquare,
     title: "المحادثات الجامعية",
     description: "ناقش مقرراتك وتبادل المعرفة مع طلاب تخصصك",
   },
@@ -47,7 +47,7 @@ const team = [
   },
   {
     name: "أحمد الشهراني",
-    role: "Frontend Developer",
+    role: "Lead Frontend Developer",
     githubUrl: "https://github.com/AhmedAlshahrani1",
     linkedinUrl: "https://www.linkedin.com/in/ahmed-alshahrani-35275138a/",
   },
@@ -87,9 +87,6 @@ export default function LandingPage() {
           <Logo className="landing-header-logo" />
           <nav className="landing-actions landing-header-actions" aria-label="روابط الحساب">
             <Link className="landing-auth-link" to="/login">تسجيل الدخول</Link>
-            <Link className="landing-action landing-desktop-action zumrah-button zumrah-button--primary zumrah-button--sm" to="/signup">
-              إنشاء حساب
-            </Link>
           </nav>
           <nav className="landing-section-links" aria-label="أقسام الصفحة">
             {sectionLinks.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
@@ -115,9 +112,6 @@ export default function LandingPage() {
             <div className="landing-actions">
               <Link className="landing-action zumrah-button zumrah-button--primary zumrah-button--md" to="/signup">
                 انضم إلى زمرة
-              </Link>
-              <Link className="landing-action landing-desktop-action zumrah-button zumrah-button--secondary zumrah-button--md" to="/login">
-                تسجيل الدخول
               </Link>
             </div>
           </div>
@@ -166,7 +160,7 @@ export default function LandingPage() {
                   <li key={name}>
                     <Card className="landing-member">
                       <Heading level={3} className="landing-member-name">{name}</Heading>
-                      <Text tone="muted" lang="en" dir="ltr">{role}</Text>
+                      <Text tone="muted" size="small" lang="en" dir="ltr">{role}</Text>
                       <div className="landing-member-links" dir="ltr">
                         <a href={githubUrl} aria-label={`GitHub ${name}`}>
                           <svg width="20" height="20" aria-hidden="true"><use href="/icons.svg#github-icon" /></svg>
@@ -191,7 +185,7 @@ export default function LandingPage() {
         </div>
 
         <section className="landing-container landing-faq" id="landing-faq" aria-labelledby="landing-faq-title">
-          <Heading level={2} id="landing-faq-title" className="landing-section-title">أسئلة</Heading>
+          <Heading level={2} id="landing-faq-title" className="landing-section-title">الأسئلة الشائعة</Heading>
           <div className="landing-faq-list">
             {faqItems.map(({ question, answer }) => (
               <details key={question} className="card">

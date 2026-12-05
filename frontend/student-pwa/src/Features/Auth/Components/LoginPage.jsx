@@ -88,16 +88,6 @@ export default function LoginPage() {
           زُمْرَة
         </div>
 
-        <div className="hero">
-          <span className="eyebrow">
-            مساحتك الجامعية في مكان واحد
-          </span>
-          <p>
-            تواصل مع طلاب جامعتك واكتشف مقرراتك
-            وشارك المعرفة مع مجتمع يفهم رحلتك
-          </p>
-        </div>
-
         <div className="welcome-foot">
           زمرة مجتمع جامعي يصنعه الطلاب للطلاب
         </div>
