@@ -5,7 +5,7 @@
   padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
   align-items: center;
   border-radius: var(--radius-pill, 999rem);
-  font-size: var(--font-size-xs, 0.75rem);
+  font-size: var(--font-size-xs, calc(0.75rem + 1px));
   font-weight: var(--font-weight-semibold, 600);
 }
 

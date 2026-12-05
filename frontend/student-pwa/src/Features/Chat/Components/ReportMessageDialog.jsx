@@ -95,16 +95,16 @@ export default function ReportMessageDialog({
 
       // Handle different HTTP errors returned by the backend
       if (err.status === 409) {
-        setError("سبق لك الإبلاغ عن هذه الرسالة.");
+        setError("سبق لك الإبلاغ عن هذه الرسالة");
 
       } else if (err.status === 403) {
-        setError("ليس لديك صلاحية للإبلاغ عن هذه الرسالة.");
+        setError("ليس لديك صلاحية للإبلاغ عن هذه الرسالة");
 
       } else if (err.status === 404) {
-        setError("الرسالة غير موجودة.");
+        setError("الرسالة غير موجودة");
 
       } else {
-        setError("تعذر إرسال البلاغ. حاول مرة أخرى.");
+        setError("تعذر إرسال البلاغ، حاول مرة أخرى");
       }
 
     } finally {
@@ -164,7 +164,7 @@ export default function ReportMessageDialog({
               className="report-dialog-description"
               id="report-dialog-description"
             >
-              تم إرسال البلاغ بنجاح، وهو بانتظار المراجعة.
+              تم إرسال البلاغ بنجاح وهو بانتظار المراجعة
             </p>
 
             {/* Close the confirmation dialog */}
@@ -271,7 +271,7 @@ export default function ReportMessageDialog({
                 disabled={isSubmitting}
               >
                 {isSubmitting
-                  ? "جارٍ الإرسال..."
+                  ? "جارٍ الإرسال"
                   : "إرسال البلاغ"}
               </button>
             </div>

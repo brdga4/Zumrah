@@ -1,5 +1,5 @@
 .major-page {
-  color: #211c34;
+  color: var(--color-neutral-900);
 }
 
 .major-page__header {
@@ -31,7 +31,7 @@
 .major-page__header p {
   max-width: 720px;
   margin-top: 10px;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-size: 17px;
   line-height: 1.8;
 }
@@ -92,7 +92,7 @@
   justify-content: space-between;
   gap: 14px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e8e4f0;
+  border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .major-group__heading {
@@ -108,8 +108,8 @@
   place-items: center;
   flex-shrink: 0;
   border-radius: 16px;
-  color: #6847e8;
-  background: #f0ecff;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 
 .major-group__icon svg {
@@ -123,7 +123,7 @@
 
 .major-group__heading p {
   margin-top: 4px;
-  color: #716b80;
+  color: var(--color-neutral-600);
 }
 
 .major-group__add-button {
@@ -144,7 +144,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 13px 0;
-  border-bottom: 1px solid #eeeaf4;
+  border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .major-row:last-child {
@@ -156,7 +156,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #211c34;
+  color: var(--color-neutral-900);
   font-size: 15px;
   font-weight: 700;
 }
@@ -164,7 +164,7 @@
 .major-row__name svg {
   width: 22px;
   height: 22px;
-  color: #6847e8;
+  color: var(--color-primary);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
@@ -178,9 +178,9 @@
 .major-group__empty {
   margin-top: 22px;
   padding: 20px;
-  border: 1px dashed #dcd5e8;
+  border: 1px dashed var(--color-neutral-200);
   border-radius: 14px;
-  color: #716b80;
+  color: var(--color-neutral-600);
   text-align: center;
 }
 
@@ -195,7 +195,7 @@
   width: 42px;
   height: 42px;
   margin-bottom: 12px;
-  color: #6847e8;
+  color: var(--color-primary);
 }
 
 .major-page__empty h2 {
@@ -203,7 +203,7 @@
 }
 
 .major-page__empty .text {
-  color: #716b80;
+  color: var(--color-neutral-600);
 }
 
 .major-page__error {

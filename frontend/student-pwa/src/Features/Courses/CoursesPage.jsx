@@ -50,8 +50,8 @@ export default function CoursesPage() {
         ...current,
         loading: false,
         error: list === "available"
-          ? "تعذر تحديث قائمة المقررات المتاحة. أعد المحاولة لتحميل القائمة."
-          : "تعذر تحديث قائمة المقررات المسجّلة. أعد المحاولة لتحميل القائمة.",
+          ? "تعذر تحديث قائمة المقررات المتاحة، أعد المحاولة لتحميل القائمة"
+          : "تعذر تحديث قائمة المقررات المسجّلة، أعد المحاولة لتحميل القائمة",
       }));
     });
   }, []);
@@ -153,7 +153,7 @@ export default function CoursesPage() {
         ...current,
         courses: current.courses.filter((course) => course.courseId !== courseId),
       }));
-      notify({ id: toastId, type: "success", message: "تم الانضمام إلى المقرر بنجاح." });
+      notify({ id: toastId, type: "success", message: "تم الانضمام إلى المقرر بنجاح" });
       // A failed refresh must not be reported as a failed enrollment.
       await refreshCourseLists();
     } finally {
@@ -189,8 +189,8 @@ export default function CoursesPage() {
         console.error('Failed to leave course:', error);
         if (mountedRef.current && error.status !== 401) {
           setLeaveError(error.status === 404
-            ? "أنت غير مسجل في هذا المقرر."
-            : "تعذر مغادرة المقرر. حاول مرة أخرى.");
+            ? "أنت غير مسجل في هذا المقرر"
+            : "تعذر مغادرة المقرر، حاول مرة أخرى");
         }
         return;
       }
@@ -203,7 +203,7 @@ export default function CoursesPage() {
       setCourseToLeave(null);
       const toastId = `course-leave-${courseId}`;
       dismiss(toastId);
-      notify({ id: toastId, type: "success", message: "تمت مغادرة المقرر بنجاح." });
+      notify({ id: toastId, type: "success", message: "تمت مغادرة المقرر بنجاح" });
       // Refresh errors remain list errors after the withdrawal has succeeded.
       await refreshCourseLists();
     } finally {
@@ -231,7 +231,7 @@ export default function CoursesPage() {
           {/* Display shared loading feedback without hiding the Welcome section. */}
           {enrolledList.loading && (
             <div className="courses-list-status">
-              <LoadingIndicator label="جارٍ تحميل المقررات المسجّلة..." />
+              <LoadingIndicator label="جارٍ تحميل المقررات المسجّلة" />
             </div>
           )}
           {enrolledList.error && (
@@ -244,7 +244,7 @@ export default function CoursesPage() {
           )}
           <div className="courses-grid">
             {!enrolledList.loading && !enrolledList.error && enrolledList.courses.length === 0 ? (
-              <p>لم تنضم إلى أي مقرر بعد.</p>
+              <p>لم تنضم إلى أي مقرر بعد</p>
             ) : (
               enrolledList.courses.map((course) => (
                 <CourseCard
@@ -271,7 +271,7 @@ export default function CoursesPage() {
           <h2 id="available-courses-title">المقررات المتاحة لتخصصك</h2>
           {availableList.loading && (
             <div className="courses-list-status">
-              <LoadingIndicator label="جارٍ تحميل المقررات المتاحة..." />
+              <LoadingIndicator label="جارٍ تحميل المقررات المتاحة" />
             </div>
           )}
           {availableList.error && (
@@ -286,7 +286,7 @@ export default function CoursesPage() {
           <div className="courses-grid">
 
             {!availableList.loading && !availableList.error && availableCourses.length === 0 ? (
-              <p>لا توجد مقررات متاحة لتخصصك حاليًا.</p>
+              <p>لا توجد مقررات متاحة لتخصصك حاليًا</p>
             ) : availableCourses.map((course) => (
                 <CourseCard
                   key={course.courseId}
@@ -305,9 +305,9 @@ export default function CoursesPage() {
         <ConfirmDialog
           open
           title="مغادرة المقرر"
-          message={`هل انت متأكدمن مغادرة مقرر ${courseToLeave.courseName} `}
+          message={`هل أنت متأكد من مغادرة مقرر ${courseToLeave.courseName}؟`}
           confirmLabel="مغادرة المقرر"
-          loadingLabel="جارٍ مغادرة المقرر..."
+          loadingLabel="جارٍ مغادرة المقرر"
           destructive
           loading={pendingCourses[courseToLeave.courseId] === "leave"}
           error={leaveError}

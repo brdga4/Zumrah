@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BookOpen, LogOut, MessageCircle, UserRound } from 'lucide-react';
+import { BookOpen, LogOut, MessagesSquare, UserRound } from 'lucide-react';
 import Logo from '../Logo';
 import { clearAccessToken } from '../../Features/Auth/authSession';
 
 const studentItems = [
   { id: 'home', label: 'الرئيسية', href: '/home', icon: BookOpen },
-  { id: 'chat', label: 'المحادثات', href: '/chat', icon: MessageCircle },
+  { id: 'chat', label: 'المحادثات', href: '/chat', icon: MessagesSquare },
   { id: 'profile', label: 'الملف الشخصي', href: '/profile', icon: UserRound },
 ];
 

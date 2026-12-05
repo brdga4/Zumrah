@@ -1,4 +1,5 @@
 // 1. Import shared UI components
+import { Hand } from "lucide-react";
 import Badge from "../../../Components/Badge";
 import Heading from "../../../Components/Heading";
 import Text from "../../../Components/Text";
@@ -22,7 +23,11 @@ export default function WelcomeSection({ student }) {
         )}
 
         <Heading level={2} className="welcome-title">
-         يا هلا <span className="welcome-name">{firstName} 👋 </span>
+          أهلا{" "}
+          <span className="welcome-name">
+            {firstName}{" "}
+            <Hand size="0.8em" aria-hidden="true" />
+          </span>
         </Heading>
 
         <Text tone="muted" className="welcome-meta">

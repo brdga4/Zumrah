@@ -1,5 +1,5 @@
 .course-page {
-  color: #211c34;
+  color: var(--color-neutral-900);
 }
 
 .course-page h1,
@@ -30,7 +30,7 @@
 .course-page__header p {
   max-width: 720px;
   margin-top: 10px;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-size: 17px;
   line-height: 1.8;
 }
@@ -76,7 +76,7 @@
 
 .course-page__results-count {
   padding-bottom: 13px;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-weight: 700;
 }
 
@@ -94,17 +94,17 @@
 .course-table th,
 .course-table td {
   padding: 20px 24px;
-  border-bottom: 1px solid #eeeaf4;
+  border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .course-table th {
-  color: #716b80;
-  background: #fcfbff;
+  color: var(--color-neutral-600);
+  background: color-mix(in srgb, var(--color-primary-subtle) 45%, var(--color-background));
   font-size: 15px;
 }
 
 .course-table td {
-  color: #211c34;
+  color: var(--color-neutral-900);
   font-size: 17px;
   font-weight: 700;
 }
@@ -128,7 +128,7 @@
   width: 42px;
   height: 42px;
   margin-bottom: 12px;
-  color: #6847e8;
+  color: var(--color-primary);
 }
 
 .course-page__empty h2 {
@@ -136,7 +136,7 @@
 }
 
 .course-page__empty .text {
-  color: #716b80;
+  color: var(--color-neutral-600);
   line-height: 1.8;
 }
 

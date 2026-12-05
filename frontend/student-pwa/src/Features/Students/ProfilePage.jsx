@@ -97,7 +97,7 @@ export default function ProfilePage() {
         if (active) {
           setFeedback({
             type: "error",
-            message: "تعذر تحميل بيانات الملف الشخصي.",
+            message: "تعذر تحميل بيانات الملف الشخصي",
           });
         }
       })
@@ -141,7 +141,7 @@ export default function ProfilePage() {
     if (!name.trim()) {
       setFeedback({
         type: "error",
-        message: "الاسم لا يمكن أن يكون فارغًا.",
+        message: "الاسم لا يمكن أن يكون فارغًا",
       });
       return;
     }
@@ -150,7 +150,7 @@ export default function ProfilePage() {
     if (!majorId) {
       setFeedback({
         type: "error",
-        message: "يرجى اختيار التخصص.",
+        message: "يرجى اختيار التخصص",
       });
       return;
     }
@@ -206,7 +206,7 @@ export default function ProfilePage() {
       setFeedback({
         type: "success",
         message: majorChanged
-          ? "تم حفظ التغييرات. تم إلغاء تسجيلاتك السابقة في المقررات بسبب تغيير التخصص."
+          ? "تم حفظ التغييرات وإلغاء تسجيلاتك السابقة في المقررات بسبب تغيير التخصص"
           : "تم حفظ التغييرات بنجاح",
       });
 
@@ -218,12 +218,12 @@ export default function ProfilePage() {
         type: "error",
         message:
           error.status === 400
-            ? "البيانات المدخلة غير صحيحة."
+            ? "البيانات المدخلة غير صحيحة"
             : error.status === 401
-              ? "انتهت صلاحية تسجيل الدخول. يرجى تسجيل الدخول مجددًا."
+              ? "انتهت صلاحية تسجيل الدخول، يرجى تسجيل الدخول مجددًا"
               : error.status === 403
-                ? "ليس لديك صلاحية لتعديل الملف الشخصي."
-                : "تعذر حفظ التغييرات. حاول مرة أخرى.",
+                ? "ليس لديك صلاحية لتعديل الملف الشخصي"
+                : "تعذر حفظ التغييرات، حاول مرة أخرى",
       });
 
     } finally {
@@ -285,12 +285,12 @@ export default function ProfilePage() {
     >
       {isLoading ? (
         <div className="profile-loading">
-          <LoadingIndicator label="جارٍ تحميل بيانات الملف الشخصي..." />
+          <LoadingIndicator label="جارٍ تحميل بيانات الملف الشخصي" />
         </div>
       ) : (
         <Card className="profile-card">
           {!student ? (
-            <p role="alert">تعذر عرض الملف الشخصي. حاول تحديث الصفحة.</p>
+            <p role="alert">تعذر عرض الملف الشخصي، حاول تحديث الصفحة</p>
           ) : (
             <form className="profile-form" onSubmit={handleSave}>
               <Avatar name={student.name?.trim() || "ط"} size="small" />
@@ -353,7 +353,7 @@ export default function ProfilePage() {
 
                 {majorsError && (
                   <p className="profile-feedback profile-feedback--error" role="alert">
-                    تعذر تحميل قائمة التخصصات.
+                    تعذر تحميل قائمة التخصصات
                   </p>
                 )}
               </section>
@@ -384,7 +384,7 @@ export default function ProfilePage() {
                   disabled={!hasChanges}
                   loading={isSaving}
                 >
-                  {isSaving ? "جارٍ الحفظ..." : "حفظ التغييرات"}
+                  {isSaving ? "جارٍ الحفظ" : "حفظ التغييرات"}
                 </Button>
               </div>
             </form>

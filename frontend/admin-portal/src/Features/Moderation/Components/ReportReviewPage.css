@@ -63,8 +63,8 @@
   display: grid;
   place-items: center;
   border-radius: 18px;
-  background: #eee8ff;
-  color: #6847ee;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
   font-weight: 800;
 }
 
@@ -148,7 +148,7 @@
 
 .report-card__details dt,
 .report-panel__details dt {
-  color: #938aa4;
+  color: var(--color-neutral-600);
   font-size: 0.74rem;
 }
 
@@ -172,7 +172,7 @@
   inset: 0;
   display: flex;
   justify-content: flex-start;
-  background: rgb(27 22 46 / 38%);
+  background: color-mix(in srgb, var(--color-neutral-900) 38%, transparent);
 }
 
 .report-panel {
@@ -180,8 +180,8 @@
   min-height: 100%;
   padding: 36px;
   overflow-y: auto;
-  background: #fff;
-  box-shadow: -18px 0 48px rgb(36 27 73 / 18%);
+  background: var(--color-background);
+  box-shadow: -18px 0 48px color-mix(in srgb, var(--color-neutral-900) 18%, transparent);
 }
 
 .report-panel__close-button {
@@ -190,10 +190,10 @@
   height: 42px;
   place-items: center;
   padding: 0;
-  border: 1px solid #e6e0f0;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 13px;
-  background: #fff;
-  color: #514964;
+  background: var(--color-background);
+  color: var(--color-neutral-600);
   cursor: pointer;
   font-size: 1.7rem;
   line-height: 1;
@@ -226,9 +226,9 @@
 
 .report-panel__message {
   padding: 18px;
-  border: 1px solid #e9e3f4;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 16px;
-  background: #fbfaff;
+  background: color-mix(in srgb, var(--color-primary-subtle) 45%, var(--color-background));
 }
 
 .report-panel__details {
@@ -239,7 +239,7 @@
 
 .report-panel__details div {
   padding-bottom: 14px;
-  border-bottom: 1px solid #eee9f5;
+  border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .report-panel__actions {

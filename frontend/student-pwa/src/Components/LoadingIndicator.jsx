@@ -1,7 +1,7 @@
 import "./LoadingIndicator.css";
 
 export default function LoadingIndicator({
-  label = "جارٍ التحميل...",
+  label = "جارٍ التحميل",
   size = "sm",
   inline = false,
   decorative = false,

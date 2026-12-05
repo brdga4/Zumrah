@@ -23,7 +23,7 @@
 .assignment-panel__header .text,
 .assignment-panel__empty .text {
   margin: 0;
-  color: #756f8f;
+  color: var(--color-neutral-600);
   font-size: 1.05rem;
   line-height: 1.8;
 }
@@ -76,7 +76,7 @@
   align-items: start;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid #e8e4f1;
+  border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .assignment-panel__header h2 {
@@ -93,7 +93,7 @@
   margin: 0;
   padding: 0;
   flex-direction: column;
-  border: 1px solid #e5e1f1;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 1rem;
   list-style: none;
 }
@@ -104,7 +104,7 @@
   padding: 0.85rem 1rem;
   align-items: center;
   gap: 0.85rem;
-  border-bottom: 1px solid #e8e4f1;
+  border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .assignment-row:last-child {
@@ -112,7 +112,7 @@
 }
 
 .assignment-row:hover {
-  background: #faf8ff;
+  background: color-mix(in srgb, var(--color-primary-subtle) 45%, var(--color-background));
 }
 
 .assignment-course-code {
@@ -146,7 +146,7 @@
 
 .assignment-panel__empty {
   margin: auto 0;
-  border: 1px dashed #ddd7ee;
+  border: 1px dashed var(--color-neutral-200);
 }
 
 .assignment-panel__empty h3 {
@@ -155,7 +155,7 @@
 
 .assignment-panel__state,
 .assignment-page__state {
-  color: #756f8f;
+  color: var(--color-neutral-600);
 }
 
 .assignment-error {
