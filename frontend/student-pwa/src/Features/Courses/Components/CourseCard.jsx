@@ -3,6 +3,7 @@
 // Import reusable React components from the shared Components folder.
 // ==========================================
 
+import { FolderOpen, MessagesSquare } from "lucide-react";
 import Card from "../../../Components/Card";
 import Badge from "../../../Components/Badge";
 import Heading from "../../../Components/Heading";
@@ -74,7 +75,7 @@ export default function CourseCard({
             {enrolling ? (
               <span className="course-card-pending-content">
                 <LoadingIndicator inline decorative />
-                جارٍ التسجيل...
+                جارٍ التسجيل
               </span>
             ) : (
               "التسجيل في المقرر"
@@ -94,24 +95,27 @@ export default function CourseCard({
             <div className="course-card-primary-actions">
 
               <Button variant="secondary" size="sm" onClick={onOpenChat}>
+                <MessagesSquare size={16} aria-hidden="true" />
                 المحادثة
               </Button>
 
               <Button variant="secondary" size="sm" onClick={onOpenFiles}>
+                <FolderOpen size={16} aria-hidden="true" />
                 الملفات
               </Button>
 
             </div>
 
-            <button
-              type="button"
+            <Button
+              variant="danger-text"
+              size="sm"
               className="course-card-leave"
               onClick={onLeave}
               disabled={disabled}
               aria-haspopup="dialog"
             >
               مغادرة المقرر
-            </button>
+            </Button>
 
           </>
 

@@ -9,3 +9,8 @@
   margin-block-start: 12px;
   text-align: center;
 }
+
+/* Share the welcome-panel background between student Login and Signup. */
+:is(.zumrah-login, .zumrah-signup) .welcome {
+  background: var(--color-primary);
+}

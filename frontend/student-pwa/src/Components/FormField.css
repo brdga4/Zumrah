@@ -7,7 +7,7 @@
 
 .zumrah-field > label {
   color: var(--color-neutral-900);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -20,14 +20,14 @@
   border: 1px solid var(--color-neutral-200);
   border-radius: 11px;
   color: var(--color-neutral-900);
-  background: var(--color-white);
+  background: var(--color-background);
   outline: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
 }
 
 .zumrah-field > input::placeholder {
-  color: #9B9DAA;
+  color: var(--color-neutral-600);
 }
 
 .zumrah-field > :is(input, select):focus {
@@ -36,20 +36,20 @@
 }
 
 .zumrah-field > :is(input, select):disabled {
-  background: #F7F7FB;
-  color: #999AA8;
+  background: color-mix(in srgb, var(--color-neutral-200) 32%, var(--color-background));
+  color: var(--color-neutral-600);
   cursor: not-allowed;
 }
 
 .zumrah-field > :is(input, select)[aria-invalid="true"] {
   border-color: var(--color-error);
-  box-shadow: 0 0 0 2px #C52C4518;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-error) 9.4%, transparent);
 }
 
 .zumrah-field-error {
   display: block;
   color: var(--color-error);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   margin-top: 1px;
 }

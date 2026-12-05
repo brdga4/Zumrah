@@ -1,5 +1,5 @@
 .dashboard-page {
-  color: #211c34;
+  color: var(--color-neutral-900);
 }
 
 .dashboard-page h1,
@@ -23,7 +23,7 @@
 
 .dashboard-section__header p {
   margin-top: 8px;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-size: 17px;
   line-height: 1.8;
 }
@@ -58,8 +58,8 @@
   height: 48px;
   place-items: center;
   border-radius: 16px;
-  color: #6847e8;
-  background: #f0ecff;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 
 .module-card__icon svg {
@@ -74,7 +74,7 @@
 
 .module-card p {
   margin-top: 8px;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -106,7 +106,7 @@
   width: fit-content;
   margin-top: auto;
   padding-top: 20px;
-  color: #a59eb5;
+  color: var(--color-neutral-600);
   font-weight: 700;
 }
 

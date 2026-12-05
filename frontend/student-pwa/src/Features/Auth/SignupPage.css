@@ -42,11 +42,6 @@ body:has(.zumrah-signup) {
 /* Purple welcome section */
 .zumrah-signup .welcome {
   padding: clamp(32px, 5vw, 80px);
-  background: linear-gradient(
-    148deg,
-    #6948E8 0%,
-    var(--color-primary-dark) 100%
-  );
   color: var(--color-white);
   display: flex;
   flex-direction: column;
@@ -60,7 +55,7 @@ body:has(.zumrah-signup) {
 .zumrah-signup .welcome::after {
   content: "";
   position: absolute;
-  border: 1px solid #ffffff24;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
   border-radius: 50%;
   z-index: -1;
 }
@@ -89,28 +84,7 @@ body:has(.zumrah-signup) {
   letter-spacing: 0;
 }
 
-/* Welcome text */
-.zumrah-signup .hero {
-  max-width: 530px;
-  margin: auto 0;
-}
-
-.zumrah-signup .eyebrow {
-  color: #E0D9FF;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.2px;
-}
-
-.zumrah-signup .hero p {
-  color: #E9E4FF;
-  line-height: 2.2;
-  font-size: 16px;
-  max-width: 460px;
-}
-
 .zumrah-signup .welcome-foot {
-  color: #D8D0FF;
   font-size: 12px;
 }
 
@@ -160,7 +134,7 @@ body:has(.zumrah-signup) {
 /* University detected from email */
 .zumrah-signup .signup-university {
   border: 1px solid var(--color-primary-border);
-  background: #F5F2FF;
+  background: var(--color-primary-light);
   border-radius: 12px;
   padding: 12px 16px;
   display: flex;
@@ -194,7 +168,7 @@ body:has(.zumrah-signup) {
 }
 
 .zumrah-signup .signup-action .zumrah-button:focus-visible {
-  outline: 3px solid #B9ACFF;
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -236,15 +210,6 @@ body:has(.zumrah-signup) {
   .zumrah-signup .welcome {
     min-height: 265px;
     padding: 29px 26px;
-  }
-
-  .zumrah-signup .hero {
-    margin: 35px 0 25px;
-  }
-
-  .zumrah-signup .hero p {
-    font-size: 12px;
-    margin: 0;
   }
 
   .zumrah-signup .welcome-foot {

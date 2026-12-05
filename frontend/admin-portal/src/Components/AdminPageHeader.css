@@ -23,7 +23,7 @@
 
 .admin-page-header__title {
   margin: 0;
-  color: #211c34;
+  color: var(--color-neutral-900);
   font-size: clamp(1.35rem, 1.8vw, 1.85rem);
   font-weight: 700;
   line-height: 1.2;
@@ -31,7 +31,7 @@
 
 .admin-page-header__description {
   margin: 0;
-  color: #716b80;
+  color: var(--color-neutral-600);
   font-size: clamp(0.95rem, 1.8vw, 1.1rem);
   font-weight: 500;
   line-height: 1.7;

@@ -6,7 +6,7 @@
   gap: 20px;
   border: 1px solid var(--color-neutral-200);
   border-radius: 20px;
-  background: linear-gradient(270deg, #f6f3ff 0%, var(--color-white) 70%);
+  background: linear-gradient(270deg, var(--color-primary-subtle) 0%, var(--color-background) 70%);
 }
 
 /* 2. Purple accent bar */
@@ -46,9 +46,13 @@
   color: var(--color-primary);
 }
 
+.welcome-name > svg {
+  vertical-align: middle;
+}
+
 /* 7. Welcome description */
 .welcome-section .welcome-meta {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
@@ -60,6 +64,6 @@
   }
 
   .welcome-section .welcome-meta {
-    font-size: 14px;
+    font-size: 15px;
   }
 }

@@ -346,7 +346,7 @@ useEffect(() => {
       <div className="chat-composer">
         <input
           type="text"
-          placeholder="اكتب رسالتك..."
+          placeholder="اكتب رسالتك"
           aria-label="نص الرسالة"
           maxLength={MAX_MESSAGE_LENGTH}
           value={messageText}

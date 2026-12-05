@@ -10,7 +10,7 @@
   max-block-size: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
   overflow-y: auto;
   overscroll-behavior: contain;
-  font: 14px/1.6 var(--sans);
+  font: 15px/1.6 var(--sans);
   text-align: start;
 }
 
