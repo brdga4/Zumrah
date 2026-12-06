@@ -64,7 +64,7 @@
 .profile-email dt {
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-neutral-900);
+  color: var(--color-text);
 }
 
 .profile-email dd {

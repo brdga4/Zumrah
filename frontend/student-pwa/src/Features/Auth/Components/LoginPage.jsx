@@ -9,7 +9,7 @@ import '../authForm.css';
 import './LoginPage.css';
 
 const fieldValidators = { universityEmail: universityEmailError, password: loginPasswordError };
-const loginFailureMessage = 'تعذّر تسجيل الدخول حاول مرة أخرى';
+const loginFailureMessage = 'تعذّر تسجيل الدخول، حاول مرة أخرى';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -83,12 +83,12 @@ export default function LoginPage() {
 
   return (
     <main className="zumrah-login" dir="rtl">
-      <section className="welcome" aria-label="مرحبًا بك في زمرة">
-        <div className="brand" aria-label="زُمْرَة">
+      <section className="auth-welcome" aria-label="مرحبًا بك في زمرة">
+        <div className="auth-welcome-brand" aria-label="زُمْرَة">
           زُمْرَة
         </div>
 
-        <div className="welcome-foot">
+        <div className="auth-welcome-tagline">
           زمرة مجتمع جامعي يصنعه الطلاب للطلاب
         </div>
       </section>
@@ -106,7 +106,7 @@ export default function LoginPage() {
             <InputField
               id="universityEmail"
               name="universityEmail"
-              label="الإيميل الجامعي"
+              label="البريد الجامعي"
               type="email"
               inputMode="email"
               autoComplete="username"
@@ -135,7 +135,7 @@ export default function LoginPage() {
               {isLoading ? (
                 <span className="login-loading">
                   <span className="login-spinner" aria-hidden="true" />
-                  جاري تسجيل الدخول
+                  جارٍ تسجيل الدخول
                 </span>
               ) : (
                 "تسجيل الدخول"

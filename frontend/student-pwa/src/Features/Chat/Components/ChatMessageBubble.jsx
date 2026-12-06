@@ -8,6 +8,8 @@ export default function ChatMessageBubble({ message, isOutgoing }) {
   const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
   const [isReported, setIsReported] = useState(false);
   const menuRef = useRef(null);
+  // The menu closes on open, so restore focus to its persistent trigger.
+  const optionsButtonRef = useRef(null);
 
   // Only allow reporting other students' messages with a valid message ID
   const canReport = !isOutgoing && Boolean(message.messageId);
@@ -39,6 +41,7 @@ export default function ChatMessageBubble({ message, isOutgoing }) {
               {canReport && (
                 <div className="chat-message-actions" ref={menuRef}>
                   <button
+                    ref={optionsButtonRef}
                     type="button"
                     className="chat-message-options-button"
                     aria-label="خيارات الرسالة"
@@ -86,6 +89,7 @@ export default function ChatMessageBubble({ message, isOutgoing }) {
       {isReportDialogOpen && (
         <ReportMessageDialog
           message={message}
+          returnFocusRef={optionsButtonRef}
           onClose={() => setIsReportDialogOpen(false)}
           onReported={() => setIsReported(true)}
         />

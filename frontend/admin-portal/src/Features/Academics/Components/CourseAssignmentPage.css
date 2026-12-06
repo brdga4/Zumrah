@@ -1,7 +1,7 @@
 .assignment-page {
   min-height: 100%;
   padding: 3rem;
-  color: #1c1738;
+  color: var(--color-text);
 }
 
 .assignment-page__header {

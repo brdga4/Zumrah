@@ -1,35 +1,10 @@
-
-/* Zumrah Sign-up Page */
-/* Based on the approved auth.css design */
-
-/* Override default Vite layout styles */
-body:has(.zumrah-signup) {
-  display: block;
-  margin: 0;
-  min-width: 320px;
-  background: var(--color-background);
-}
-
-#root:has(.zumrah-signup) {
-  width: 100%;
-  max-width: none;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  text-align: initial;
-}
-
-/* Main page */
 .zumrah-signup {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr 1fr;
   width: 100%;
   min-height: 100vh;
-  direction: rtl;
-  color-scheme: light;
   background: var(--color-background);
-  color: var(--color-neutral-900);
   text-align: start;
 }
 
@@ -37,55 +12,6 @@ body:has(.zumrah-signup) {
 .zumrah-signup *::before,
 .zumrah-signup *::after {
   box-sizing: border-box;
-}
-
-/* Purple welcome section */
-.zumrah-signup .welcome {
-  padding: clamp(32px, 5vw, 80px);
-  color: var(--color-white);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.zumrah-signup .welcome::before,
-.zumrah-signup .welcome::after {
-  content: "";
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  border-radius: 50%;
-  z-index: -1;
-}
-
-.zumrah-signup .welcome::before {
-  width: 630px;
-  height: 630px;
-  bottom: -310px;
-  left: -200px;
-}
-
-.zumrah-signup .welcome::after {
-  width: 440px;
-  height: 440px;
-  top: 8%;
-  left: -170px;
-}
-
-/* Logo */
-.zumrah-signup .brand {
-  display: inline-block;
-  align-self: flex-start;
-  font-weight: 700;
-  font-size: 42px;
-  line-height: 1.8;
-  letter-spacing: 0;
-}
-
-.zumrah-signup .welcome-foot {
-  font-size: 12px;
 }
 
 /* Sign-up panel */
@@ -104,7 +30,6 @@ body:has(.zumrah-signup) {
 
 /* Headings */
 .zumrah-signup .signup-card h1 {
-  color: var(--color-neutral-900);
   font-size: clamp(26px, 2.3vw, 35px);
   line-height: 1.5;
   letter-spacing: -0.7px;
@@ -169,7 +94,6 @@ body:has(.zumrah-signup) {
 
 .zumrah-signup .signup-action .zumrah-button:focus-visible {
   outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
 }
 
 /* Login link */
@@ -205,15 +129,6 @@ body:has(.zumrah-signup) {
 @media (max-width: 800px) {
   .zumrah-signup {
     grid-template-columns: 1fr;
-  }
-
-  .zumrah-signup .welcome {
-    min-height: 265px;
-    padding: 29px 26px;
-  }
-
-  .zumrah-signup .welcome-foot {
-    display: none;
   }
 
   .zumrah-signup .signup-panel {

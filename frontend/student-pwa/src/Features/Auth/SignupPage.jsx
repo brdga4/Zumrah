@@ -183,7 +183,7 @@ export default function SignupPage() {
             setErrors((previous) => ({ ...previous, universityEmail: INVALID_EMAIL_MESSAGE }));
           }
         } else {
-          setMessage('تعذر إنشاء الحساب تأكد من البيانات وحاول مجددًا');
+          setMessage('تعذر إنشاء الحساب، تأكد من البيانات وحاول مجددًا');
         }
         return;
       }
@@ -193,29 +193,29 @@ export default function SignupPage() {
       navigate('/verify-email');
     } catch (error) {
       console.error('Registration failed:', error);
-      setMessage('تعذر الاتصال بالخادم حاول مجددًا');
+      setMessage('تعذر الاتصال بالخادم، حاول مجددًا');
     }
   }
 
   return (
-    <main className="zumrah-signup page" dir="rtl">
+    <main className="zumrah-signup" dir="rtl">
       {/* Purple welcome section */}
-      <section className="welcome" aria-label="مرحبًا بك في زمرة">
-        <div className="brand" aria-label="زُمْرَة">
+      <section className="auth-welcome" aria-label="مرحبًا بك في زمرة">
+        <div className="auth-welcome-brand" aria-label="زُمْرَة">
           زُمْرَة
         </div>
 
-        <div className="welcome-foot">
+        <div className="auth-welcome-tagline">
           زمرة مجتمع جامعي يصنعه الطلاب للطلاب
         </div>
       </section>
 
       {/* Signup form */}
       <section
-        className="login-panel signup-panel"
+        className="signup-panel"
         aria-label="إنشاء حساب"
       >
-        <div className="login-card signup-card">
+        <div className="signup-card">
           <h1>إنشاء حساب في زمرة</h1>
 
           <p className="subtitle">
@@ -239,7 +239,7 @@ export default function SignupPage() {
             <InputField
               id="universityEmail"
               name="universityEmail"
-              label="الإيميل الجامعي"
+              label="البريد الجامعي"
               type="email"
               inputMode="email"
               autoComplete="email"

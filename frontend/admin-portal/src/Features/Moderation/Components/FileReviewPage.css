@@ -1,7 +1,7 @@
 .file-review-page {
   min-height: 100%;
   padding: 48px;
-  color: #201b3c;
+  color: var(--color-text);
 }
 
 .file-review-page__section {
@@ -306,7 +306,7 @@
 
 .review-file-details dd {
   margin: 0;
-  color: #201b3c;
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 700;
   overflow-wrap: anywhere;

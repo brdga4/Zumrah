@@ -1,3 +1,11 @@
+body:has(.zumrah-login, .zumrah-signup) {
+  min-width: 320px;
+}
+
+#root:has(.zumrah-login, .zumrah-signup) {
+  min-height: 100vh;
+}
+
 /* The email stays LTR while its text follows the form's right edge. */
 :is(.zumrah-login, .zumrah-signup) input[type='email'] {
   text-align: right;
@@ -10,7 +18,62 @@
   text-align: center;
 }
 
-/* Share the welcome-panel background between student Login and Signup. */
-:is(.zumrah-login, .zumrah-signup) .welcome {
+/* One welcome panel keeps the branding consistent throughout student auth. */
+.auth-welcome {
+  padding: clamp(32px, 5vw, 80px);
   background: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.auth-welcome::before,
+.auth-welcome::after {
+  content: '';
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.auth-welcome::before {
+  width: 630px;
+  height: 630px;
+  bottom: -310px;
+  left: -200px;
+}
+
+.auth-welcome::after {
+  width: 440px;
+  height: 440px;
+  top: 8%;
+  left: -170px;
+}
+
+.auth-welcome-brand {
+  display: inline-block;
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.auth-welcome-tagline {
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .auth-welcome {
+    min-height: 265px;
+    padding: 29px 26px;
+  }
+
+  .auth-welcome-tagline {
+    display: none;
+  }
 }

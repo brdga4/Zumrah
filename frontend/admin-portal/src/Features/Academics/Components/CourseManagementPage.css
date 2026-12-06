@@ -1,5 +1,5 @@
 .course-page {
-  color: var(--color-neutral-900);
+  color: var(--color-text);
 }
 
 .course-page h1,
@@ -104,7 +104,7 @@
 }
 
 .course-table td {
-  color: var(--color-neutral-900);
+  color: var(--color-text);
   font-size: 17px;
   font-weight: 700;
 }
