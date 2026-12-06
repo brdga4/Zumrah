@@ -66,8 +66,9 @@ export default function Dialog({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       aria-busy={busy || undefined}
+      closedby={busy ? "none" : undefined}
       onCancel={(event) => {
-        // React owns the open state, so Escape requests closure instead of hiding it directly.
+        // React owns dismissal. The native attribute also blocks non-cancelable close requests while busy.
         event.preventDefault();
         requestClose();
       }}

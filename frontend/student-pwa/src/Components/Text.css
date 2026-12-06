@@ -5,7 +5,7 @@
 
 /* Default text color */
 .text-default {
-  color: var(--color-neutral-900);
+  color: var(--color-text);
 }
 
 /* Muted text color */

@@ -4,7 +4,7 @@
 .course-files-page {
   min-height: 100vh;
   background: var(--color-background);
-  color: var(--color-neutral-900);
+  color: var(--color-text);
 }
 
 .course-files-page * {
@@ -24,7 +24,6 @@
   margin: 0;
   font-size: 28px;
   font-weight: 700;
-  color: var(--color-neutral-900);
 }
 
 .course-files-header .course-files-back {
@@ -55,7 +54,6 @@
   margin: 0;
   font-size: 28px;
   font-weight: 700;
-  color: var(--color-neutral-900);
 }
 
 .course-files-heading p {

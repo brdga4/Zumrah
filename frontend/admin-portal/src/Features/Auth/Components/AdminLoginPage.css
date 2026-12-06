@@ -23,7 +23,7 @@ body:has(.zumrah-login) {
   grid-template-columns: 1fr 1fr;
   direction: rtl;
   color-scheme: light;
-  color: #172033;
+  color: var(--color-text);
   background: var(--color-background);
   text-align: start;
 }
@@ -136,7 +136,6 @@ body:has(.zumrah-login) {
   letter-spacing: -.7px;
   margin: 25px 0 11px;
   font-weight: 700;
-  color: #172033;
 }
 
 .zumrah-login .subtitle {

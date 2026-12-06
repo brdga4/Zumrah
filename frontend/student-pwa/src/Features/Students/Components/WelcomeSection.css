@@ -35,7 +35,6 @@
 .welcome-section .welcome-title {
   max-width: none;
   margin: 0;
-  color: var(--color-neutral-900);
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 700;
   line-height: 1.5;
