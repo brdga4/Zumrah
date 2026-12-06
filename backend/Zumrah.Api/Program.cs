@@ -189,6 +189,6 @@ app.MapHub<ChatHub>("/hubs/chat", options =>
 {
     options.CloseOnAuthenticationExpiration = true;
 })
-.RequireAuthorization("Student");
+    .RequireAuthorization("Student");
 
 app.Run();
