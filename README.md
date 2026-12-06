@@ -55,7 +55,7 @@ The project was developed through the following six stages:
 
 - [Final project presentation (PDF)](documentation/docs/Zumrah_Presentation.pdf)
 - [MVP demo video (MP4)](documentation/docs/demo.mp4)
-- [Watch the demo on YouTube](https://youtu.be/u6FjyFM-HP0)
+- [Watch the demo on YouTube](https://youtu.be/2254ieNsapo)
 
 The demo provides a 3-minute walkthrough of the main student and administrator features.
 
