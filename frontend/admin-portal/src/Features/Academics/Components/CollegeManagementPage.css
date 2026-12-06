@@ -1,5 +1,5 @@
 .college-page {
-  color: var(--color-neutral-900);
+  color: var(--color-text);
 }
 
 .college-page__header {
@@ -18,7 +18,6 @@
 
 .college-page h1 {
   margin: 0;
-  color: var(--color-neutral-900);
   font-size: 36px;
 }
 
@@ -98,7 +97,6 @@
 
 .college-item h2 {
   margin: 0;
-  color: var(--color-neutral-900);
   font-size: 20px;
   font-weight: 700;
 }

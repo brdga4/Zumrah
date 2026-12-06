@@ -1,24 +1,22 @@
-
 import { API_BASE_URL } from '../../config';
 import { useState } from 'react'
 import Button from '../../Components/Button'
 import InputField from '../../Components/InputField'
+import './authForm.css'
 import './OtpVerification.css'
 import { useNavigate } from 'react-router-dom';
 import { setAccessToken } from './authSession';
 
-// OTP verification component
 export default function OtpVerification() {
   const navigate = useNavigate()
-  // State variables
   const [otp, setOtp] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   // Get the email saved during signup.
-const verificationEmail =
-  sessionStorage.getItem('pendingSignupEmail') || '';
+  const verificationEmail =
+    sessionStorage.getItem('pendingSignupEmail') || '';
 
-  // Handle user input
+  // Normalize Arabic and Persian digits before submitting the code.
   function handleChange(event) {
     const value = event.target.value
       .replace(/[٠-٩]/g, (digit) =>
@@ -34,14 +32,12 @@ const verificationEmail =
     setMessage('')
   }
 
-  // Handle form submission
-
   // Verify the OTP with the backend.
   async function handleSubmit(event) {
     event.preventDefault();
 
     if (!otp) {
-      setError('الرجاء إدخال رمز التحقق');
+      setError('يرجى إدخال رمز التحقق');
       return;
     }
 
@@ -64,52 +60,37 @@ const verificationEmail =
       );
 
       if (!response.ok) {
-        setError('تعذر تأكيد البريد تحقق من الرمز وحاول مجددًا');
+        setError('تعذر تأكيد البريد، تحقق من الرمز وحاول مجددًا');
         return;
       }
 
+      const data = await response.json();
 
-    
-const data = await response.json();
+      // Require a JWT before saving the authenticated session.
+      if (!data.accessToken) {
+        setError('لم يتم استلام رمز تسجيل الدخول');
+        return;
+      }
 
-// Require a JWT before saving the authenticated session.
-if (!data.accessToken) {
-  setError('لم يتم استلام رمز تسجيل الدخول');
-  return;
-}
-
-setAccessToken(data.accessToken);
-navigate('/home'); // Redirect to the home page after successful verification.
-setMessage('تم تأكيد البريد الإلكتروني بنجاح');
-
-
-
+      setAccessToken(data.accessToken);
+      navigate('/home');
+      setMessage('تم تأكيد البريد الإلكتروني بنجاح');
     } catch (error) {
       console.error('OTP verification failed:', error);
-      setError('تعذر الاتصال بالخادم حاول مجددًا');
+      setError('تعذر الاتصال بالخادم، حاول مجددًا');
     }
   }
 
-
-  // JSX: User interface
   return (
     <main className="otp-page" dir="rtl">
 
-      {/* Welcome section */}
-      <section className="otp-welcome">
-        <div className="otp-brand">زُمْرَة</div>
-
-        <div className="otp-hero">
-          <span>مساحتك الجامعية في مكان واحد</span>
-          <p>
-            تواصل مع طلاب جامعتك واكتشف مقرراتك
-            وشارك المعرفة مع مجتمع يفهم رحلتك
-          </p>
+      <section className="auth-welcome" aria-label="مرحبًا بك في زمرة">
+        <div className="auth-welcome-brand" aria-label="زُمْرَة">
+          زُمْرَة
         </div>
-
-        <p className="otp-footer">
+        <div className="auth-welcome-tagline">
           زمرة مجتمع جامعي يصنعه الطلاب للطلاب
-        </p>
+        </div>
       </section>
 
       {/* OTP verification section */}
@@ -122,13 +103,11 @@ setMessage('تم تأكيد البريد الإلكتروني بنجاح');
             أدخل رمز التحقق المرسل إلى بريدك الجامعي
           </p>
 
-          {/* Display email from props */}
           <div className="otp-email-box">
             <span>البريد الجامعي</span>
             <strong dir="ltr">{verificationEmail}</strong>
           </div>
 
-          {/* OTP form */}
           <form onSubmit={handleSubmit} noValidate>
 
             <InputField
@@ -144,12 +123,10 @@ setMessage('تم تأكيد البريد الإلكتروني بنجاح');
               error={error}
             />
 
-            {/* Reusable Button component */}
             <Button type="submit" variant="primary" fullWidth>
               تأكيد البريد الإلكتروني
             </Button>
 
-            {/* Status message */}
             <p className="otp-message" role="status">
               {message}
             </p>
@@ -161,4 +138,3 @@ setMessage('تم تأكيد البريد الإلكتروني بنجاح');
     </main>
   )
 }
-

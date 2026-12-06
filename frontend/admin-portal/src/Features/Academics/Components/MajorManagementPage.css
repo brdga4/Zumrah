@@ -1,5 +1,5 @@
 .major-page {
-  color: var(--color-neutral-900);
+  color: var(--color-text);
 }
 
 .major-page__header {
@@ -156,7 +156,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-neutral-900);
+  color: var(--color-text);
   font-size: 15px;
   font-weight: 700;
 }

@@ -268,7 +268,7 @@ export default function CoursesPage() {
         {/* Course Communities */}
         <section className="home-communities" aria-labelledby="available-courses-title">
 
-          <h2 id="available-courses-title">المقررات المتاحة لتخصصك</h2>
+          <h2 id="available-courses-title">المقررات المتاحة</h2>
           {availableList.loading && (
             <div className="courses-list-status">
               <LoadingIndicator label="جارٍ تحميل المقررات المتاحة" />

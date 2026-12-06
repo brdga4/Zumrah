@@ -34,7 +34,7 @@ body:has(.zumrah-home) {
   min-width: 0;
   min-height: 0;
   direction: rtl;
-  color: var(--color-neutral-900);
+  color: var(--color-text);
   background: transparent;
   text-align: right;
 }

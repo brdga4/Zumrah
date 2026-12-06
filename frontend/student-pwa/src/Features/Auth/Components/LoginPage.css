@@ -1,32 +1,9 @@
-/* Zumrah Login Page */
-/* Original design colours and layout */
-
-/* Prevent Vite default styles from changing the layout */
-body:has(.zumrah-login) {
-  margin: 0;
-  display: block;
-  min-width: 320px;
-  background: var(--color-background);
-}
-
-#root:has(.zumrah-login) {
-  width: 100%;
-  min-height: 100vh;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  text-align: initial;
-}
-
 .zumrah-login {
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  direction: rtl;
-  color-scheme: light;
-  color: var(--color-neutral-900);
   background: var(--color-background);
   text-align: start;
 }
@@ -35,54 +12,6 @@ body:has(.zumrah-login) {
 .zumrah-login *::before,
 .zumrah-login *::after {
   box-sizing: border-box;
-}
-
-/* Purple welcome section */
-.zumrah-login .welcome {
-  padding: clamp(32px, 5vw, 80px);
-  color: var(--color-white);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.zumrah-login .welcome::before,
-.zumrah-login .welcome::after {
-  content: '';
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  border-radius: 50%;
-  z-index: -1;
-}
-
-.zumrah-login .welcome::before {
-  width: 630px;
-  height: 630px;
-  bottom: -310px;
-  left: -200px;
-}
-
-.zumrah-login .welcome::after {
-  width: 440px;
-  height: 440px;
-  top: 8%;
-  left: -170px;
-}
-
-.zumrah-login .brand {
-  display: inline-block;
-  align-self: flex-start;
-  font-weight: 700;
-  font-size: 42px;
-  line-height: 1.8;
-  letter-spacing: 0;
-}
-
-.zumrah-login .welcome-foot {
-  font-size: 12px;
 }
 
 /* Login form section */
@@ -105,7 +34,6 @@ body:has(.zumrah-login) {
   letter-spacing: -.7px;
   margin: 0 0 11px;
   font-weight: 700;
-  color: var(--color-neutral-900);
 }
 
 .zumrah-login .subtitle {
@@ -170,15 +98,6 @@ body:has(.zumrah-login) {
 @media (max-width: 800px) {
   .zumrah-login {
     grid-template-columns: 1fr;
-  }
-
-  .zumrah-login .welcome {
-    min-height: 265px;
-    padding: 29px 26px;
-  }
-
-  .zumrah-login .welcome-foot {
-    display: none;
   }
 
   .zumrah-login .login-panel {

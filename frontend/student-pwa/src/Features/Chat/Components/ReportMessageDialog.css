@@ -1,64 +1,5 @@
-
-/* Modal overlay */
-.report-dialog-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: color-mix(in srgb, var(--color-neutral-900) 48%, transparent);
-}
-
-/* Modal card */
-.report-dialog {
-  box-sizing: border-box;
-  width: min(640px, 100%);
-  max-height: 90dvh;
-  overflow-y: auto;
-  padding: 30px;
-  background: var(--color-background);
-  color: var(--color-neutral-900);
-  border: 1px solid var(--color-neutral-200);
-  border-radius: 20px;
-  box-shadow: 0 18px 50px color-mix(in srgb, var(--color-neutral-900) 16%, transparent);
-  text-align: right;
-}
-
-/* Warning icon from Figma */
-.report-dialog-warning {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 18px;
-  background: var(--color-error-background);
-  color: var(--color-error);
-  border-radius: 50%;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-/* Header */
-.report-dialog .report-dialog-title {
-  margin: 0 0 12px;
-  color: var(--color-neutral-900);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.report-dialog .report-dialog-description {
-  margin: 0 0 20px;
-  color: var(--color-neutral-600);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.report-dialog-description strong {
-  color: var(--color-neutral-900);
-  font-weight: 700;
+.report-dialog-sender {
+  color: var(--color-text);
 }
 
 /* Reported message preview */
@@ -66,8 +7,7 @@
   margin: 0 0 24px;
   padding: 16px;
   background: var(--color-primary-subtle);
-  color: #39334D;
-  border: none;
+  color: var(--color-text);
   border-radius: 12px;
   font-size: 14px;
   line-height: 1.8;
@@ -89,7 +29,7 @@
 .report-dialog-reasons legend {
   margin-bottom: 14px;
   padding: 0;
-  color: var(--color-neutral-900);
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 700;
 }
@@ -99,9 +39,8 @@
   align-items: center;
   gap: 12px;
   min-height: 54px;
+  box-sizing: border-box;
   padding: 10px 16px;
-  background: var(--color-background);
-  color: var(--color-neutral-900);
   border: 1px solid var(--color-neutral-200);
   border-radius: 14px;
   font-size: 14px;
@@ -109,158 +48,39 @@
   transition: background 0.2s, border-color 0.2s;
 }
 
-.report-dialog-reason:hover {
+.report-dialog-reason:where(:has(> input:enabled)):hover {
   border-color: var(--color-primary);
 }
 
-.report-dialog-reason.selected {
+.report-dialog-reason:has(> input:checked) {
   background: var(--color-primary-subtle);
   color: var(--color-primary-dark);
   border-color: var(--color-primary);
 }
 
-
-/* Custom radio button - consistent across browsers */
-.report-dialog-reason input[type="radio"] {
-  appearance: none;
-  -webkit-appearance: none;
-
+.report-dialog-reason > input {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
   margin: 0;
-
-  background: var(--color-background);
-  border: 1.5px solid #8A8A94;
-  border-radius: 50%;
-
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  accent-color: var(--color-primary);
 }
 
-/* Inner circle, hidden when not selected */
-.report-dialog-reason input[type="radio"]::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  background: var(--color-primary);
-  border-radius: 50%;
-  transform: scale(0);
+.report-dialog-reason:has(> input:disabled) {
+  cursor: default;
 }
 
-/* Purple border for the selected reason */
-.report-dialog-reason input[type="radio"]:checked {
-  border-color: var(--color-primary);
-}
-
-/* Show the inner purple circle */
-.report-dialog-reason input[type="radio"]:checked::before {
-  transform: scale(1);
-}
-
-
-.report-dialog-error {
-  margin: 14px 0 0;
-  color: var(--color-error);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-/* Action buttons */
-.report-dialog-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.report-dialog-actions button {
-  flex: 1;
-  min-height: 52px;
-  padding: 12px 20px;
-  border-radius: 16px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-/* Cancel: same secondary style as Files Download */
-.report-dialog-cancel {
-  background: var(--color-background);
-  color: var(--color-primary);
-  border: 1px solid var(--color-neutral-200);
-}
-
-.report-dialog-cancel:hover:not(:disabled) {
-  background: var(--color-primary-subtle);
-  border-color: var(--color-primary);
-}
-
-/* Report submission: destructive red */
-.report-dialog-submit {
-  background: var(--color-error);
-  color: var(--color-white);
-  border: 1px solid var(--color-error);
-}
-
-.report-dialog-submit:hover:not(:disabled) {
-  background: #AA3047;
-  border-color: #AA3047;
-}
-
-.report-dialog-actions button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.report-dialog button:focus-visible {
-  outline: 2px solid var(--color-neutral-900);
+.report-dialog-reason > input:focus-visible {
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .report-dialog {
-    padding: 22px 18px;
-    border-radius: 18px;
+.report-dialog-reasons + .zumrah-dialog-error {
+  margin-block-start: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-dialog-reason {
+    transition: none;
   }
-
-  .report-dialog .report-dialog-title {
-    font-size: 21px;
-  }
-
-  .report-dialog-actions button {
-    padding: 12px;
-  }
-}
-
-
-/* Custom scrollbar - same style as Zumrah chat */
-.report-dialog {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-primary-border) transparent;
-}
-
-/* Scrollbar width */
-.report-dialog::-webkit-scrollbar {
-  width: 6px;
-}
-
-/* Scrollbar background */
-.report-dialog::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-/* Scrollbar thumb */
-.report-dialog::-webkit-scrollbar-thumb {
-  background: var(--color-primary-border);
-  border-radius: 999px;
-}
-
-/* Remove native scrollbar arrows */
-.report-dialog::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
 }

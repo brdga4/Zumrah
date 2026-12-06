@@ -12,6 +12,9 @@
 
   --color-white: #FFFFFF;
 
+  /* Give headings and body text separate roles in the shared palette. */
+  --color-text: var(--color-neutral-900);
+  --color-heading: var(--color-primary-dark);
   --color-neutral-900: #211C34;
   /* Keep muted labels readable on tinted surfaces. */
   --color-neutral-600: color-mix(in srgb, var(--color-neutral-900) 8%, #716B80);
@@ -33,7 +36,7 @@
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light;
-  color: var(--color-neutral-900);
+  color: var(--color-text);
   background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -73,7 +76,7 @@ h1,
 h2 {
   font-family: var(--heading);
   font-weight: 500;
-  color: var(--color-neutral-900);
+  color: var(--color-heading);
 }
 
 h1 {

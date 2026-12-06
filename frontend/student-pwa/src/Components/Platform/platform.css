@@ -1,7 +1,7 @@
 /* Shared student-page shell. Chat sizing is handled by its existing layout. */
 .platform {
   min-height: 100vh;
-  color: var(--color-neutral-900);
+  color: var(--color-text);
   background: var(--color-background);
 }
 

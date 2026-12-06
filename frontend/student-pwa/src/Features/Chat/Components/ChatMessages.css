@@ -42,7 +42,7 @@
   border-radius: 11px;
   outline: none;
 
-  color: var(--color-neutral-900);
+  color: var(--color-text);
   font-size: 15px;
   text-align: right;
 }
