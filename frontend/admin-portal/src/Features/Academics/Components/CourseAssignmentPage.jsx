@@ -99,7 +99,7 @@ export default function CourseAssignmentPage() {
     } catch (requestError) {
       console.error('Failed to assign course:', requestError);
       setAssignmentError(
-        'تعذر إسناد المقرر. قد يكون مسندًا لهذا التخصص مسبقًا.',
+        'تعذر إسناد المقرر، قد يكون مسندًا لهذا التخصص مسبقًا',
       );
     } finally {
       setPendingCourseId(null);
@@ -122,7 +122,7 @@ export default function CourseAssignmentPage() {
       setMajorCourses(data.courses || []);
     } catch (requestError) {
       console.error('Failed to unassign course:', requestError);
-      setUnassignmentError('تعذر إلغاء إسناد المقرر. حاول مجددًا.');
+      setUnassignmentError('تعذر إلغاء إسناد المقرر، حاول مجددًا');
     } finally {
       setPendingCourseId(null);
     }
@@ -148,7 +148,7 @@ export default function CourseAssignmentPage() {
         console.error('Failed to load assignment data:', requestError);
 
         if (isCurrent) {
-          setError('تعذر تحميل الكليات أو المقررات. حاول مجددًا.');
+          setError('تعذر تحميل الكليات أو المقررات، حاول مجددًا');
         }
       } finally {
         if (isCurrent) {
@@ -182,7 +182,7 @@ export default function CourseAssignmentPage() {
         console.error('Failed to load major courses:', requestError);
 
         if (isCurrent) {
-          setMajorCoursesError('تعذر تحميل مقررات التخصص. حاول مجددًا.');
+          setMajorCoursesError('تعذر تحميل مقررات التخصص، حاول مجددًا');
         }
       } finally {
         if (isCurrent) {
@@ -202,7 +202,7 @@ export default function CourseAssignmentPage() {
     return (
       <section className="assignment-page" dir="rtl">
         <Card className="assignment-page__state">
-          <LoadingIndicator label="جارٍ تحميل البيانات..." />
+          <LoadingIndicator label="جارٍ تحميل البيانات" />
         </Card>
       </section>
     );
@@ -224,7 +224,7 @@ export default function CourseAssignmentPage() {
     <section className="assignment-page" dir="rtl">
       <AdminPageHeader
         title="إسناد المقررات"
-        description="اربط المقررات بالتخصصات لتظهر للطلاب عند التسجيل."
+        description="اربط المقررات بالتخصصات لتظهر للطلاب عند التسجيل"
       />
 
       <Card className="assignment-picker" aria-labelledby="major-picker-title">
@@ -267,7 +267,7 @@ export default function CourseAssignmentPage() {
             </header>
 
             {isMajorCoursesLoading && (
-              <LoadingIndicator label="جارٍ تحميل المقررات المسندة..." />
+              <LoadingIndicator label="جارٍ تحميل المقررات المسندة" />
             )}
 
             {majorCoursesError && (
@@ -313,7 +313,7 @@ export default function CourseAssignmentPage() {
                         loading={pendingCourseId === course.courseId}
                       >
                         {pendingCourseId === course.courseId
-                          ? 'جارٍ الإلغاء...'
+                          ? 'جارٍ الإلغاء'
                           : 'إلغاء الإسناد'}
                       </Button>
                     </li>
@@ -326,7 +326,7 @@ export default function CourseAssignmentPage() {
             <header className="assignment-panel__header">
               <div>
                 <Heading level={2}>إسناد مقرر</Heading>
-                <Text tone="muted">المقررات غير المسندة لهذا التخصص.</Text>
+                <Text tone="muted">المقررات غير المسندة لهذا التخصص</Text>
               </div>
             </header>
 
@@ -347,7 +347,7 @@ export default function CourseAssignmentPage() {
             )}
 
             {isMajorCoursesLoading && (
-              <LoadingIndicator label="جارٍ تحميل المقررات..." />
+              <LoadingIndicator label="جارٍ تحميل المقررات" />
             )}
 
             {!isMajorCoursesLoading && filteredAvailableCourses.length === 0 && (
@@ -360,8 +360,8 @@ export default function CourseAssignmentPage() {
 
                   <Text tone="muted">
                   {normalizedQuery
-                    ? 'جرّب البحث بكلمة أو رمز مقرر مختلف.'
-                    : 'أُسندت جميع المقررات المتاحة لهذا التخصص.'}
+                    ? 'جرّب البحث بكلمة أو رمز مقرر مختلف'
+                    : 'أُسندت جميع المقررات المتاحة لهذا التخصص'}
                   </Text>
               </div>
             )}
@@ -387,7 +387,7 @@ export default function CourseAssignmentPage() {
                       loading={pendingCourseId === course.courseId}
                     >
                       {pendingCourseId === course.courseId
-                        ? 'جارٍ الإسناد...'
+                        ? 'جارٍ الإسناد'
                         : 'إسناد'}
                     </Button>
                   </li>

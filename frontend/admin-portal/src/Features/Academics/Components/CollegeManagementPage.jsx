@@ -36,7 +36,7 @@ export default function CollegeManagementPage() {
       const data = await getColleges();
       setColleges(data.colleges || []);
     } catch (requestError) {
-      setError('تعذر تحميل الكليات. تأكد من تشغيل الخادم ثم حاول مجددًا.');
+      setError('تعذر تحميل الكليات، تأكد من تشغيل الخادم ثم حاول مجددًا');
       console.error('Failed to load colleges:', requestError);
     } finally {
       setIsLoading(false);
@@ -63,7 +63,7 @@ export default function CollegeManagementPage() {
     } catch (requestError) {
       if (isCurrent) {
         setError(
-          'تعذر تحميل الكليات. تأكد من تشغيل الخادم ثم حاول مجددًا.',
+          'تعذر تحميل الكليات، تأكد من تشغيل الخادم ثم حاول مجددًا',
         );
       }
 
@@ -111,7 +111,7 @@ export default function CollegeManagementPage() {
     const trimmedCollegeName = collegeName.trim();
 
     if (!trimmedCollegeName) {
-      setFormError('اكتب اسم الكلية أولًا.');
+      setFormError('اكتب اسم الكلية أولًا');
       return;
     }
 
@@ -131,22 +131,22 @@ export default function CollegeManagementPage() {
 
       setSuccessMessage(
         isEditing
-          ? `تم تعديل «${trimmedCollegeName}» بنجاح.`
-          : `تمت إضافة «${trimmedCollegeName}» بنجاح.`,
+          ? `تم تعديل «${trimmedCollegeName}» بنجاح`
+          : `تمت إضافة «${trimmedCollegeName}» بنجاح`,
       );
 
       setIsDialogOpen(false);
       setEditingCollege(null);
       setCollegeName('');
     } catch (requestError) {
-      let message = requestError.message || 'تعذر حفظ الكلية. حاول مجددًا.';
+      let message = requestError.message || 'تعذر حفظ الكلية، حاول مجددًا';
 
       if (requestError.status === 401) {
-        message = 'انتهت جلسة تسجيل الدخول. سجّل الدخول مرة أخرى.';
+        message = 'انتهت جلسة تسجيل الدخول، سجّل الدخول مرة أخرى';
       } else if (requestError.status === 409) {
-        message = 'هذه الكلية موجودة بالفعل.';
+        message = 'هذه الكلية موجودة بالفعل';
       } else if (requestError.status === 400) {
-        message = 'اسم الكلية يجب أن يكون بين 1 و200 حرف.';
+        message = 'اسم الكلية يجب أن يكون بين 1 و200 حرف';
       }
 
       setFormError(message);
@@ -169,7 +169,7 @@ export default function CollegeManagementPage() {
 
       {isLoading ? (
         <Card className="college-state">
-          <LoadingIndicator label="جارٍ تحميل الكليات..." />
+          <LoadingIndicator label="جارٍ تحميل الكليات" />
         </Card>
       ) : error ? (
         <Card className="college-state college-state--error">
@@ -182,7 +182,7 @@ export default function CollegeManagementPage() {
       ) : colleges.length === 0 ? (
         <Card className="college-state">
           <Heading level={2}>لا توجد كليات بعد</Heading>
-          <Text tone="muted">أضف أول كلية لتتمكن بعدها من إضافة تخصصاتها.</Text>
+          <Text tone="muted">أضف أول كلية لتتمكن بعدها من إضافة تخصصاتها</Text>
 
           <Button size="sm" onClick={openCreateDialog}>إضافة كلية</Button>
         </Card>
@@ -217,7 +217,7 @@ export default function CollegeManagementPage() {
                   ))
                 ) : (
                   <Text tone="muted" className="college-item__no-majors">
-                    لا توجد تخصصات في هذه الكلية بعد.
+                    لا توجد تخصصات في هذه الكلية بعد
                   </Text>
                 )}
               </div>
@@ -257,8 +257,8 @@ export default function CollegeManagementPage() {
         title={editingCollege ? 'تعديل الكلية' : 'إضافة كلية'}
         description={
           editingCollege
-            ? 'عدّل اسم الكلية ثم احفظ التغييرات.'
-            : 'بعد الإضافة يمكنك ربط التخصصات بهذه الكلية.'
+            ? 'عدّل اسم الكلية ثم احفظ التغييرات'
+            : 'بعد الإضافة يمكنك ربط التخصصات بهذه الكلية'
         }
         busy={isSaving}
         initialFocusRef={collegeNameRef}
@@ -274,7 +274,7 @@ export default function CollegeManagementPage() {
               loading={isSaving}
             >
               {isSaving
-                ? 'جارٍ الحفظ...'
+                ? 'جارٍ الحفظ'
                 : editingCollege
                   ? 'حفظ التغييرات'
                   : 'إضافة الكلية'}

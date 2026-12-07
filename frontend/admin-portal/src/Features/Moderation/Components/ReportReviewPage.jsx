@@ -45,7 +45,7 @@ export default function ReportReviewPage() {
       const data = await getAdminReports();
       setReports(data.reports || []);
     } catch (requestError) {
-      setError('تعذر تحميل بلاغات الرسائل. حاول مجددًا.');
+      setError('تعذر تحميل بلاغات الرسائل، حاول مجددًا');
       console.error('Failed to load reports:', requestError);
     } finally {
       setIsLoading(false);
@@ -65,7 +65,7 @@ export default function ReportReviewPage() {
         console.error('Failed to load reports:', requestError);
 
         if (active) {
-          setError('تعذر تحميل بلاغات الرسائل. حاول مجددًا.');
+          setError('تعذر تحميل بلاغات الرسائل، حاول مجددًا');
         }
       })
       .finally(() => {
@@ -87,7 +87,7 @@ export default function ReportReviewPage() {
       const data = await getAdminReportById(reportId);
       setSelectedReport(data);
     } catch (requestError) {
-      setActionError('تعذر تحميل تفاصيل البلاغ. حاول مجددًا.');
+      setActionError('تعذر تحميل تفاصيل البلاغ، حاول مجددًا');
       console.error('Failed to load report details:', requestError);
     } finally {
       setIsDetailsLoading(false);
@@ -135,11 +135,11 @@ export default function ReportReviewPage() {
         type: 'info',
         message:
           pendingAction === 'MESSAGE_REMOVED'
-            ? 'تم حذف الرسالة وإغلاق البلاغ.'
-            : 'تم تجاهل البلاغ.',
+            ? 'تم حذف الرسالة وإغلاق البلاغ'
+            : 'تم تجاهل البلاغ',
       });
     } catch (requestError) {
-      setActionError('تعذر حفظ قرار المراجعة. حاول مجددًا.');
+      setActionError('تعذر حفظ قرار المراجعة، حاول مجددًا');
       console.error('Failed to review report:', requestError);
     } finally {
       setIsReviewing(false);
@@ -152,12 +152,12 @@ export default function ReportReviewPage() {
     <main className="report-review-page" dir="rtl">
       <AdminPageHeader
         title="بلاغات الرسائل"
-        description="راجع الرسائل التي أبلغ عنها الطلاب للحفاظ على مجتمع آمن وموثوق."
+        description="راجع الرسائل التي أبلغ عنها الطلاب للحفاظ على مجتمع آمن وموثوق"
       />
 
       {isLoading && (
         <Card className="report-review-page__state">
-          <LoadingIndicator label="جارٍ تحميل البلاغات..." />
+          <LoadingIndicator label="جارٍ تحميل البلاغات" />
         </Card>
       )}
 
@@ -170,7 +170,7 @@ export default function ReportReviewPage() {
           <div className="report-review-page__empty-icon">✓</div>
           <Heading level={2}>لا توجد بلاغات بانتظار المراجعة</Heading>
           <Text tone="muted">
-            راجعت جميع البلاغات. ستظهر البلاغات الجديدة هنا فور إرسالها.
+            راجعت جميع البلاغات، وستظهر البلاغات الجديدة هنا فور إرسالها
           </Text>
         </Card>
       )}
@@ -194,7 +194,7 @@ export default function ReportReviewPage() {
               </Heading>
 
               <Text tone="muted" className="report-card__message">
-                {report.message?.content || 'لا يوجد نص للرسالة.'}
+                {report.message?.content || 'لا يوجد نص للرسالة'}
               </Text>
 
               <dl className="report-card__details">
@@ -242,7 +242,7 @@ export default function ReportReviewPage() {
             </button>
 
             {isDetailsLoading && (
-              <LoadingIndicator label="جارٍ تحميل تفاصيل البلاغ..." />
+              <LoadingIndicator label="جارٍ تحميل تفاصيل البلاغ" />
             )}
 
             {selectedReport && (
@@ -256,7 +256,7 @@ export default function ReportReviewPage() {
                 <section className="report-panel__section">
                   <Heading level={3}>نص الرسالة</Heading>
                   <Text tone="muted" className="report-panel__message">
-                    {selectedReport.message?.content || 'لا يوجد نص للرسالة.'}
+                    {selectedReport.message?.content || 'لا يوجد نص للرسالة'}
                   </Text>
                 </section>
 
@@ -330,12 +330,12 @@ export default function ReportReviewPage() {
         title={pendingAction === 'MESSAGE_REMOVED' ? 'تأكيد حذف الرسالة' : 'تأكيد تجاهل البلاغ'}
         message={
           pendingAction === 'MESSAGE_REMOVED'
-            ? 'سيُحذف نص الرسالة من المحادثة، ولا يمكن التراجع عن هذا القرار.'
-            : 'سيُغلق البلاغ دون حذف الرسالة من المحادثة.'
+            ? 'سيُحذف نص الرسالة من المحادثة، ولا يمكن التراجع عن هذا القرار'
+            : 'سيُغلق البلاغ دون حذف الرسالة من المحادثة'
         }
         confirmLabel="تأكيد القرار"
         cancelLabel="إلغاء"
-        loadingLabel="جارٍ الحفظ..."
+        loadingLabel="جارٍ الحفظ"
         destructive={pendingAction === 'MESSAGE_REMOVED'}
         loading={isReviewing}
       />

@@ -276,7 +276,7 @@
 }
 
 .landing-page .landing-team {
-  margin-block-start: 1.8rem;
+  margin-block-start: 64px;
 }
 
 .landing-page .landing-member {
@@ -466,6 +466,10 @@
 
   .landing-page .landing-feature-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-page .landing-team {
+    margin-block-start: 40px;
   }
 }
 

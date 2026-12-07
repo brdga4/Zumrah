@@ -149,7 +149,7 @@
 .report-card__details dt,
 .report-panel__details dt {
   color: var(--color-neutral-600);
-  font-size: 0.74rem;
+  font-size: 13px;
 }
 
 .report-card__details dd,

@@ -10,21 +10,21 @@ import './AdminDashboard.css';
 const academicModules = [
   {
     title: 'الكليات',
-    description: 'عرض الكليات وتخصصاتها، وإضافة كلية جديدة أو تعديل اسمها.',
+    description: 'عرض الكليات وتخصصاتها، وإضافة كلية جديدة أو تعديل اسمها',
     action: 'إدارة الكليات',
     path: '/academics/colleges',
     icon: 'college',
   },
   {
     title: 'المقررات',
-    description: 'جدول قابل للبحث لجميع المقررات، لإضافة مقرر أو تعديل بياناته.',
+    description: 'جدول قابل للبحث لجميع المقررات، لإضافة مقرر أو تعديل بياناته',
     action: 'إدارة المقررات',
     path: '/academics/courses',
     icon: 'course',
   },
   {
     title: 'إسناد المقررات',
-    description: 'اختر تخصصًا واربط به المقررات التي تظهر لطلابه عند التسجيل.',
+    description: 'اختر تخصصًا واربط به المقررات التي تظهر لطلابه عند التسجيل',
     action: 'إسناد المقررات',
     path: '/academics/course-assignments',
     icon: 'link',
@@ -34,14 +34,14 @@ const academicModules = [
 const moderationModules = [
   {
     title: 'مراجعة الملفات',
-    description: 'ملفات رفعها الطلاب بانتظار الاعتماد أو الرفض قبل ظهورها.',
+    description: 'ملفات رفعها الطلاب بانتظار الاعتماد أو الرفض قبل ظهورها',
     action: 'مراجعة الملفات',
     path: '/moderation/files',
     icon: 'file',
   },
   {
     title: 'بلاغات الرسائل',
-    description: 'رسائل أبلغ عنها الطلاب في غرف المحادثة لمراجعتها.',
+    description: 'رسائل أبلغ عنها الطلاب في غرف المحادثة لمراجعتها',
     action: 'مراجعة البلاغات',
     path: '/moderation/reports',
     icon: 'message',
@@ -54,15 +54,13 @@ export default function AdminDashboard() {
   return (
     <section className="dashboard-page" dir="rtl">
       <WelcomeSection
-        student={{
-          name: 'مسؤول',
-          college: { collegeName: 'لوحة الإدارة · زمرة' },
-        }}
+        greeting="أهلاً بك"
+        description="من هنا يمكنك إدارة مجتمع زمرة الجامعي"
       />
 
       <DashboardSection
         title="الإدارة الأكاديمية"
-        description="ابدأ بالكليات ثم التخصصات والمقررات، وأخيرًا أسند المقررات للتخصصات لتظهر للطلاب."
+        description="ابدأ بالكليات ثم التخصصات والمقررات، وأخيرًا أسند المقررات للتخصصات لتظهر للطلاب"
       >
         <div className="dashboard-grid">
           {academicModules.map((module) => (
@@ -77,7 +75,7 @@ export default function AdminDashboard() {
 
       <DashboardSection
         title="الإشراف على المحتوى"
-        description="راجع ما يشاركه الطلاب للحفاظ على مجتمع آمن وموثوق."
+        description="راجع ما يشاركه الطلاب للحفاظ على مجتمع آمن وموثوق"
       >
         <div className="dashboard-grid dashboard-grid--two">
           {moderationModules.map((module) => (

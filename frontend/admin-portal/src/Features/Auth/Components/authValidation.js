@@ -9,7 +9,7 @@ export function adminIdentifierError(identifier) {
   const value = identifier.trim();
 
   if (!value) {
-    return 'الرجاء إدخال اسم المستخدم أو البريد الإلكتروني.';
+    return 'الرجاء إدخال اسم المستخدم أو البريد الإلكتروني';
   }
 
   // If the input contains @, validate it as an email.
@@ -17,7 +17,7 @@ export function adminIdentifierError(identifier) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(value)) {
-      return 'الرجاء إدخال بريد إلكتروني صحيح.';
+      return 'الرجاء إدخال بريد إلكتروني صحيح';
     }
   }
 
@@ -27,7 +27,7 @@ export function adminIdentifierError(identifier) {
 // Validate the login password.
 export function loginPasswordError(password) {
   if (!password) {
-    return 'الرجاء إدخال كلمة المرور.';
+    return 'الرجاء إدخال كلمة المرور';
   }
 
   return '';
