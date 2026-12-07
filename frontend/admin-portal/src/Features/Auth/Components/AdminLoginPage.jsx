@@ -7,6 +7,7 @@ import {
   adminIdentifierError,
   loginPasswordError,
 } from './authValidation';
+import '@student/Features/Auth/authForm.css';
 import './AdminLoginPage.css';
 import { useNavigate } from 'react-router-dom';
 import { loginAdmin } from '../api/adminAuthApi';
@@ -64,7 +65,7 @@ export default function AdminLoginPage() {
   const data = await loginAdmin(identifier.trim(), password);
 
   if (!data.accessToken) {
-    setMessage('لم يتم استلام رمز الدخول من الخادم.');
+    setMessage('لم يتم استلام رمز الدخول من الخادم');
     return;
   }
 
@@ -79,11 +80,11 @@ export default function AdminLoginPage() {
   console.error('Admin login failed:', error);
 
   if (error.status === 401) {
-    setMessage('اسم المستخدم أو البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+    setMessage('اسم المستخدم أو البريد الإلكتروني أو كلمة المرور غير صحيحة');
   } else if (!error.status) {
-    setMessage('تعذر الاتصال بالخادم. تأكد من تشغيله ثم حاول مجددًا.');
+    setMessage('تعذر الاتصال بالخادم، تأكد من تشغيله ثم حاول مجددًا');
   } else {
-    setMessage(error.message || 'تعذر تسجيل الدخول حاليًا. حاول مرة أخرى.');
+    setMessage(error.message || 'تعذر تسجيل الدخول حاليًا، حاول مرة أخرى');
   }
 } finally {
   setIsLoading(false);
@@ -92,26 +93,9 @@ export default function AdminLoginPage() {
 
   return (
     <main className="zumrah-login" dir="rtl">
-      <section
-        className="welcome"
-        aria-label="مرحبًا بك في زمرة"
-      >
-        <div className="brand" aria-label="زُمْرَة">
+      <section className="auth-welcome" aria-label="مرحبًا بك في زمرة">
+        <div className="auth-welcome-brand" aria-label="زُمْرَة">
           زُمْرَة
-        </div>
-
-        <div className="hero">
-          <span className="eyebrow">
-            بوابة إدارة مجتمع زمرة
-          </span>
-          <p>
-            إدارة المجتمع الجامعي ومتابعة خدماته
-            من مساحة واحدة مخصصة للمسؤولين.
-          </p>
-        </div>
-
-        <div className="welcome-foot">
-          زمرة — مجتمع جامعي يصنعه الطلاب، للطلاب.
         </div>
       </section>
 
@@ -120,15 +104,11 @@ export default function AdminLoginPage() {
         aria-label="دخول المسؤول"
       >
         <div className="login-card">
-          <span className="pill">
-            ✦ بوابة المسؤولين
-          </span>
-
           <h1>تسجيل دخول المسؤول</h1>
 
           <p className="subtitle">
             أدخل اسم المستخدم أو البريد الإلكتروني وكلمة المرور
-            للوصول إلى لوحة إدارة زمرة.
+            للوصول إلى لوحة إدارة زمرة
           </p>
 
           <form onSubmit={handleSubmit} noValidate>
@@ -190,7 +170,7 @@ export default function AdminLoginPage() {
             <Button type="submit" fullWidth loading={isLoading}>
               <span className="admin-login-submit-content">
                 {isLoading && <LoadingIndicator inline decorative />}
-                {isLoading ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول'}
+                {isLoading ? 'جارٍ تسجيل الدخول' : 'تسجيل الدخول'}
               </span>
             </Button>
 
@@ -202,10 +182,6 @@ export default function AdminLoginPage() {
               {message}
             </div>
           </form>
-        </div>
-
-        <div className="login-bottom">
-          © 2026 زمرة. جميع الحقوق محفوظة.
         </div>
       </section>
     </main>

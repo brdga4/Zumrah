@@ -97,7 +97,7 @@
   align-items: center;
   gap: 5px 9px;
   color: var(--color-neutral-600);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .file-review-row__status,

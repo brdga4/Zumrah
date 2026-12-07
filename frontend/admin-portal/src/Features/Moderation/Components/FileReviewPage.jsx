@@ -59,7 +59,7 @@ export default function FileReviewPage() {
         setFiles(data.files || []);
       } catch (requestError) {
         console.error('Failed to load pending files:', requestError);
-        setError('تعذر تحميل الملفات بانتظار المراجعة. حاول مجددًا.');
+        setError('تعذر تحميل الملفات بانتظار المراجعة، حاول مجددًا');
       } finally {
         setIsLoading(false);
       }
@@ -78,7 +78,7 @@ export default function FileReviewPage() {
       setSelectedFile(data);
     } catch (requestError) {
       console.error('Failed to load file details:', requestError);
-      setPanelError('تعذر تحميل تفاصيل الملف. حاول مجددًا.');
+      setPanelError('تعذر تحميل تفاصيل الملف، حاول مجددًا');
     } finally {
       setIsDetailLoading(false);
     }
@@ -116,7 +116,7 @@ export default function FileReviewPage() {
       URL.revokeObjectURL(downloadUrl);
     } catch (requestError) {
       console.error('Failed to download file:', requestError);
-      setPanelError('تعذر تنزيل الملف. حاول مجددًا.');
+      setPanelError('تعذر تنزيل الملف، حاول مجددًا');
     } finally {
       setIsDownloading(false);
     }
@@ -141,15 +141,15 @@ export default function FileReviewPage() {
         type: 'info',
         message:
         reviewStatus === 'APPROVED'
-          ? `تم اعتماد «${selectedFile.fileName}».`
-          : `تم رفض «${selectedFile.fileName}».`,
+          ? `تم اعتماد «${selectedFile.fileName}»`
+          : `تم رفض «${selectedFile.fileName}»`,
       });
 
       setReviewStatus('');
       setSelectedFile(null);
     } catch (requestError) {
       console.error('Failed to review file:', requestError);
-      setPanelError('تعذر حفظ قرار المراجعة. حاول مجددًا.');
+      setPanelError('تعذر حفظ قرار المراجعة، حاول مجددًا');
     } finally {
       setIsReviewing(false);
     }
@@ -165,7 +165,7 @@ export default function FileReviewPage() {
 
           {isLoading && (
             <Card className="file-review-page__status">
-              <LoadingIndicator label="جارٍ تحميل الملفات بانتظار المراجعة..." />
+              <LoadingIndicator label="جارٍ تحميل الملفات بانتظار المراجعة" />
             </Card>
           )}
 
@@ -176,8 +176,8 @@ export default function FileReviewPage() {
               <div className="file-review-empty__icon">✓</div>
               <Heading level={2}>لا توجد ملفات بانتظار المراجعة</Heading>
               <Text tone="muted">
-                راجعت جميع الملفات. ستظهر هنا الملفات الجديدة فور رفعها من
-                الطلاب.
+                راجعت جميع الملفات، وستظهر هنا الملفات الجديدة فور رفعها من
+                الطلاب
               </Text>
             </Card>
           )}
@@ -265,7 +265,7 @@ export default function FileReviewPage() {
 
           <div className="file-review-panel__content">
             {isDetailLoading && (
-              <LoadingIndicator label="جارٍ تحميل بيانات الملف..." />
+              <LoadingIndicator label="جارٍ تحميل بيانات الملف" />
             )}
 
             {panelError && (
@@ -319,7 +319,7 @@ export default function FileReviewPage() {
 
                 <section className="review-file-section">
                   <Heading level={3}>مراجعة المحتوى</Heading>
-                  <Text tone="muted">نزّل الملف وتحقق من محتواه قبل اتخاذ القرار.</Text>
+                  <Text tone="muted">نزّل الملف وتحقق من محتواه قبل اتخاذ القرار</Text>
 
                   <Button
                     className="file-review-button file-review-button--secondary"
@@ -329,13 +329,13 @@ export default function FileReviewPage() {
                     disabled={isDownloading}
                     loading={isDownloading}
                   >
-                    {isDownloading ? 'جارٍ تجهيز التنزيل...' : 'تنزيل الملف'}
+                    {isDownloading ? 'جارٍ تجهيز التنزيل' : 'تنزيل الملف'}
                   </Button>
                 </section>
 
                 <p className="review-file-note">
-                  عند الاعتماد يظهر الملف لجميع الطلاب المسجلين في المقرر.
-                  الملفات المرفوضة لا تظهر للطلاب.
+                  عند الاعتماد يظهر الملف لجميع الطلاب المسجلين في المقرر،
+                  ولا تظهر الملفات المرفوضة للطلاب
                 </p>
               </>
             )}
@@ -372,12 +372,12 @@ export default function FileReviewPage() {
           title={reviewStatus === 'APPROVED' ? 'اعتماد هذا الملف؟' : 'رفض هذا الملف؟'}
           message={
             reviewStatus === 'APPROVED'
-              ? `سيظهر «${selectedFile?.fileName || ''}» لجميع الطلاب المسجلين في المقرر.`
-              : `لن يظهر «${selectedFile?.fileName || ''}» للطلاب وسيزال من قائمة المراجعة.`
+              ? `سيظهر «${selectedFile?.fileName || ''}» لجميع الطلاب المسجلين في المقرر`
+              : `لن يظهر «${selectedFile?.fileName || ''}» للطلاب وسيزال من قائمة المراجعة`
           }
           confirmLabel={reviewStatus === 'APPROVED' ? 'اعتماد الملف' : 'رفض الملف'}
           cancelLabel="تراجع"
-          loadingLabel="جارٍ الحفظ..."
+          loadingLabel="جارٍ الحفظ"
           destructive={reviewStatus === 'REJECTED'}
           loading={isReviewing}
         />

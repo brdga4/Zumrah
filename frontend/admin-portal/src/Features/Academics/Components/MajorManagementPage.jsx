@@ -36,7 +36,7 @@ export default function MajorManagementPage() {
       setColleges(data.colleges || []);
     } catch (requestError) {
       console.error('Failed to load majors:', requestError);
-      setError('تعذر تحميل التخصصات. تأكد من تشغيل الخادم ثم حاول مجددًا.');
+      setError('تعذر تحميل التخصصات، تأكد من تشغيل الخادم ثم حاول مجددًا');
     } finally {
       setIsLoading(false);
     }
@@ -64,7 +64,7 @@ export default function MajorManagementPage() {
 
         if (isCurrent) {
           setError(
-            'تعذر تحميل التخصصات. تأكد من تشغيل الخادم ثم حاول مجددًا.',
+            'تعذر تحميل التخصصات، تأكد من تشغيل الخادم ثم حاول مجددًا',
           );
         }
       } finally {
@@ -125,7 +125,7 @@ export default function MajorManagementPage() {
     const trimmedMajorName = majorName.trim();
 
     if (!trimmedMajorName) {
-      setFormError('اكتب اسم التخصص أولًا.');
+      setFormError('اكتب اسم التخصص أولًا');
       return;
     }
 
@@ -149,10 +149,10 @@ export default function MajorManagementPage() {
     } catch (requestError) {
       console.error('Failed to save major:', requestError);
 
-      let message = requestError.message || 'تعذر حفظ التخصص. حاول مرة أخرى.';
+      let message = requestError.message || 'تعذر حفظ التخصص، حاول مرة أخرى';
 
       if (requestError.status === 401) {
-        message = 'انتهت جلسة الدخول. سجّل الدخول مرة أخرى.';
+        message = 'انتهت جلسة الدخول، سجّل الدخول مرة أخرى';
       }
 
       setFormError(message);
@@ -173,7 +173,7 @@ export default function MajorManagementPage() {
     <section className="major-page" dir="rtl">
       <AdminPageHeader
         title="التخصصات حسب الكلية"
-        description="اختر كلية لعرض تخصصاتها وإضافة تخصص جديد أو تعديل تخصص موجود."
+        description="اختر كلية لعرض تخصصاتها وإضافة تخصص جديد أو تعديل تخصص موجود"
       />
 
       {!isLoading && !error && colleges.length > 0 && (
@@ -196,7 +196,7 @@ export default function MajorManagementPage() {
 
       {isLoading && (
         <Card className="major-page__message">
-          <LoadingIndicator label="جارٍ تحميل التخصصات..." />
+          <LoadingIndicator label="جارٍ تحميل التخصصات" />
         </Card>
       )}
 
@@ -214,7 +214,7 @@ export default function MajorManagementPage() {
         <Card className="major-page__empty">
           <CollegeIcon />
           <Heading level={2}>أضف كلية أولًا</Heading>
-          <Text tone="muted">تُضاف التخصصات داخل الكليات، لذلك أضف كلية قبل إنشاء تخصص.</Text>
+          <Text tone="muted">تُضاف التخصصات داخل الكليات، لذلك أضف كلية قبل إنشاء تخصص</Text>
         </Card>
       )}
 
@@ -222,7 +222,7 @@ export default function MajorManagementPage() {
         <Card className="major-page__empty">
           <CollegeIcon />
           <Heading level={2}>اختر كلية</Heading>
-          <Text tone="muted">اختر كلية من القائمة بالأعلى لعرض تخصصاتها وإدارتها.</Text>
+          <Text tone="muted">اختر كلية من القائمة بالأعلى لعرض تخصصاتها وإدارتها</Text>
         </Card>
       )}
 
@@ -259,7 +259,7 @@ export default function MajorManagementPage() {
 
             {activeCollege.majors.length === 0 ? (
               <Text tone="muted" className="major-group__empty">
-                لا توجد تخصصات في هذه الكلية بعد.
+                لا توجد تخصصات في هذه الكلية بعد
               </Text>
             ) : (
               <ul className="major-list">
@@ -294,8 +294,8 @@ export default function MajorManagementPage() {
         title={editingMajor ? 'تعديل التخصص' : 'إضافة تخصص'}
         description={
           editingMajor
-            ? 'عدّل اسم التخصص ثم احفظ التغييرات.'
-            : `سيُضاف التخصص إلى كلية ${selectedCollege?.collegeName || ''}.`
+            ? 'عدّل اسم التخصص ثم احفظ التغييرات'
+            : `سيُضاف التخصص إلى كلية ${selectedCollege?.collegeName || ''}`
         }
         busy={isSaving}
         initialFocusRef={majorNameRef}
@@ -306,7 +306,7 @@ export default function MajorManagementPage() {
             </Button>
             <Button type="submit" form="major-dialog-form" size="md" loading={isSaving}>
               {isSaving
-                ? 'جارٍ الحفظ...'
+                ? 'جارٍ الحفظ'
                 : editingMajor
                   ? 'حفظ التغييرات'
                   : 'إضافة التخصص'}
