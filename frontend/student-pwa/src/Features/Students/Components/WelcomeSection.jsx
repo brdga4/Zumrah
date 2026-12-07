@@ -1,13 +1,16 @@
 // 1. Import shared UI components
-import { Hand } from "lucide-react";
 import Badge from "../../../Components/Badge";
 import Heading from "../../../Components/Heading";
 import Text from "../../../Components/Text";
 // Import WelcomeSection styles
 import "./WelcomeSection.css";
 
-// 2. Receive student data from HomePage
-export default function WelcomeSection({ student }) {
+// Students can show their name and college, while the admin page supplies its own copy.
+export default function WelcomeSection({
+  student,
+  greeting = "أهلا",
+  description = "زمرة هي مساحتك الجامعية للتعلم والتواصل مع زملائك",
+}) {
   const firstName = student?.name?.split(" ")[0];
 
   // 3. Render the welcome section
@@ -23,15 +26,12 @@ export default function WelcomeSection({ student }) {
         )}
 
         <Heading level={2} className="welcome-title">
-          أهلا{" "}
-          <span className="welcome-name">
-            {firstName}{" "}
-            <Hand size="0.8em" aria-hidden="true" />
-          </span>
+          {greeting}
+          {firstName && <span className="welcome-name">{" "}{firstName}</span>}
         </Heading>
 
         <Text tone="muted" className="welcome-meta">
-         زمرة هي مساحتك الجامعية للتعلم والتواصل مع زملائك
+          {description}
         </Text>
       </div>
     </section>

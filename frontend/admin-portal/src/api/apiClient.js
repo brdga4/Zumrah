@@ -14,7 +14,7 @@ export async function apiRequest(
     const accessToken = localStorage.getItem('accessToken');
 
     if (!accessToken) {
-      const error = new Error('انتهت جلسة الدخول. سجل الدخول مجددًا.');
+      const error = new Error('انتهت جلسة الدخول، سجّل الدخول مجددًا');
       error.status = 401;
 
       throw error;
@@ -40,7 +40,7 @@ export async function apiRequest(
     : null;
 
   if (!response.ok) {
-    const error = new Error(data?.message || 'تعذر تنفيذ الطلب.');
+    const error = new Error(data?.message || 'تعذر تنفيذ الطلب');
     error.status = response.status;
     error.data = data;
 

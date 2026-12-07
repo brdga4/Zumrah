@@ -35,7 +35,7 @@ export default function CourseManagementPage() {
       setCourses(data.courses || []);
     } catch (requestError) {
       console.error('Failed to load courses:', requestError);
-      setError('تعذر تحميل المقررات. تأكد من تشغيل الخادم ثم حاول مجددًا.');
+      setError('تعذر تحميل المقررات، تأكد من تشغيل الخادم ثم حاول مجددًا');
     } finally {
       setIsLoading(false);
     }
@@ -63,7 +63,7 @@ export default function CourseManagementPage() {
 
         if (isCurrent) {
           setError(
-            'تعذر تحميل المقررات. تأكد من تشغيل الخادم ثم حاول مجددًا.',
+            'تعذر تحميل المقررات، تأكد من تشغيل الخادم ثم حاول مجددًا',
           );
         }
       } finally {
@@ -113,7 +113,7 @@ export default function CourseManagementPage() {
     const trimmedName = courseName.trim();
 
     if (!trimmedCode || !trimmedName) {
-      setFormError('اكتب رمز المقرر واسمه أولًا.');
+      setFormError('اكتب رمز المقرر واسمه أولًا');
       return;
     }
 
@@ -142,15 +142,15 @@ export default function CourseManagementPage() {
       console.error('Failed to save course:', requestError);
 
       let message = editingCourse
-        ? 'تعذر تعديل المقرر. حاول مرة أخرى.'
-        : 'تعذر إضافة المقرر. حاول مرة أخرى.';
+        ? 'تعذر تعديل المقرر، حاول مرة أخرى'
+        : 'تعذر إضافة المقرر، حاول مرة أخرى';
 
       if (requestError.status === 401) {
-        message = 'انتهت جلسة الدخول. سجّل الدخول مرة أخرى.';
+        message = 'انتهت جلسة الدخول، سجّل الدخول مرة أخرى';
       }
 
       if (requestError.status === 409) {
-        message = 'رمز المقرر مستخدم بالفعل لمقرر آخر.';
+        message = 'رمز المقرر مستخدم بالفعل لمقرر آخر';
       }
 
       if (requestError.message) {
@@ -211,7 +211,7 @@ export default function CourseManagementPage() {
 
       {isLoading && (
         <Card className="course-page__message">
-          <LoadingIndicator label="جارٍ تحميل المقررات..." />
+          <LoadingIndicator label="جارٍ تحميل المقررات" />
         </Card>
       )}
 
@@ -229,7 +229,7 @@ export default function CourseManagementPage() {
         <Card className="course-page__empty">
           <CourseIcon />
           <Heading level={2}>لا توجد مقررات بعد</Heading>
-          <Text tone="muted">أضف أول مقرر إلى الكتالوج، ثم أسنده إلى التخصصات المناسبة.</Text>
+          <Text tone="muted">أضف أول مقرر إلى الكتالوج، ثم أسنده إلى التخصصات المناسبة</Text>
 
           <Button size="sm" onClick={openCreateModal}>
             <PlusIcon />
@@ -282,8 +282,8 @@ export default function CourseManagementPage() {
               <SearchIcon />
               <Heading level={2}>لا توجد مقررات مطابقة</Heading>
               <Text tone="muted">
-                لم نعثر على مقرر يطابق “{searchQuery.trim()}”. جرّب رمزًا أو
-                اسمًا آخر.
+                لم نعثر على مقرر يطابق «{searchQuery.trim()}»، جرّب رمزًا أو
+                اسمًا آخر
               </Text>
 
               <Button size="sm" onClick={() => setSearchQuery('')}>
@@ -300,8 +300,8 @@ export default function CourseManagementPage() {
         title={editingCourse ? 'تعديل المقرر' : 'إضافة مقرر'}
         description={
           editingCourse
-            ? 'عدّل رمز المقرر أو اسمه، ثم احفظ التغييرات.'
-            : 'بعد الإضافة، تستطيع لاحقًا إسناد المقرر إلى تخصص مناسب.'
+            ? 'عدّل رمز المقرر أو اسمه، ثم احفظ التغييرات'
+            : 'بعد الإضافة، تستطيع لاحقًا إسناد المقرر إلى تخصص مناسب'
         }
         busy={isSaving}
         initialFocusRef={courseCodeRef}
@@ -312,7 +312,7 @@ export default function CourseManagementPage() {
             </Button>
             <Button type="submit" form="course-dialog-form" size="md" loading={isSaving}>
               {isSaving
-                ? 'جارٍ الحفظ...'
+                ? 'جارٍ الحفظ'
                 : editingCourse
                   ? 'حفظ التعديلات'
                   : 'إضافة المقرر'}
