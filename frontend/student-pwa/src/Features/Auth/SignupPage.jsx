@@ -70,6 +70,7 @@ export default function SignupPage() {
   });
   // Colleges and majors from the backend
   const [collegeData, setCollegeData] = useState([]);
+  const [collegeLoadError, setCollegeLoadError] = useState('');
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
 
@@ -84,9 +85,18 @@ export default function SignupPage() {
         }
 
         const data = await response.json();
-        setCollegeData(data.colleges);
+        const availableColleges = data.colleges.filter((college) => college.majors?.length > 0);
+        setCollegeData(availableColleges);
+
+        if (availableColleges.length === 1) {
+          setValues((previous) => ({ ...previous, college: availableColleges[0].collegeId }));
+        }
+        if (availableColleges.length === 0) {
+          setCollegeLoadError('لا توجد كليات لديها تخصصات متاحة للتسجيل');
+        }
       } catch (error) {
         console.error('Error loading colleges:', error);
+        setCollegeLoadError('تعذر تحميل قائمة الكليات والتخصصات');
       }
     }
 
@@ -103,11 +113,14 @@ export default function SignupPage() {
     setValues((previous) => {
       const updated = { ...previous, [name]: value };
 
-      if (name === 'universityEmail') {
-        updated.college = '';
-      }
-
-      if (name === 'universityEmail' || name === 'college') {
+      // Commented out for the MVP showcase so changing the email preserves academic selections.
+      // if (name === 'universityEmail') {
+      //   updated.college = '';
+      // }
+      // if (name === 'universityEmail' || name === 'college') {
+      //   updated.major = '';
+      // }
+      if (name === 'college') {
         updated.major = '';
       }
 
@@ -119,9 +132,14 @@ export default function SignupPage() {
       // Recheck the email during edits only when an error is already visible.
       if (name === 'universityEmail') {
         updated.universityEmail = previous.universityEmail ? signupEmailError(value) : '';
-        updated.college = '';
+        // Commented out for the MVP showcase so changing the email preserves academic field errors.
+        // updated.college = '';
       }
-      if (name === 'universityEmail' || name === 'college') {
+      // Commented out for the MVP showcase so only a college change clears the major error.
+      // if (name === 'universityEmail' || name === 'college') {
+      //   updated.major = '';
+      // }
+      if (name === 'college') {
         updated.major = '';
       }
       return updated;
@@ -292,7 +310,7 @@ export default function SignupPage() {
                 name="college"
                 label="الكلية"
                 placeholder="اختر الكلية"
-                placeholderDisabled={false}
+                placeholderDisabled={collegeData.length === 1}
                 options={collegeData.map((college) => ({
                   value: college.collegeId,
                   label: college.collegeName,
@@ -300,8 +318,12 @@ export default function SignupPage() {
                 value={values.college}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                disabled={!university}
-                error={errors.college}
+                disabled={
+                  // Commented out for the MVP showcase to allow college selection with a personal email.
+                  // !university
+                  collegeData.length === 0
+                }
+                error={collegeLoadError || errors.college}
               />
 
               <SelectField
