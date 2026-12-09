@@ -12,7 +12,10 @@ namespace Zumrah.Api.Features.Auth.Student.Registration;
 
 public static class RegisterStudentEndpoint
 {
-    private const string _EmailPattern = @"^[0-9]{9}@student\.ksu\.edu\.sa$";
+    // Commented out for the MVP showcase to allow personal email addresses.
+    // private const string _EmailPattern = @"^[0-9]{9}@student\.ksu\.edu\.sa$";
+    private const string _ShowcaseEmailPattern = @"^[^\s@]+@[^\s@]+\.[^\s@]+$";
+
     public static IEndpointRouteBuilder MapRegisterStudentEndpoints(
         this IEndpointRouteBuilder app)
     {
@@ -46,13 +49,16 @@ public static class RegisterStudentEndpoint
 
         string email = (request.UniversityEmail ?? "").Trim().ToLowerInvariant();
 
-        // Email Regex
-        if (!Regex.IsMatch(email, _EmailPattern))
+        // Commented out for the MVP showcase to check email format without requiring a KSU student address.
+        // if (!Regex.IsMatch(email, _EmailPattern))
+        if (email.Length > 255 || !Regex.IsMatch(email, _ShowcaseEmailPattern))
         {
             return Results.BadRequest(new
             {
                 code = "INVALID_EMAIL",
-                message = "A valid KSU student email is required."
+                // Commented out for the MVP showcase because personal emails are allowed.
+                // message = "A valid KSU student email is required."
+                message = "A valid email address is required."
             });
         }
 
