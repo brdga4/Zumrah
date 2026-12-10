@@ -1,5 +1,5 @@
 import { API_BASE_URL } from '../../../config';
-import { apiRequest } from '../../../api/apiClient';
+import { apiRequest, withUniversityScope } from '../../../api/apiClient';
 
 export function getPendingAdminFiles() {
   return apiRequest('/api/admin/files?status=PENDING');
@@ -22,7 +22,7 @@ export async function downloadAdminFile(fileId) {
   const accessToken = localStorage.getItem('accessToken');
 
   const response = await fetch(
-    `${API_BASE_URL}/api/admin/files/${fileId}/download`,
+    `${API_BASE_URL}${withUniversityScope(`/api/admin/files/${fileId}/download`)}`,
     {
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -35,4 +35,4 @@ export async function downloadAdminFile(fileId) {
   }
 
   return response.blob();
-}
+}

@@ -12,6 +12,10 @@ public class PendingRegistrationConfiguration : IEntityTypeConfiguration<Pending
 
         builder.HasKey(pending => pending.PendingRegistrationId);
 
+        builder.Property(pending => pending.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
         builder.Property(pending => pending.PendingRegistrationId)
             .HasColumnName("pending_registration_id")
             .HasColumnType("char(36)");
@@ -37,6 +41,7 @@ public class PendingRegistrationConfiguration : IEntityTypeConfiguration<Pending
             .IsRequired();
 
         builder.Property(pending => pending.OtpHash)
+            .IsConcurrencyToken()
             .HasColumnName("otp_hash")
             .HasColumnType("char(64)")
             .IsRequired();
@@ -47,6 +52,7 @@ public class PendingRegistrationConfiguration : IEntityTypeConfiguration<Pending
             .IsRequired();
 
         builder.Property(pending => pending.FailedAttempts)
+            .IsConcurrencyToken()
             .HasColumnName("failed_attempts")
             .HasColumnType("int")
             .IsRequired();
@@ -66,7 +72,8 @@ public class PendingRegistrationConfiguration : IEntityTypeConfiguration<Pending
 
         builder.HasOne(pending => pending.Major)
             .WithMany()
-            .HasForeignKey(pending => pending.MajorId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.MajorId })
+            .HasForeignKey(pending => new { pending.UniversityId, pending.MajorId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
     }

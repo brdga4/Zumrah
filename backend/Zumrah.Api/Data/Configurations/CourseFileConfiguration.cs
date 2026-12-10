@@ -13,6 +13,10 @@ public class CourseFileConfiguration : IEntityTypeConfiguration<CourseFile>
 
         builder.HasKey(file => file.FileId);
 
+        builder.Property(file => file.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
         builder.Property(file => file.FileId)
             .HasColumnName("file_id")
             .HasColumnType("char(36)");
@@ -62,13 +66,15 @@ public class CourseFileConfiguration : IEntityTypeConfiguration<CourseFile>
 
         builder.HasOne(file => file.Course)
             .WithMany()
-            .HasForeignKey(file => file.CourseId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.CourseId })
+            .HasForeignKey(file => new { file.UniversityId, file.CourseId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(file => file.UploadedByStudent)
             .WithMany()
-            .HasForeignKey(file => file.UploadedByStudentId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.StudentId })
+            .HasForeignKey(file => new { file.UniversityId, file.UploadedByStudentId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 

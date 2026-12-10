@@ -21,7 +21,7 @@ public class StudentService
 
     public async Task<Student?> GetProfileAsync(Guid studentId)
     {
-        return await _db.Students
+        return await _db.Students.Include(student => student.University)
             .Include(s => s.Major)
                 .ThenInclude(m => m.College)
             .Include(s => s.Major)
@@ -33,7 +33,7 @@ public class StudentService
     public async Task<(Student? Student, string? Error)> UpdateProfileAsync(Guid studentId, string? name, Guid? majorId)
     {
         // Gets the student and related information
-        var student = await _db.Students
+        var student = await _db.Students.Include(student => student.University)
             .Include(s => s.Major)
                 .ThenInclude(m => m.College)
             .Include(s => s.Major)
@@ -56,7 +56,7 @@ public class StudentService
             var newMajor = await _db.Majors
                 .Include(m => m.College)
                 .Include(m => m.ChatRoom)
-                .SingleOrDefaultAsync(m => m.MajorId == majorId.Value);
+                .SingleOrDefaultAsync(m => m.MajorId == majorId.Value && m.UniversityId == student.UniversityId);
 
             if (newMajor is null)
             {

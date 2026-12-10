@@ -69,6 +69,11 @@ export default function AdminLoginPage() {
     return;
   }
 
+  if (data.admin?.isSuperAdmin && data.admin.defaultUniversityId) {
+    sessionStorage.setItem('adminUniversityScope', data.admin.defaultUniversityId);
+  } else {
+    sessionStorage.removeItem('adminUniversityScope');
+  }
   localStorage.setItem('accessToken', data.accessToken);
 
   if (data.admin) {

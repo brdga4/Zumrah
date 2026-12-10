@@ -1,9 +1,7 @@
 import { apiRequest } from '../../../api/apiClient';
 
 export function getColleges() {
-  return apiRequest('/api/colleges', {
-    requiresAuth: false,
-  });
+  return apiRequest('/api/admin/colleges');
 }
 
 export function createCollege(collegeName) {

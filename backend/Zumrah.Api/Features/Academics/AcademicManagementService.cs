@@ -39,6 +39,7 @@ public class AcademicManagementService
 
         var college = new College
         {
+            UniversityId = _db.UniversityScope!.Value,
             CollegeId = Guid.NewGuid(),
             CollegeName = collegeName,
             CreatedByAdminId = adminId,
@@ -152,6 +153,7 @@ public class AcademicManagementService
 
         var major = new Major
         {
+            UniversityId = _db.UniversityScope!.Value,
             MajorId = majorId,
             CollegeId = collegeId,
             MajorName = majorName,
@@ -161,6 +163,7 @@ public class AcademicManagementService
 
         var chatRoom = new ChatRoom
         {
+            UniversityId = _db.UniversityScope!.Value,
             ChatRoomId = chatRoomId,
             RoomType = RoomType.MAJOR,
             MajorId = majorId,
@@ -292,6 +295,7 @@ public class AcademicManagementService
 
         var course = new Course
         {
+            UniversityId = _db.UniversityScope!.Value,
             CourseId = courseId,
             CourseCode = courseCode,
             CourseName = courseName,
@@ -301,6 +305,7 @@ public class AcademicManagementService
 
         var chatRoom = new ChatRoom
         {
+            UniversityId = _db.UniversityScope!.Value,
             ChatRoomId = chatRoomId,
             RoomType = RoomType.COURSE,
             CourseId = courseId,
@@ -456,6 +461,7 @@ public class AcademicManagementService
 
         var assignment = new MajorCourse
         {
+            UniversityId = _db.UniversityScope!.Value,
             MajorCourseId = Guid.NewGuid(),
             MajorId = majorId,
             CourseId = courseId,

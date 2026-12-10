@@ -4,7 +4,7 @@ import Button from '../../../Components/Button';
 import InputField from '../../../Components/InputField';
 import { API_BASE_URL } from '../../../config';
 import { setAccessToken } from '../authSession';
-import { loginPasswordError, UNIVERSITY_EMAIL_PLACEHOLDER, universityEmailError } from './authValidation';
+import { loginPasswordError, universityEmailError } from './authValidation';
 import '../authForm.css';
 import './LoginPage.css';
 
@@ -58,8 +58,13 @@ export default function LoginPage() {
 
       if (!response.ok) {
         // The API identifies credential failures with both the status and response code.
+        const errorCode = (await response.json().catch(() => null))?.code;
+        if (errorCode === 'UNIVERSITY_INACTIVE') {
+          setMessage('جامعتك غير مفعّلة حاليًا');
+          return;
+        }
         const invalidCredentials =
-          response.status === 401 && (await response.json())?.code === 'INVALID_CREDENTIALS';
+          response.status === 401 && errorCode === 'INVALID_CREDENTIALS';
         setMessage(invalidCredentials
           ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة'
           : loginFailureMessage);
@@ -111,7 +116,7 @@ export default function LoginPage() {
               inputMode="email"
               autoComplete="username"
               dir="ltr"
-              placeholder={UNIVERSITY_EMAIL_PLACEHOLDER}
+              placeholder="name@university.edu.sa"
               value={values.universityEmail}
               onChange={handleChange}
               onBlur={handleBlur}

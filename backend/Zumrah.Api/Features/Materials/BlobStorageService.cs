@@ -7,13 +7,15 @@ namespace Zumrah.Api.Features.Materials;
 public class BlobStorageService
 {
     private readonly BlobContainerClient _containerClient;
+    private readonly bool _isLocal;
 
-    public BlobStorageService(BlobServiceClient blobServiceClient, IConfiguration configuration)
+    public BlobStorageService(BlobServiceClient blobServiceClient, IConfiguration configuration, IWebHostEnvironment environment)
     {
         var containerName = configuration["BlobStorage:ContainerName"]
             ?? throw new InvalidOperationException(
                 "Blob storage container name is missing.");
 
+        _isLocal = !environment.IsProduction();
         _containerClient = blobServiceClient.GetBlobContainerClient(containerName);
     }
 
@@ -33,6 +35,9 @@ public class BlobStorageService
                 IfNoneMatch = ETag.All
             }
         };
+
+        if (_isLocal)
+            await _containerClient.CreateIfNotExistsAsync(cancellationToken: cancellationToken);
 
         await blobClient.UploadAsync(content, options, cancellationToken);
     }

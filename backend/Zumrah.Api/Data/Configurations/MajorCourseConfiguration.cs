@@ -12,6 +12,10 @@ public class MajorCourseConfiguration : IEntityTypeConfiguration<MajorCourse>
 
         builder.HasKey(mc => mc.MajorCourseId);
 
+        builder.Property(mc => mc.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
         builder.Property(mc => mc.MajorCourseId)
             .HasColumnName("major_course_id")
             .HasColumnType("char(36)");
@@ -43,13 +47,15 @@ public class MajorCourseConfiguration : IEntityTypeConfiguration<MajorCourse>
 
         builder.HasOne<Major>()
             .WithMany()
-            .HasForeignKey(mc => mc.MajorId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.MajorId })
+            .HasForeignKey(mc => new { mc.UniversityId, mc.MajorId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(mc => mc.Course)
             .WithMany()
-            .HasForeignKey(mc => mc.CourseId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.CourseId })
+            .HasForeignKey(mc => new { mc.UniversityId, mc.CourseId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 

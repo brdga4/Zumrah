@@ -12,6 +12,12 @@ public class MessageConfiguration : IEntityTypeConfiguration<Message>
 
         builder.HasKey(message => message.MessageId);
 
+        builder.Property(message => message.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
+        builder.HasAlternateKey(message => new { message.UniversityId, message.MessageId });
+
         builder.Property(message => message.MessageId)
             .HasColumnName("message_id")
             .HasColumnType("char(36)");
@@ -51,13 +57,15 @@ public class MessageConfiguration : IEntityTypeConfiguration<Message>
 
         builder.HasOne<ChatRoom>()
             .WithMany()
-            .HasForeignKey(message => message.ChatRoomId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.ChatRoomId })
+            .HasForeignKey(message => new { message.UniversityId, message.ChatRoomId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(message => message.Student)
             .WithMany()
-            .HasForeignKey(message => message.StudentId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.StudentId })
+            .HasForeignKey(message => new { message.UniversityId, message.StudentId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 

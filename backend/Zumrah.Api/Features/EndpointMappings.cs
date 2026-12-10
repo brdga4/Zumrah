@@ -7,6 +7,7 @@ using Zumrah.Api.Features.Courses;
 using Zumrah.Api.Features.Materials;
 using Zumrah.Api.Features.Chat;
 using Zumrah.Api.Features.Moderation;
+using Zumrah.Api.Features.Universities;
 
 
 namespace Zumrah.Api.Features;
@@ -20,6 +21,7 @@ public static class EndpointMappings
         app.MapAdminLoginEndpoint();
         app.MapLoginStudentEndpoint();
         app.MapGetCollegesEndpoint();
+        app.MapUniversityEndpoints();
         app.MapStudentProfileEndpoints();
         app.MapGetAvailableCoursesEndpoint();
         app.MapGetEnrolledCoursesEndpoint();

@@ -112,6 +112,7 @@ function App() {
 
         <Route element={<ProtectedAdminRoute />}>
           <Route element={<AdminLayout />}>
+            <Route path="/universities" element={null} />
             <Route path="/dashboard" element={<AdminDashboard />} />
             <Route
               path="/academics/colleges"
@@ -143,4 +144,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;

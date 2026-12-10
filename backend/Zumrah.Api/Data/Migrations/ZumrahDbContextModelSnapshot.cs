@@ -35,10 +35,18 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("email");
 
+                    b.Property<bool>("IsSuperAdmin")
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("is_super_admin");
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("varchar(255)")
                         .HasColumnName("password_hash");
+
+                    b.Property<Guid?>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
 
                     b.Property<string>("Username")
                         .IsRequired()
@@ -50,10 +58,15 @@ namespace Zumrah.Api.Data.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
+                    b.HasIndex("UniversityId");
+
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("admin", (string)null);
+                    b.ToTable("admin", null, t =>
+                        {
+                            t.HasCheckConstraint("chk_admin_scope", "(is_super_admin = 1 AND university_id IS NULL) OR (is_super_admin = 0 AND university_id IS NOT NULL)");
+                        });
                 });
 
             modelBuilder.Entity("Zumrah.Api.Models.ChatRoom", b =>
@@ -86,12 +99,22 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("varchar(10)")
                         .HasColumnName("room_type");
 
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
                     b.HasKey("ChatRoomId");
 
                     b.HasIndex("CourseId")
                         .IsUnique();
 
                     b.HasIndex("MajorId")
+                        .IsUnique();
+
+                    b.HasIndex("UniversityId", "CourseId")
+                        .IsUnique();
+
+                    b.HasIndex("UniversityId", "MajorId")
                         .IsUnique();
 
                     b.ToTable("chat_room", null, t =>
@@ -120,6 +143,10 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("char(36)")
                         .HasColumnName("created_by_admin_id");
 
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("updated_at");
@@ -130,12 +157,12 @@ namespace Zumrah.Api.Data.Migrations
 
                     b.HasKey("CollegeId");
 
-                    b.HasIndex("CollegeName")
-                        .IsUnique();
-
                     b.HasIndex("CreatedByAdminId");
 
                     b.HasIndex("UpdatedByAdminId");
+
+                    b.HasIndex("UniversityId", "CollegeName")
+                        .IsUnique();
 
                     b.ToTable("college", (string)null);
                 });
@@ -165,6 +192,10 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("char(36)")
                         .HasColumnName("created_by_admin_id");
 
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("updated_at");
@@ -175,12 +206,12 @@ namespace Zumrah.Api.Data.Migrations
 
                     b.HasKey("CourseId");
 
-                    b.HasIndex("CourseCode")
-                        .IsUnique();
-
                     b.HasIndex("CreatedByAdminId");
 
                     b.HasIndex("UpdatedByAdminId");
+
+                    b.HasIndex("UniversityId", "CourseCode")
+                        .IsUnique();
 
                     b.ToTable("course", (string)null);
                 });
@@ -221,6 +252,10 @@ namespace Zumrah.Api.Data.Migrations
                         .HasDefaultValue("PENDING")
                         .HasColumnName("status");
 
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
                     b.Property<DateTime>("UploadedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("uploaded_at");
@@ -234,11 +269,11 @@ namespace Zumrah.Api.Data.Migrations
                     b.HasIndex("BlobPath")
                         .IsUnique();
 
-                    b.HasIndex("CourseId");
-
                     b.HasIndex("ReviewedByAdminId");
 
-                    b.HasIndex("UploadedByStudentId");
+                    b.HasIndex("UniversityId", "CourseId");
+
+                    b.HasIndex("UniversityId", "UploadedByStudentId");
 
                     b.ToTable("course_file", (string)null);
                 });
@@ -262,12 +297,18 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("char(36)")
                         .HasColumnName("student_id");
 
-                    b.HasKey("EnrollmentId");
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
 
-                    b.HasIndex("CourseId");
+                    b.HasKey("EnrollmentId");
 
                     b.HasIndex("StudentId", "CourseId")
                         .IsUnique();
+
+                    b.HasIndex("UniversityId", "CourseId");
+
+                    b.HasIndex("UniversityId", "StudentId");
 
                     b.ToTable("enrollment", (string)null);
                 });
@@ -296,6 +337,10 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("varchar(200)")
                         .HasColumnName("major_name");
 
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("updated_at");
@@ -312,6 +357,8 @@ namespace Zumrah.Api.Data.Migrations
 
                     b.HasIndex("CollegeId", "MajorName")
                         .IsUnique();
+
+                    b.HasIndex("UniversityId", "CollegeId");
 
                     b.ToTable("major", (string)null);
                 });
@@ -339,14 +386,20 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("char(36)")
                         .HasColumnName("major_id");
 
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
                     b.HasKey("MajorCourseId");
 
                     b.HasIndex("AddedByAdminId");
 
-                    b.HasIndex("CourseId");
-
                     b.HasIndex("MajorId", "CourseId")
                         .IsUnique();
+
+                    b.HasIndex("UniversityId", "CourseId");
+
+                    b.HasIndex("UniversityId", "MajorId");
 
                     b.ToTable("major_course", (string)null);
                 });
@@ -389,13 +442,17 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("char(36)")
                         .HasColumnName("student_id");
 
-                    b.HasKey("MessageId");
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
 
-                    b.HasIndex("ChatRoomId");
+                    b.HasKey("MessageId");
 
                     b.HasIndex("DeletedByAdminId");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("UniversityId", "ChatRoomId");
+
+                    b.HasIndex("UniversityId", "StudentId");
 
                     b.ToTable("message", (string)null);
                 });
@@ -412,6 +469,7 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnName("created_at");
 
                     b.Property<int>("FailedAttempts")
+                        .IsConcurrencyToken()
                         .HasColumnType("int")
                         .HasColumnName("failed_attempts");
 
@@ -433,6 +491,7 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnName("otp_expires_at");
 
                     b.Property<string>("OtpHash")
+                        .IsConcurrencyToken()
                         .IsRequired()
                         .HasColumnType("char(64)")
                         .HasColumnName("otp_hash");
@@ -447,12 +506,16 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("university_email");
 
-                    b.HasKey("PendingRegistrationId");
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
 
-                    b.HasIndex("MajorId");
+                    b.HasKey("PendingRegistrationId");
 
                     b.HasIndex("UniversityEmail")
                         .IsUnique();
+
+                    b.HasIndex("UniversityId", "MajorId");
 
                     b.ToTable("pending_registration", (string)null);
                 });
@@ -496,14 +559,20 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("char(36)")
                         .HasColumnName("student_id");
 
-                    b.HasKey("ReportId");
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
 
-                    b.HasIndex("MessageId");
+                    b.HasKey("ReportId");
 
                     b.HasIndex("ReviewedByAdminId");
 
                     b.HasIndex("StudentId", "MessageId")
                         .IsUnique();
+
+                    b.HasIndex("UniversityId", "MessageId");
+
+                    b.HasIndex("UniversityId", "StudentId");
 
                     b.ToTable("report", (string)null);
                 });
@@ -538,26 +607,108 @@ namespace Zumrah.Api.Data.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("university_email");
 
-                    b.HasKey("StudentId");
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
 
-                    b.HasIndex("MajorId");
+                    b.HasKey("StudentId");
 
                     b.HasIndex("UniversityEmail")
                         .IsUnique();
 
+                    b.HasIndex("UniversityId", "MajorId");
+
                     b.ToTable("student", (string)null);
+                });
+
+            modelBuilder.Entity("Zumrah.Api.Models.University", b =>
+                {
+                    b.Property<Guid>("UniversityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime")
+                        .HasColumnName("created_at");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("LogoUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("logo_url");
+
+                    b.Property<string>("UniversityCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)")
+                        .HasColumnName("university_code");
+
+                    b.Property<string>("UniversityName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)")
+                        .HasColumnName("university_name");
+
+                    b.Property<string>("UniversityNameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)")
+                        .HasColumnName("university_name_en");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("UniversityId");
+
+                    b.HasIndex("UniversityCode")
+                        .IsUnique();
+
+                    b.ToTable("university", (string)null);
+                });
+
+            modelBuilder.Entity("Zumrah.Api.Models.UniversityEmailDomain", b =>
+                {
+                    b.Property<string>("Domain")
+                        .HasMaxLength(253)
+                        .HasColumnType("varchar(253)")
+                        .HasColumnName("domain");
+
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("university_id");
+
+                    b.HasKey("Domain");
+
+                    b.HasIndex("UniversityId");
+
+                    b.ToTable("university_email_domain", (string)null);
+                });
+
+            modelBuilder.Entity("Zumrah.Api.Models.Admin", b =>
+                {
+                    b.HasOne("Zumrah.Api.Models.University", null)
+                        .WithMany()
+                        .HasForeignKey("UniversityId")
+                        .OnDelete(DeleteBehavior.ClientNoAction);
                 });
 
             modelBuilder.Entity("Zumrah.Api.Models.ChatRoom", b =>
                 {
                     b.HasOne("Zumrah.Api.Models.Course", null)
                         .WithOne("ChatRoom")
-                        .HasForeignKey("Zumrah.Api.Models.ChatRoom", "CourseId")
+                        .HasForeignKey("Zumrah.Api.Models.ChatRoom", "UniversityId", "CourseId")
+                        .HasPrincipalKey("Zumrah.Api.Models.Course", "UniversityId", "CourseId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
                     b.HasOne("Zumrah.Api.Models.Major", null)
                         .WithOne("ChatRoom")
-                        .HasForeignKey("Zumrah.Api.Models.ChatRoom", "MajorId")
+                        .HasForeignKey("Zumrah.Api.Models.ChatRoom", "UniversityId", "MajorId")
+                        .HasPrincipalKey("Zumrah.Api.Models.Major", "UniversityId", "MajorId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
                 });
 
@@ -567,6 +718,12 @@ namespace Zumrah.Api.Data.Migrations
                         .WithMany()
                         .HasForeignKey("CreatedByAdminId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
+
+                    b.HasOne("Zumrah.Api.Models.University", null)
+                        .WithMany()
+                        .HasForeignKey("UniversityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("Zumrah.Api.Models.Admin", null)
                         .WithMany()
@@ -581,6 +738,12 @@ namespace Zumrah.Api.Data.Migrations
                         .HasForeignKey("CreatedByAdminId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
+                    b.HasOne("Zumrah.Api.Models.University", null)
+                        .WithMany()
+                        .HasForeignKey("UniversityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Zumrah.Api.Models.Admin", null)
                         .WithMany()
                         .HasForeignKey("UpdatedByAdminId")
@@ -589,20 +752,22 @@ namespace Zumrah.Api.Data.Migrations
 
             modelBuilder.Entity("Zumrah.Api.Models.CourseFile", b =>
                 {
-                    b.HasOne("Zumrah.Api.Models.Course", "Course")
-                        .WithMany()
-                        .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Zumrah.Api.Models.Admin", null)
                         .WithMany()
                         .HasForeignKey("ReviewedByAdminId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
+                    b.HasOne("Zumrah.Api.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("UniversityId", "CourseId")
+                        .HasPrincipalKey("UniversityId", "CourseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Zumrah.Api.Models.Student", "UploadedByStudent")
                         .WithMany()
-                        .HasForeignKey("UploadedByStudentId")
+                        .HasForeignKey("UniversityId", "UploadedByStudentId")
+                        .HasPrincipalKey("UniversityId", "StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -615,13 +780,15 @@ namespace Zumrah.Api.Data.Migrations
                 {
                     b.HasOne("Zumrah.Api.Models.Course", "Course")
                         .WithMany()
-                        .HasForeignKey("CourseId")
+                        .HasForeignKey("UniversityId", "CourseId")
+                        .HasPrincipalKey("UniversityId", "CourseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Zumrah.Api.Models.Student", null)
                         .WithMany()
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("UniversityId", "StudentId")
+                        .HasPrincipalKey("UniversityId", "StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -630,12 +797,6 @@ namespace Zumrah.Api.Data.Migrations
 
             modelBuilder.Entity("Zumrah.Api.Models.Major", b =>
                 {
-                    b.HasOne("Zumrah.Api.Models.College", "College")
-                        .WithMany("Majors")
-                        .HasForeignKey("CollegeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Zumrah.Api.Models.Admin", null)
                         .WithMany()
                         .HasForeignKey("CreatedByAdminId")
@@ -645,6 +806,13 @@ namespace Zumrah.Api.Data.Migrations
                         .WithMany()
                         .HasForeignKey("UpdatedByAdminId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
+
+                    b.HasOne("Zumrah.Api.Models.College", "College")
+                        .WithMany("Majors")
+                        .HasForeignKey("UniversityId", "CollegeId")
+                        .HasPrincipalKey("UniversityId", "CollegeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("College");
                 });
@@ -658,13 +826,15 @@ namespace Zumrah.Api.Data.Migrations
 
                     b.HasOne("Zumrah.Api.Models.Course", "Course")
                         .WithMany()
-                        .HasForeignKey("CourseId")
+                        .HasForeignKey("UniversityId", "CourseId")
+                        .HasPrincipalKey("UniversityId", "CourseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Zumrah.Api.Models.Major", null)
                         .WithMany()
-                        .HasForeignKey("MajorId")
+                        .HasForeignKey("UniversityId", "MajorId")
+                        .HasPrincipalKey("UniversityId", "MajorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -673,20 +843,22 @@ namespace Zumrah.Api.Data.Migrations
 
             modelBuilder.Entity("Zumrah.Api.Models.Message", b =>
                 {
-                    b.HasOne("Zumrah.Api.Models.ChatRoom", null)
-                        .WithMany()
-                        .HasForeignKey("ChatRoomId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Zumrah.Api.Models.Admin", null)
                         .WithMany()
                         .HasForeignKey("DeletedByAdminId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
+                    b.HasOne("Zumrah.Api.Models.ChatRoom", null)
+                        .WithMany()
+                        .HasForeignKey("UniversityId", "ChatRoomId")
+                        .HasPrincipalKey("UniversityId", "ChatRoomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Zumrah.Api.Models.Student", "Student")
                         .WithMany()
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("UniversityId", "StudentId")
+                        .HasPrincipalKey("UniversityId", "StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -697,7 +869,8 @@ namespace Zumrah.Api.Data.Migrations
                 {
                     b.HasOne("Zumrah.Api.Models.Major", "Major")
                         .WithMany()
-                        .HasForeignKey("MajorId")
+                        .HasForeignKey("UniversityId", "MajorId")
+                        .HasPrincipalKey("UniversityId", "MajorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -706,20 +879,22 @@ namespace Zumrah.Api.Data.Migrations
 
             modelBuilder.Entity("Zumrah.Api.Models.Report", b =>
                 {
-                    b.HasOne("Zumrah.Api.Models.Message", "Message")
-                        .WithMany()
-                        .HasForeignKey("MessageId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Zumrah.Api.Models.Admin", null)
                         .WithMany()
                         .HasForeignKey("ReviewedByAdminId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
+                    b.HasOne("Zumrah.Api.Models.Message", "Message")
+                        .WithMany()
+                        .HasForeignKey("UniversityId", "MessageId")
+                        .HasPrincipalKey("UniversityId", "MessageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Zumrah.Api.Models.Student", "ReportedByStudent")
                         .WithMany()
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("UniversityId", "StudentId")
+                        .HasPrincipalKey("UniversityId", "StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -730,13 +905,31 @@ namespace Zumrah.Api.Data.Migrations
 
             modelBuilder.Entity("Zumrah.Api.Models.Student", b =>
                 {
+                    b.HasOne("Zumrah.Api.Models.University", "University")
+                        .WithMany()
+                        .HasForeignKey("UniversityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Zumrah.Api.Models.Major", "Major")
                         .WithMany()
-                        .HasForeignKey("MajorId")
+                        .HasForeignKey("UniversityId", "MajorId")
+                        .HasPrincipalKey("UniversityId", "MajorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Major");
+
+                    b.Navigation("University");
+                });
+
+            modelBuilder.Entity("Zumrah.Api.Models.UniversityEmailDomain", b =>
+                {
+                    b.HasOne("Zumrah.Api.Models.University", null)
+                        .WithMany("EmailDomains")
+                        .HasForeignKey("UniversityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Zumrah.Api.Models.College", b =>
@@ -752,6 +945,11 @@ namespace Zumrah.Api.Data.Migrations
             modelBuilder.Entity("Zumrah.Api.Models.Major", b =>
                 {
                     b.Navigation("ChatRoom");
+                });
+
+            modelBuilder.Entity("Zumrah.Api.Models.University", b =>
+                {
+                    b.Navigation("EmailDomains");
                 });
 #pragma warning restore 612, 618
         }

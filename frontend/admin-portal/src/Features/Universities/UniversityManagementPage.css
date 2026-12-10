@@ -1,0 +1,251 @@
+.university-management {
+  color: var(--color-text);
+}
+
+.university-management h1 {
+  font-size: 36px;
+}
+
+.university-toolbar,
+.university-card__heading,
+.university-card__footer,
+.university-summary,
+.university-admin-header,
+.university-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.university-toolbar {
+  align-items: end;
+  margin-block-end: 28px;
+}
+
+.university-toolbar .zumrah-field {
+  flex: 1 1 240px;
+  max-inline-size: 360px;
+}
+
+.university-toolbar > .text {
+  margin: 0;
+  padding-block-end: 13px;
+}
+
+.university-list,
+.university-stats,
+.university-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.university-card,
+.university-summary,
+.university-stat {
+  padding: 20px;
+}
+
+.university-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.university-card__name {
+  flex: 1 1 160px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.university-card__name h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.university-card__name p {
+  margin-block-start: 6px;
+  margin-block-end: 0;
+}
+
+.university-icon {
+  display: grid;
+  inline-size: 48px;
+  block-size: 48px;
+  flex: none;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.university-icon img {
+  inline-size: 32px;
+  block-size: 32px;
+  object-fit: contain;
+}
+
+.university-card__footer {
+  justify-content: space-between;
+  margin-block-start: auto;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--color-neutral-200);
+}
+
+.university-management .zumrah-button > svg {
+  flex: none;
+  stroke-width: 1.75;
+}
+
+.university-details,
+.university-form {
+  display: grid;
+  gap: 16px;
+}
+
+.university-form {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.university-back {
+  justify-self: start;
+}
+
+.university-details .university-section-title {
+  margin-block-start: 12px;
+  font-size: 20px;
+}
+
+.university-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.university-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.university-stat dt {
+  color: var(--color-neutral-600);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.university-stat dd {
+  margin: 4px 0 0;
+  color: var(--color-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.university-admin-header {
+  justify-content: space-between;
+  margin-block: 8px 16px;
+}
+
+.university-admin-table-card {
+  overflow: hidden;
+}
+
+.university-admin-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.university-admin-table :is(th, td) {
+  padding: 20px 24px;
+  border-block-end: 1px solid var(--color-neutral-200);
+}
+
+.university-admin-table th {
+  color: var(--color-neutral-600);
+  background: color-mix(in srgb, var(--color-primary-subtle) 45%, var(--color-background));
+  font-size: 15px;
+}
+
+.university-admin-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.university-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.university-state [role='alert'] {
+  color: var(--color-error);
+}
+
+.university-form-grid {
+  gap: 16px;
+}
+
+.university-form > .text {
+  margin: -8px 0 0;
+}
+
+.university-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-weight: 600;
+}
+
+.university-checkbox input {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--color-primary);
+}
+
+.university-checkbox input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .university-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .university-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .university-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .university-toolbar > .text {
+    padding-block-end: 0;
+  }
+
+  .university-stat {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .university-stat .university-icon {
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 12px;
+  }
+
+  .university-admin-table :is(th, td) {
+    padding: 12px;
+  }
+}

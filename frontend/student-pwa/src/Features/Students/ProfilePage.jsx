@@ -68,7 +68,7 @@ export default function ProfilePage() {
 
         // Load all colleges and their majors.
         try {
-          const allColleges = await getColleges();
+          const allColleges = await getColleges(data.university?.universityId);
 
           if (!active) return;
 
@@ -313,6 +313,18 @@ export default function ProfilePage() {
               <section className="profile-section" aria-labelledby="profile-academic-title">
                 <Heading level={2} id="profile-academic-title">المعلومات الأكاديمية</Heading>
 
+                {student.university && (
+                  <dl className="profile-email profile-university">
+                    <dt>الجامعة</dt>
+                    <dd>
+                      {student.university.logoUrl && (
+                        <img src={student.university.logoUrl} alt="" width="24" height="24" referrerPolicy="no-referrer" />
+                      )}
+                      <span>{student.university.universityName}</span>
+                    </dd>
+                  </dl>
+                )}
+
                 <dl className="profile-email">
                   <dt>البريد الجامعي</dt>
                   <dd><bdi dir="ltr">{student.universityEmail}</bdi></dd>
@@ -322,6 +334,7 @@ export default function ProfilePage() {
                   <SelectField
                     id="profile-college"
                     label="الكلية"
+                    wrapValue
                     placeholder="اختر الكلية"
                     options={collegeOptions}
                     value={collegeId}
@@ -340,6 +353,7 @@ export default function ProfilePage() {
                   <SelectField
                     id="profile-major"
                     label="التخصص"
+                    wrapValue
                     placeholder="اختر التخصص"
                     options={majorOptions}
                     value={majorId}
@@ -350,7 +364,6 @@ export default function ProfilePage() {
                     }}
                   />
                 </div>
-
                 {majorsError && (
                   <p className="profile-feedback profile-feedback--error" role="alert">
                     تعذر تحميل قائمة التخصصات

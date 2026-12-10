@@ -7,8 +7,6 @@ import { API_BASE_URL } from '../../config';
 import {
   INVALID_EMAIL_MESSAGE,
   signupEmailError,
-  UNIVERSITY_EMAIL_PLACEHOLDER,
-  universityForEmail,
 } from './Components/authValidation';
 import './authForm.css';
 import './SignupPage.css';
@@ -46,6 +44,9 @@ function getFieldError(field, values) {
       }
       return '';
 
+    case 'university':
+      return value ? '' : 'يرجى اختيار الجامعة';
+
     case 'college':
       return value ? '' : 'يرجى اختيار الكلية';
 
@@ -61,90 +62,66 @@ export default function SignupPage() {
   const navigate = useNavigate();
 
   const [values, setValues] = useState({
+    university: '',
+    college: '',
+    major: '',
     fullName: '',
     universityEmail: '',
     password: '',
     confirmPassword: '',
-    college: '',
-    major: '',
   });
-  // Colleges and majors from the backend
-  const [collegeData, setCollegeData] = useState([]);
-  const [collegeLoadError, setCollegeLoadError] = useState('');
+  const [catalog, setCatalog] = useState(null);
+  const [collegeResult, setCollegeResult] = useState(null);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  // Fetch colleges and majors from the backend.
   useEffect(() => {
-    async function fetchColleges() {
-      try {
-        const response = await fetch(`${API_BASE_URL}/api/colleges`);
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch colleges');
-        }
-
-        const data = await response.json();
-        const availableColleges = data.colleges.filter((college) => college.majors?.length > 0);
-        setCollegeData(availableColleges);
-
-        if (availableColleges.length === 1) {
-          setValues((previous) => ({ ...previous, college: availableColleges[0].collegeId }));
-        }
-        if (availableColleges.length === 0) {
-          setCollegeLoadError('لا توجد كليات لديها تخصصات متاحة للتسجيل');
-        }
-      } catch (error) {
-        console.error('Error loading colleges:', error);
-        setCollegeLoadError('تعذر تحميل قائمة الكليات والتخصصات');
-      }
-    }
-
-    fetchColleges();
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/universities`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('University catalog unavailable');
+        return response.json();
+      })
+      .then((items) => setCatalog({ items }))
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalog({ items: [], error: 'تعذر تحميل الجامعات' });
+      });
+    return () => controller.abort();
   }, []);
 
-  const university = universityForEmail(values.universityEmail);
+  const selectedId = values.university;
+  useEffect(() => {
+    if (!selectedId) return undefined;
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/universities/${selectedId}/colleges`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('University colleges unavailable');
+        return response.json();
+      })
+      .then(({ colleges }) => {
+        const items = colleges.filter((college) => college.majors?.length);
+        setCollegeResult({ selectedId, items });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setCollegeResult({ selectedId, items: [], error: 'تعذر تحميل كليات الجامعة' });
+        }
+      });
+    return () => controller.abort();
+  }, [selectedId]);
+
+  const university = catalog?.items.find((item) => item.universityId === selectedId);
+  const currentColleges = collegeResult?.selectedId === selectedId ? collegeResult : null;
+  const collegeData = currentColleges?.items || [];
   const majors = collegeData.find((college) => college.collegeId === values.college)?.majors || [];
 
-  // Update input values and reset dependent fields.
   function handleChange(event) {
     const { name, value } = event.target;
-
-    setValues((previous) => {
-      const updated = { ...previous, [name]: value };
-
-      // Commented out for the MVP showcase so changing the email preserves academic selections.
-      // if (name === 'universityEmail') {
-      //   updated.college = '';
-      // }
-      // if (name === 'universityEmail' || name === 'college') {
-      //   updated.major = '';
-      // }
-      if (name === 'college') {
-        updated.major = '';
-      }
-
-      return updated;
-    });
-
-    setErrors((previous) => {
-      const updated = { ...previous, [name]: '' };
-      // Recheck the email during edits only when an error is already visible.
-      if (name === 'universityEmail') {
-        updated.universityEmail = previous.universityEmail ? signupEmailError(value) : '';
-        // Commented out for the MVP showcase so changing the email preserves academic field errors.
-        // updated.college = '';
-      }
-      // Commented out for the MVP showcase so only a college change clears the major error.
-      // if (name === 'universityEmail' || name === 'college') {
-      //   updated.major = '';
-      // }
-      if (name === 'college') {
-        updated.major = '';
-      }
-      return updated;
-    });
-
+    const reset = name === 'university' ? { college: '', major: '' }
+      : name === 'college' ? { major: '' } : {};
+    setValues((previous) => ({ ...previous, ...reset, [name]: value }));
+    setErrors((previous) => ({ ...previous, ...reset, [name]: '' }));
     setMessage('');
   }
 
@@ -181,6 +158,7 @@ export default function SignupPage() {
     }
 
     const universityEmail = values.universityEmail.trim();
+    setSubmitting(true);
     try {
       const response = await fetch(`${API_BASE_URL}/api/auth/student/register`, {
         method: 'POST',
@@ -189,17 +167,23 @@ export default function SignupPage() {
           name: values.fullName.trim(),
           universityEmail,
           password: values.password,
+          universityId: selectedId,
+          collegeId: values.college,
           majorId: values.major,
         }),
       });
 
       if (!response.ok) {
-        const error = response.status === 400 ? await response.json().catch(() => null) : null;
+        const error = await response.json().catch(() => null);
         if (error?.code === 'INVALID_EMAIL') {
           // The response applies to the submitted address, which may have been edited.
           if (form.elements.namedItem('universityEmail').value.trim() === universityEmail) {
-            setErrors((previous) => ({ ...previous, universityEmail: INVALID_EMAIL_MESSAGE }));
+            setErrors((previous) => ({ ...previous, universityEmail: university ? 'استخدم بريدًا تابعًا للجامعة المختارة' : INVALID_EMAIL_MESSAGE }));
           }
+        } else if (error?.code === 'INVALID_UNIVERSITY') {
+          setMessage('الجامعة المختارة غير متاحة للتسجيل حاليًا');
+        } else if (error?.code === 'OTP_COOLDOWN') {
+          setMessage('انتظر دقيقة قبل طلب رمز جديد');
         } else {
           setMessage('تعذر إنشاء الحساب، تأكد من البيانات وحاول مجددًا');
         }
@@ -212,6 +196,8 @@ export default function SignupPage() {
     } catch (error) {
       console.error('Registration failed:', error);
       setMessage('تعذر الاتصال بالخادم، حاول مجددًا');
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -242,6 +228,67 @@ export default function SignupPage() {
           </p>
 
           <form onSubmit={handleSubmit} noValidate>
+            <SelectField
+              id="university"
+              name="university"
+              label="الجامعة"
+              wrapValue
+              placeholder={catalog ? 'اختر الجامعة' : 'جارٍ تحميل الجامعات'}
+              options={(catalog?.items || []).map((item) => ({
+                value: item.universityId,
+                label: item.universityName,
+              }))}
+              value={selectedId}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              disabled={!catalog?.items.length}
+              error={catalog?.error || (catalog && !catalog.items.length ? 'لا توجد جامعات متاحة' : errors.university)}
+            />
+
+            {university?.logoUrl && (
+              <img className="signup-university-logo" src={university.logoUrl} alt=""
+                referrerPolicy="no-referrer" />
+            )}
+
+            <div className="signup-fields-two">
+              <SelectField
+                id="college"
+                name="college"
+                label="الكلية"
+                wrapValue
+                placeholder={!selectedId ? 'اختر الجامعة أولًا' : !currentColleges ? 'جارٍ تحميل الكليات' : 'اختر الكلية'}
+                placeholderDisabled={false}
+                options={collegeData.map((college) => ({
+                  value: college.collegeId,
+                  label: college.collegeName,
+                }))}
+                value={values.college}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                disabled={!collegeData.length}
+                error={currentColleges?.error ||
+                  (currentColleges && !collegeData.length ? 'لا توجد تخصصات متاحة للتسجيل' : errors.college)}
+              />
+
+              <SelectField
+                id="major"
+                name="major"
+                label="التخصص"
+                wrapValue
+                placeholder={values.college ? 'اختر التخصص' : 'اختر الكلية أولًا'}
+                placeholderDisabled={false}
+                options={majors.map((major) => ({
+                  value: major.majorId,
+                  label: major.majorName,
+                }))}
+                value={values.major}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                disabled={!values.college}
+                error={errors.major}
+              />
+            </div>
+
             <InputField
               id="fullName"
               name="fullName"
@@ -262,7 +309,7 @@ export default function SignupPage() {
               inputMode="email"
               autoComplete="email"
               dir="ltr"
-              placeholder={UNIVERSITY_EMAIL_PLACEHOLDER}
+              placeholder={university?.emailDomains?.[0] ? `name@${university.emailDomains[0]}` : 'name@university.edu.sa'}
               value={values.universityEmail}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -297,56 +344,9 @@ export default function SignupPage() {
               />
             </div>
 
-            {university && (
-              <div className="signup-university" aria-live="polite">
-                <span>الجامعة</span>
-                <strong>{university}</strong>
-              </div>
-            )}
-
-            <div className="signup-fields-two">
-              <SelectField
-                id="college"
-                name="college"
-                label="الكلية"
-                placeholder="اختر الكلية"
-                placeholderDisabled={collegeData.length === 1}
-                options={collegeData.map((college) => ({
-                  value: college.collegeId,
-                  label: college.collegeName,
-                }))}
-                value={values.college}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                disabled={
-                  // Commented out for the MVP showcase to allow college selection with a personal email.
-                  // !university
-                  collegeData.length === 0
-                }
-                error={collegeLoadError || errors.college}
-              />
-
-              <SelectField
-                id="major"
-                name="major"
-                label="التخصص"
-                placeholder={values.college ? 'اختر التخصص' : 'اختر الكلية أولًا'}
-                placeholderDisabled={false}
-                options={majors.map((major) => ({
-                  value: major.majorId,
-                  label: major.majorName,
-                }))}
-                value={values.major}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                disabled={!values.college}
-                error={errors.major}
-              />
-            </div>
-
             {/* Reuse the shared Zumrah button */}
             <div className="signup-action">
-              <Button type="submit" fullWidth>إنشاء الحساب</Button>
+              <Button type="submit" fullWidth disabled={submitting || !university}>{submitting ? 'جارٍ الإرسال' : 'إنشاء الحساب'}</Button>
             </div>
 
             <div className="zumrah-field-error auth-form-error" role="alert">

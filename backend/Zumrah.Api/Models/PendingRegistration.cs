@@ -1,7 +1,9 @@
 namespace Zumrah.Api.Models;
 
-public class PendingRegistration
+public class PendingRegistration : IUniversityOwned
 {
+    public Guid UniversityId { get; set; }
+
     public Guid PendingRegistrationId { get; set; }
 
     public string UniversityEmail { get; set; } = string.Empty;

@@ -1,7 +1,9 @@
 namespace Zumrah.Api.Models;
 
-public class Message
+public class Message : IUniversityOwned
 {
+    public Guid UniversityId { get; set; }
+
     public Guid MessageId { get; set; }
 
     public Guid ChatRoomId { get; set; }

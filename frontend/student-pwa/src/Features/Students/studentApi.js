@@ -44,8 +44,8 @@ export async function updateStudentProfile(changes) {
  
 
 // Fetch all colleges and their associated majors.
-export async function getColleges() {
-  const response = await fetch(`${API_BASE_URL}/api/colleges`);
+export async function getColleges(universityId) {
+  const response = await fetch(`${API_BASE_URL}${universityId ? `/api/universities/${universityId}/colleges` : '/api/colleges'}`);
 
   if (!response.ok) {
     throw new Error("Failed to load colleges");

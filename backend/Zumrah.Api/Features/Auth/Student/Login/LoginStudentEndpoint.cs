@@ -25,7 +25,9 @@ public static class LoginStudentEndpoint
         IPasswordHasher<StudentModel> passwordHasher,
         JwtTokenService jwtTokenService)
     {
-        string email = request.UniversityEmail.Trim().ToLowerInvariant();
+        string email = request.UniversityEmail?.Trim().ToLowerInvariant() ?? "";
+        if (email.Length is 0 or > 255 || string.IsNullOrWhiteSpace(request.Password) || request.Password.Length > 100)
+            return Results.Json(new { code = "INVALID_CREDENTIALS", message = "Invalid university email or password." }, statusCode: 401);
 
         // Find student
         var student = await db.Students.SingleOrDefaultAsync(
@@ -45,11 +47,19 @@ public static class LoginStudentEndpoint
             }, statusCode: 401);
         }
 
+        var university = await db.Universities.AsNoTracking()
+            .SingleOrDefaultAsync(item => item.UniversityId == student.UniversityId && item.IsActive);
+        if (university is null)
+            return Results.Json(new { code = "UNIVERSITY_INACTIVE", message = "Your university is inactive." }, statusCode: 403);
+
         // Get student's major, college, and chat room
         var major = await db.Majors
             .Include(m => m.College)
             .Include(m => m.ChatRoom)
             .SingleAsync(m => m.MajorId == student.MajorId);
+
+        if (major.ChatRoom is null)
+            return Results.Json(new { code = "MAJOR_CHAT_ROOM_MISSING", message = "The selected major is not ready." }, statusCode: 503);
 
         // Generate JWT
         string token = jwtTokenService.CreateToken(
@@ -65,6 +75,7 @@ public static class LoginStudentEndpoint
                 StudentId = student.StudentId,
                 Name = student.Name,
                 UniversityEmail = student.UniversityEmail,
+                University = StudentUniversityResponse.From(university),
 
                 College = new CollegeResponse
                 {
@@ -78,7 +89,7 @@ public static class LoginStudentEndpoint
                     MajorName = major.MajorName
                 },
 
-                MajorChatRoomId = major.ChatRoom!.ChatRoomId
+                MajorChatRoomId = major.ChatRoom.ChatRoomId
             }
         };
 

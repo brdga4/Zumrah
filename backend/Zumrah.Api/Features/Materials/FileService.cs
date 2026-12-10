@@ -93,11 +93,12 @@ public class FileService
 
         // Generate unique file ID and blob path
         var fileId = Guid.NewGuid();
-        var blobPath = $"courses/{courseId:D}/{fileId:D}.pdf";
+        var blobPath = $"universities/{_db.UniversityScope!.Value:D}/courses/{courseId:D}/{fileId:D}.pdf";
 
         // Create database entity
         var courseFile = new CourseFile
         {
+            UniversityId = _db.UniversityScope!.Value,
             FileId = fileId,
             CourseId = courseId,
             UploadedByStudentId = studentId,

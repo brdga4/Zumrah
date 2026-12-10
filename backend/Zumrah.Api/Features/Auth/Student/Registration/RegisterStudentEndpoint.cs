@@ -1,21 +1,16 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Resend;
-using System.Text.RegularExpressions;
 using Zumrah.Api.Data;
 using Zumrah.Api.Features.Auth;
 using Zumrah.Api.Features.Auth.Student.Registration.DTOs;
 using Zumrah.Api.Models;
+using Zumrah.Api.Features.Universities;
 using StudentModel = Zumrah.Api.Models.Student;
 
 namespace Zumrah.Api.Features.Auth.Student.Registration;
 
 public static class RegisterStudentEndpoint
 {
-    // Commented out for the MVP showcase to allow personal email addresses.
-    // private const string _EmailPattern = @"^[0-9]{9}@student\.ksu\.edu\.sa$";
-    private const string _ShowcaseEmailPattern = @"^[^\s@]+@[^\s@]+\.[^\s@]+$";
-
     public static IEndpointRouteBuilder MapRegisterStudentEndpoints(
         this IEndpointRouteBuilder app)
     {
@@ -33,7 +28,11 @@ public static class RegisterStudentEndpoint
         ZumrahDbContext db,
         OtpService otpService,
         IPasswordHasher<StudentModel> passwordHasher,
-        IResend resend)
+        RegistrationEmailSender sender,
+        UniversityManagementService universities,
+        IConfiguration configuration,
+        IWebHostEnvironment environment,
+        CancellationToken cancellation)
     {
         // Name validation
         string? name = request.Name?.Trim();
@@ -49,19 +48,19 @@ public static class RegisterStudentEndpoint
 
         string email = (request.UniversityEmail ?? "").Trim().ToLowerInvariant();
 
-        // Commented out for the MVP showcase to check email format without requiring a KSU student address.
-        // if (!Regex.IsMatch(email, _EmailPattern))
-        if (email.Length > 255 || !Regex.IsMatch(email, _ShowcaseEmailPattern))
-        {
-            return Results.BadRequest(new
-            {
-                code = "INVALID_EMAIL",
-                // Commented out for the MVP showcase because personal emails are allowed.
-                // message = "A valid KSU student email is required."
-                message = "A valid email address is required."
-            });
-        }
+        // The pre-multi-university client only served King Saud University.
+        var universityId = request.UniversityId ?? University.KingSaudId;
+        if (!await UniversityAccess.IsActiveAsync(db, universityId, cancellation))
+            return InvalidRegistration("INVALID_UNIVERSITY", "The selected university is not accepting registrations.");
 
+        var allowPersonal = AllowsPersonalEmail(configuration, environment);
+        if (!await universities.IsEmailAllowedAsync(email, universityId, allowPersonal, cancellation))
+            return InvalidRegistration("INVALID_EMAIL", "Use an email address for the selected university.");
+
+        if (!await db.Majors.AnyAsync(major => major.MajorId == request.MajorId &&
+                major.UniversityId == universityId && (request.CollegeId == null || major.CollegeId == request.CollegeId), cancellation) ||
+            (request.UniversityId.HasValue && !request.CollegeId.HasValue))
+            return InvalidRegistration("INVALID_MAJOR", "Select a major in the selected college and university.");
 
         if (string.IsNullOrWhiteSpace(request.Password) ||
             request.Password.Length < 8 ||
@@ -87,15 +86,6 @@ public static class RegisterStudentEndpoint
         }
 
 
-        if (!await db.Majors.AnyAsync(m => m.MajorId == request.MajorId))
-        {
-            return Results.BadRequest(new
-            {
-                code = "INVALID_MAJOR",
-                message = "The selected major does not exist."
-            });
-        }
-
         // Checks for pending registrations
         var pendingReg = await db.PendingRegistrations.SingleOrDefaultAsync(p => p.UniversityEmail == email);
 
@@ -114,6 +104,7 @@ public static class RegisterStudentEndpoint
             pendingReg = new PendingRegistration
             {
                 PendingRegistrationId = Guid.NewGuid(),
+                UniversityId = universityId,
                 UniversityEmail = email,
                 CreatedAt = now
             };
@@ -129,6 +120,7 @@ public static class RegisterStudentEndpoint
         pendingReg.UniversityEmail = email;
         pendingReg.PasswordHash = passwordHasher.HashPassword(new StudentModel(), request.Password);
         pendingReg.MajorId = request.MajorId;
+        pendingReg.UniversityId = universityId;
 
         pendingReg.OtpHash = otpService.HashCode(
             pendingReg.PendingRegistrationId, email, otp);
@@ -137,21 +129,20 @@ public static class RegisterStudentEndpoint
         pendingReg.FailedAttempts = 0;
         pendingReg.LastOtpSentAt = now;
 
-        await db.SaveChangesAsync();
-
-        // Sends the new OTP
-        var message = new EmailMessage
+        try
         {
-            From = "Zumrah <verify@zumrah.tech>",
-            Subject = "Your Zumrah verification code",
-            TextBody = $"Your verification code is {otp}. It expires in 10 minutes."
-        };
+            await db.SaveChangesAsync(cancellation);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Results.Conflict(new { code = "REGISTRATION_CHANGED", message = "Try the latest verification code or resend it." });
+        }
+        catch (DbUpdateException exception) when (exception.InnerException is MySql.Data.MySqlClient.MySqlException { Number: 1062 })
+        {
+            return Results.Conflict(new { code = "REGISTRATION_CHANGED", message = "Try the latest verification code or resend it." });
+        }
 
-        message.To.Add(email);
-
-        var response = await resend.EmailSendAsync(message);
-
-        if (!response.Success)
+        if (!await sender.SendAsync(email, otp, cancellation))
         {
             pendingReg.LastOtpSentAt = now.AddSeconds(-60);
 
@@ -176,11 +167,23 @@ public static class RegisterStudentEndpoint
         VerifyEmailRequest request,
         ZumrahDbContext db,
         OtpService otpService,
-        JwtTokenService jwtTokenService)
+        JwtTokenService jwtTokenService,
+        UniversityManagementService universities,
+        IConfiguration configuration,
+        IWebHostEnvironment environment,
+        CancellationToken cancellation)
     {
-        string email = request.UniversityEmail.Trim().ToLowerInvariant();
+        string email = (request.UniversityEmail ?? "").Trim().ToLowerInvariant();
 
-        var pending = await db.PendingRegistrations.SingleAsync(p => p.UniversityEmail == email);
+        var pending = await db.PendingRegistrations.SingleOrDefaultAsync(p => p.UniversityEmail == email, cancellation);
+        if (pending is null)
+            return InvalidRegistration("INVALID_OTP", "Invalid or expired verification code.");
+
+        var university = await universities.FindAsync(pending.UniversityId, true, cancellation);
+        if (university is null ||
+            !await universities.IsEmailAllowedAsync(email, pending.UniversityId,
+                AllowsPersonalEmail(configuration, environment), cancellation))
+            return InvalidRegistration("INVALID_UNIVERSITY", "This university or email is no longer eligible.");
 
         if (pending.FailedAttempts >= 5)
         {
@@ -210,7 +213,14 @@ public static class RegisterStudentEndpoint
         {
             pending.FailedAttempts++;
 
-            await db.SaveChangesAsync();
+            try
+            {
+                await db.SaveChangesAsync(cancellation);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Results.Conflict(new { code = "REGISTRATION_CHANGED", message = "Retry with the latest verification code." });
+            }
 
             return Results.BadRequest(new
             {
@@ -238,6 +248,7 @@ public static class RegisterStudentEndpoint
         var student = new StudentModel
         {
             StudentId = Guid.NewGuid(),
+            UniversityId = university.UniversityId,
             UniversityEmail = pending.UniversityEmail,
             Name = pending.Name,
             PasswordHash = pending.PasswordHash,
@@ -248,7 +259,18 @@ public static class RegisterStudentEndpoint
         db.Students.Add(student);
         db.PendingRegistrations.Remove(pending);
 
-        await db.SaveChangesAsync();
+        try
+        {
+            await db.SaveChangesAsync(cancellation);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Results.Conflict(new { code = "REGISTRATION_CHANGED", message = "Retry with the latest verification code." });
+        }
+        catch (DbUpdateException exception) when (exception.InnerException is MySql.Data.MySqlClient.MySqlException { Number: 1062 })
+        {
+            return Results.Conflict(new { code = "EMAIL_ALREADY_REGISTERED", message = "This email is already registered." });
+        }
 
         // Generates JWT
         string token = jwtTokenService.CreateToken(
@@ -264,6 +286,7 @@ public static class RegisterStudentEndpoint
                 StudentId = student.StudentId,
                 Name = student.Name,
                 UniversityEmail = student.UniversityEmail,
+                University = StudentUniversityResponse.From(university),
 
                 College = new CollegeResponse
                 {
@@ -283,4 +306,9 @@ public static class RegisterStudentEndpoint
 
         return Results.Json(response, statusCode: 201);
     }
+    private static bool AllowsPersonalEmail(IConfiguration configuration, IWebHostEnvironment environment) =>
+        (environment.IsDevelopment() || environment.IsEnvironment("Demo")) &&
+        configuration.GetValue<bool>("Registration:AllowPersonalEmail");
+
+    private static IResult InvalidRegistration(string code, string message) => Results.BadRequest(new { code, message });
 }

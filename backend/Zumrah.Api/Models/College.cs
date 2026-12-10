@@ -1,7 +1,9 @@
 namespace Zumrah.Api.Models;
 
-public class College
+public class College : IUniversityOwned
 {
+    public Guid UniversityId { get; set; }
+
     public Guid CollegeId { get; set; }
 
     public ICollection<Major> Majors { get; set; } = [];

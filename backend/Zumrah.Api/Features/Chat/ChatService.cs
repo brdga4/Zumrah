@@ -23,7 +23,9 @@ public class ChatService
         var room = await _db.ChatRooms
             .AsNoTracking()
             .FirstOrDefaultAsync(
-                r => r.ChatRoomId == chatRoomId,
+                r => r.ChatRoomId == chatRoomId && _db.Students.Any(student =>
+                    student.StudentId == studentId && student.UniversityId == r.UniversityId &&
+                    student.University.IsActive),
                 cancellationToken);
 
         if (room is null)
@@ -79,6 +81,21 @@ public class ChatService
     }
 
 
+    public async Task<HashSet<Guid>> GetEligibleRoomRecipientsAsync(
+        Guid roomId, Guid[] candidateStudentIds, CancellationToken cancellation)
+    {
+        var eligible = await _db.Students.Where(student =>
+            candidateStudentIds.Contains(student.StudentId) && student.University.IsActive &&
+            _db.ChatRooms.Any(room => room.ChatRoomId == roomId && room.IsActive &&
+                room.UniversityId == student.UniversityId &&
+                ((room.RoomType == RoomType.MAJOR && room.MajorId == student.MajorId) ||
+                 (room.RoomType == RoomType.COURSE && _db.Enrollments.Any(enrollment =>
+                    enrollment.StudentId == student.StudentId && enrollment.CourseId == room.CourseId)))))
+            .Select(student => student.StudentId)
+            .ToListAsync(cancellation);
+        return eligible.ToHashSet();
+    }
+
     public async Task<(Message? Message, string? StudentName, string? Error)> SendMessageAsync(
         Guid studentId,
         Guid chatRoomId,
@@ -120,6 +137,7 @@ public class ChatService
         // Creates the message
         var message = new Message
         {
+            UniversityId = roomResult.Room!.UniversityId,
             MessageId = Guid.NewGuid(),
             ChatRoomId = chatRoomId,
             StudentId = studentId,

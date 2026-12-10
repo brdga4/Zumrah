@@ -8,13 +8,19 @@ public class AdminConfiguration : IEntityTypeConfiguration<Admin>
 {
     public void Configure(EntityTypeBuilder<Admin> builder)
     {
-        builder.ToTable("admin");
+        builder.ToTable("admin", table => table.HasCheckConstraint("chk_admin_scope",
+            "(is_super_admin = 1 AND university_id IS NULL) OR (is_super_admin = 0 AND university_id IS NOT NULL)"));
 
         builder.HasKey(admin => admin.AdminId);
 
         builder.Property(admin => admin.AdminId)
             .HasColumnName("admin_id")
             .HasColumnType("char(36)");
+
+        builder.Property(admin => admin.UniversityId).HasColumnName("university_id").HasColumnType("char(36)");
+        builder.Property(admin => admin.IsSuperAdmin).HasColumnName("is_super_admin");
+        builder.HasOne<University>().WithMany().HasForeignKey(admin => admin.UniversityId)
+            .OnDelete(DeleteBehavior.ClientNoAction);
 
         builder.Property(admin => admin.Username)
             .HasColumnName("username")

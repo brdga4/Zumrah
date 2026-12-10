@@ -73,6 +73,7 @@ public class ReportService
         // Creates the report
         var report = new Report
         {
+            UniversityId = _db.UniversityScope!.Value,
             ReportId = Guid.NewGuid(),
             MessageId = messageId,
             StudentId = studentId,

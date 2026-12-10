@@ -8,5 +8,9 @@ public class RegisterStudentRequest
 
     public string Password { get; set; } = string.Empty;
 
+    public Guid? UniversityId { get; set; }
+
+    public Guid? CollegeId { get; set; }
+
     public Guid MajorId { get; set; }
 }

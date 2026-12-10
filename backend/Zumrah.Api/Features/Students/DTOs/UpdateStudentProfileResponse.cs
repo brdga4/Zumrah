@@ -8,6 +8,8 @@ public class UpdateStudentProfileResponse
     public string Name { get; set; } = string.Empty;
     public string UniversityEmail { get; set; } = string.Empty;
 
+    public StudentUniversityResponse University { get; set; } = null!;
+
     public CollegeResponse College { get; set; } = new();
     public MajorResponse Major { get; set; } = new();
 

@@ -11,7 +11,8 @@
   font-weight: 600;
 }
 
-.zumrah-field > :is(input, select) {
+.zumrah-field > :is(input, select),
+.zumrah-select-wrap > select {
   box-sizing: border-box;
   height: 49px;
   width: 100%;
@@ -30,18 +31,21 @@
   color: var(--color-neutral-600);
 }
 
-.zumrah-field > :is(input, select):focus {
+.zumrah-field > :is(input, select):focus,
+.zumrah-select-wrap > select:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 9.02%, transparent);
 }
 
-.zumrah-field > :is(input, select):disabled {
+.zumrah-field > :is(input, select):disabled,
+.zumrah-select-wrap > select:disabled {
   background: color-mix(in srgb, var(--color-neutral-200) 32%, var(--color-background));
   color: var(--color-neutral-600);
   cursor: not-allowed;
 }
 
-.zumrah-field > :is(input, select)[aria-invalid="true"] {
+.zumrah-field > :is(input, select)[aria-invalid="true"],
+.zumrah-select-wrap > select[aria-invalid="true"] {
   border-color: var(--color-error);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-error) 9.4%, transparent);
 }
@@ -56,4 +60,52 @@
 
 .zumrah-field-error:empty {
   display: none;
+}
+
+/* Keep the native select accessible while wrapping its selected label. */
+.zumrah-select-wrap {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.zumrah-select-wrap > select,
+.zumrah-select-wrap__value {
+  grid-area: 1 / 1;
+}
+
+.zumrah-select-wrap > select,
+.zumrah-select-wrap > select:disabled {
+  appearance: none;
+  min-block-size: 49px;
+  height: auto;
+  color: transparent;
+}
+
+.zumrah-select-wrap > select option {
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+.zumrah-select-wrap__value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 0;
+  padding: 10px 14px;
+  pointer-events: none;
+  color: var(--color-text);
+  font: 400 13px/1.5 var(--sans);
+}
+
+.zumrah-select-wrap__value span {
+  overflow-wrap: anywhere;
+}
+
+.zumrah-select-wrap__value svg {
+  flex: none;
+}
+
+.zumrah-select-wrap > select:disabled + .zumrah-select-wrap__value {
+  color: var(--color-neutral-600);
 }

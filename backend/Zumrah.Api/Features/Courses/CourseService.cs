@@ -118,6 +118,7 @@ public class CourseService
         // Creates the new enrollment
         var enrollment = new Enrollment
         {
+            UniversityId = student.UniversityId,
             EnrollmentId = Guid.NewGuid(),
             StudentId = studentId,
             CourseId = courseId,
@@ -127,9 +128,14 @@ public class CourseService
 
         // Adds the enrollment to EF Core's change tracker
         _db.Enrollments.Add(enrollment);
-
-        // Saves the enrollment to MySQL
-        await _db.SaveChangesAsync();
+        try
+        {
+            await _db.SaveChangesAsync();
+        }
+        catch (DbUpdateException exception) when (exception.InnerException is MySql.Data.MySqlClient.MySqlException { Number: 1062 })
+        {
+            return (null, "ALREADY_ENROLLED");
+        }
 
         return (enrollment, null);
     }

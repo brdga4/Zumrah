@@ -71,6 +71,22 @@
   overflow-wrap: anywhere;
 }
 
+.profile-university dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-university dd img {
+  flex: none;
+  object-fit: contain;
+}
+
+.profile-university dd span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 .profile-academic-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

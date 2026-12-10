@@ -11,13 +11,16 @@ public class AdminModerationService
 {
     private readonly ZumrahDbContext _db;
     private readonly IHubContext<ChatHub> _hubContext;
+    private readonly ChatService _chatService;
 
     public AdminModerationService(
         ZumrahDbContext db,
-        IHubContext<ChatHub> hubContext)
+        IHubContext<ChatHub> hubContext,
+        ChatService chatService)
     {
         _db = db;
         _hubContext = hubContext;
+        _chatService = chatService;
     }
 
     public async Task<GetAdminReportsResponse> GetReportsAsync(
@@ -145,6 +148,7 @@ public class AdminModerationService
         await using var transaction = await _db.Database.BeginTransactionAsync(
             cancellationToken);
 
+        var universityScope = _db.UniversityScope?.ToString("D");
         var affectedRows = await _db.Database.ExecuteSqlInterpolatedAsync(
             $"""
         UPDATE report
@@ -152,6 +156,7 @@ public class AdminModerationService
             reviewed_by_admin_id = {adminId.ToString("D")},
             reviewed_at = {reviewedAt}
         WHERE report_id = {reportId.ToString("D")}
+          AND ({universityScope} IS NULL OR university_id = {universityScope})
           AND status = 'PENDING'
         """,
             cancellationToken);
@@ -198,6 +203,7 @@ public class AdminModerationService
                 SELECT message_id
                 FROM report
                 WHERE report_id = {reportId.ToString("D")}
+                    AND ({universityScope} IS NULL OR university_id = {universityScope})
             )
               AND is_deleted = 0
             """,
@@ -219,9 +225,8 @@ public class AdminModerationService
         {
             try
             {
-                await _hubContext.Clients
-                    .Group(removedChatRoomId.Value.ToString("D"))
-                    .SendAsync("MessageRemoved", new
+                await ChatHub.BroadcastRoomEventAsync(
+                    _chatService, _hubContext.Clients, removedChatRoomId.Value, "MessageRemoved", new
                     {
                         messageId = removedMessageId.Value,
                         chatRoomId = removedChatRoomId.Value

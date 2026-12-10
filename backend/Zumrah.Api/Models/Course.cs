@@ -1,7 +1,9 @@
 namespace Zumrah.Api.Models;
 
-public class Course
+public class Course : IUniversityOwned
 {
+    public Guid UniversityId { get; set; }
+
     public Guid CourseId { get; set; }
 
     public string CourseCode { get; set; } = string.Empty;

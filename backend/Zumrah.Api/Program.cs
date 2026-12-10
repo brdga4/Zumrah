@@ -4,39 +4,47 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Identity;
 using Resend;
 using Azure.Identity;
-using Azure.Core;
+using Azure.Storage.Blobs;
 using Microsoft.Extensions.Azure;
 using Zumrah.Api.Features.Chat;
 using Zumrah.Api.Models;
 using Zumrah.Api.Data;
 using Zumrah.Api.Features.Auth;
+using Zumrah.Api.Features.Auth.Student.Registration;
 using Zumrah.Api.Features;
 using Zumrah.Api.Features.Students;
 using Zumrah.Api.Features.Courses;
 using Zumrah.Api.Features.Academics;
 using Zumrah.Api.Features.Materials;
 using Zumrah.Api.Features.Moderation;
+using Zumrah.Api.Features.Universities;
 
 
-var builder = WebApplication.CreateBuilder(args);
+var provisionSuperAdmin = args.Contains(SuperAdminProvisioning.Command, StringComparer.Ordinal);
+if (provisionSuperAdmin && args.Length != 1)
+    throw new ArgumentException("Run the provisioning command on its own and supply configuration through the environment.");
 
-// Database connection
-var connectionString = builder.Configuration
-    .GetConnectionString("ProdConnection") ?? throw new InvalidOperationException(
-        "Database connection string is missing."
-    );
+var builder = WebApplication.CreateBuilder(provisionSuperAdmin ? [] : args);
 
-builder.Services.AddDbContext<ZumrahDbContext>(options =>
-    options.UseMySQL(connectionString));
+// Non-production hosts use a separate, loopback-only connection.
+var production = builder.Environment.IsProduction();
+// SignalR bearer tokens can be in the query string during negotiation.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+var connectionString = builder.Configuration.GetConnectionString(production ? "ProdConnection" : "LocalConnection")
+    ?? throw new InvalidOperationException("Database connection string is missing.");
 
+if (!production)
+    connectionString = LocalConnection.RequireLoopback(connectionString);
 
-// Resend configuration
-builder.Services.AddResend(options =>
-{
-    options.ApiToken = builder.Configuration["Resend:ApiKey"] ?? throw new InvalidOperationException(
-            "Resend API key is missing."
-        );
-});
+builder.Services.AddDbContext<ZumrahDbContext>(options => options.UseMySQL(connectionString));
+
+if (production)
+    builder.Services.AddResend(options =>
+    {
+        options.ApiToken = builder.Configuration["Resend:ApiKey"]
+            ?? throw new InvalidOperationException("Resend API key is missing.");
+    });
+builder.Services.AddScoped<RegistrationEmailSender>();
 
 // JWT configuration
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? throw new InvalidOperationException(
@@ -87,6 +95,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
         options.Events = new JwtBearerEvents
         {
+            OnTokenValidated = UniversityAccess.ValidateTokenAsync,
             OnMessageReceived = context =>
             {
                 var accessToken =
@@ -107,26 +116,31 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 // Authorization policies
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("Student", policy =>
-        policy.RequireRole("Student"))
+        policy.RequireRole(UniversityAccess.Student))
     .AddPolicy("Admin", policy =>
-        policy.RequireRole("Admin"));
+        policy.RequireRole(UniversityAccess.UniversityAdmin, UniversityAccess.SuperAdmin))
+    .AddPolicy("SuperAdmin", policy => policy.RequireRole(UniversityAccess.SuperAdmin))
+    .AddPolicy("UniversityMember", policy =>
+        policy.RequireRole(UniversityAccess.Student, UniversityAccess.UniversityAdmin, UniversityAccess.SuperAdmin));
 
 
-// Azure Blob Storage configuration
-var storageAccountName = builder.Configuration["BlobStorage:AccountName"]
-    ?? throw new InvalidOperationException("Blob storage account name is missing.");
-
-builder.Services.AddAzureClients(clientBuilder =>
+// Local hosts call the loopback Azurite emulator only.
+if (production)
 {
-    clientBuilder.AddBlobServiceClient(
-        new Uri($"https://{storageAccountName}.blob.core.windows.net"));
-
-    TokenCredential credential = builder.Environment.IsDevelopment()
-        ? new AzureCliCredential()
-        : new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned);
-
-    clientBuilder.UseCredential(credential);
-});
+    var storageAccountName = builder.Configuration["BlobStorage:AccountName"]
+        ?? throw new InvalidOperationException("Blob storage account name is missing.");
+    builder.Services.AddAzureClients(clientBuilder =>
+    {
+        clientBuilder.AddBlobServiceClient(new Uri($"https://{storageAccountName}.blob.core.windows.net"));
+        clientBuilder.UseCredential(new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned));
+    });
+}
+else
+{
+    // Azurite 3.35 supports this service version. The SDK default targets a newer Azure API.
+    var emulatorOptions = new BlobClientOptions(BlobClientOptions.ServiceVersion.V2025_07_05);
+    builder.Services.AddSingleton(new BlobServiceClient("UseDevelopmentStorage=true", emulatorOptions));
+}
 
 // Cors policies
 builder.Services.AddCors(options =>
@@ -172,16 +186,24 @@ builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 
 builder.Services.AddScoped<StudentService>();
 builder.Services.AddScoped<AcademicManagementService>();
+builder.Services.AddScoped<UniversityManagementService>();
 builder.Services.AddScoped<CourseService>();
 builder.Services.AddScoped<FileService>();
 builder.Services.AddScoped<AdminFileReviewService>();
 
 var app = builder.Build();
 
+if (provisionSuperAdmin)
+{
+    await SuperAdminProvisioning.RunAsync(app);
+    return;
+}
+
 app.UseCors("ZumrahFrontends");
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.Use(UniversityAccess.ScopeAdminRequestAsync);
 
 app.MapAllEndpoints();
 

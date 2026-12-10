@@ -167,6 +167,7 @@ public class AdminFileReviewService
 
         var reviewedAt = DateTime.UtcNow;
 
+        var universityScope = _db.UniversityScope?.ToString("D");
         var affectedRows = await _db.Database.ExecuteSqlInterpolatedAsync(
             $"""
         UPDATE course_file
@@ -174,6 +175,7 @@ public class AdminFileReviewService
             reviewed_by_admin_id = {adminId.ToString("D")},
             reviewed_at = {reviewedAt}
         WHERE file_id = {fileId.ToString("D")}
+          AND ({universityScope} IS NULL OR university_id = {universityScope})
           AND status = 'PENDING'
         """,
             cancellationToken);

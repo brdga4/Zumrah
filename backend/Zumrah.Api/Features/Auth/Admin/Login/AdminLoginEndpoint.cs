@@ -59,7 +59,7 @@ public static class AdminLoginEndpoint
 
         // Generate admin JWT
         string token = jwtTokenService.CreateToken(
-            admin.AdminId, "Admin");
+            admin.AdminId, admin.IsSuperAdmin ? UniversityAccess.SuperAdmin : UniversityAccess.UniversityAdmin);
 
         // Return login response
         var response = new AdminLoginResponse
@@ -69,6 +69,9 @@ public static class AdminLoginEndpoint
             {
                 AdminId = admin.AdminId,
                 Username = admin.Username,
+                UniversityId = admin.UniversityId,
+                DefaultUniversityId = admin.UniversityId ?? Zumrah.Api.Models.University.KingSaudId,
+                IsSuperAdmin = admin.IsSuperAdmin,
                 Email = admin.Email
             }
         };

@@ -5,8 +5,13 @@ namespace Zumrah.Api.Features.Chat;
 
 public class ChatHub : Hub
 {
-    // Maps each active SignalR connection to its authenticated student.
-    private static readonly ConcurrentDictionary<string, Guid> ConnectedStudents = new();
+    private sealed class StudentConnection(Guid studentId)
+    {
+        public Guid StudentId { get; } = studentId;
+        public ConcurrentDictionary<Guid, byte> Rooms { get; } = new();
+    }
+
+    private static readonly ConcurrentDictionary<string, StudentConnection> ConnectedStudents = new();
 
     private readonly ChatService _chatService;
 
@@ -19,7 +24,7 @@ public class ChatHub : Hub
     {
         if (Guid.TryParse(Context.User?.FindFirst("sub")?.Value, out Guid studentId))
         {
-            ConnectedStudents[Context.ConnectionId] = studentId;
+            ConnectedStudents[Context.ConnectionId] = new StudentConnection(studentId);
         }
 
         await base.OnConnectedAsync();
@@ -37,24 +42,37 @@ public class ChatHub : Hub
         Guid studentId,
         IEnumerable<Guid> chatRoomIds)
     {
-        var connectionIds = ConnectedStudents
-            .Where(entry => entry.Value == studentId)
-            .Select(entry => entry.Key)
-            .ToArray();
-
-        foreach (var roomId in chatRoomIds.Distinct())
+        foreach (var (connectionId, connection) in ConnectedStudents)
         {
-            var groupName = roomId.ToString("D");
+            if (connection.StudentId != studentId)
+                continue;
 
-            foreach (var connectionId in connectionIds)
+            foreach (var roomId in chatRoomIds.Distinct())
             {
-                await hubContext.Groups.RemoveFromGroupAsync(connectionId, groupName);
-
-                // For UI update
-                await hubContext.Clients.Client(connectionId)
-                    .SendAsync("ChatAccessRevoked", new { chatRoomId = roomId });
+                if (connection.Rooms.TryRemove(roomId, out _))
+                    await hubContext.Clients.Client(connectionId)
+                        .SendAsync("ChatAccessRevoked", new { chatRoomId = roomId });
             }
         }
+    }
+
+    public static async Task BroadcastRoomEventAsync(
+        ChatService chatService, IHubClients<IClientProxy> clients, Guid roomId, string eventName, object payload,
+        CancellationToken cancellation = default)
+    {
+        var joined = ConnectedStudents.Where(entry => entry.Value.Rooms.ContainsKey(roomId)).ToArray();
+        if (joined.Length == 0)
+            return;
+
+        // Room membership is a subscription. Authorization can change while a socket is connected.
+        var eligible = await chatService.GetEligibleRoomRecipientsAsync(
+            roomId, joined.Select(entry => entry.Value.StudentId).Distinct().ToArray(), cancellation);
+
+        string[] recipients = joined.Where(entry =>
+            eligible.Contains(entry.Value.StudentId) && entry.Value.Rooms.ContainsKey(roomId))
+            .Select(entry => entry.Key).ToArray();
+        if (recipients.Length > 0)
+            await clients.Clients(recipients).SendAsync(eventName, payload, cancellation);
     }
 
     public async Task JoinRoom(Guid chatRoomId)
@@ -73,10 +91,10 @@ public class ChatHub : Hub
             throw new HubException(result.Error);
         }
 
-        // Adds the current connection to the chat room group
-        var groupName = chatRoomId.ToString("D");
+        if (!ConnectedStudents.TryGetValue(Context.ConnectionId, out var connection))
+            throw new HubException("UNAUTHORIZED");
 
-        await Groups.AddToGroupAsync(Context.ConnectionId, groupName, Context.ConnectionAborted);
+        connection.Rooms.TryAdd(chatRoomId, 0);
 
         // Recheck access after joining in case enrollment changed.
         var accessAfterJoin = await _chatService.GetChatRoomAsync(
@@ -84,17 +102,18 @@ public class ChatHub : Hub
 
         if (accessAfterJoin.Error is not null)
         {
-            await Groups.RemoveFromGroupAsync(
-                Context.ConnectionId, groupName, Context.ConnectionAborted);
+            connection.Rooms.TryRemove(chatRoomId, out _);
 
             throw new HubException(accessAfterJoin.Error);
         }
     }
 
-    public async Task LeaveRoom(Guid chatRoomId)
+    public Task LeaveRoom(Guid chatRoomId)
     {
-        // Removes the current connection from the group
-        await Groups.RemoveFromGroupAsync(Context.ConnectionId, chatRoomId.ToString("D"));
+        if (ConnectedStudents.TryGetValue(Context.ConnectionId, out var connection))
+            connection.Rooms.TryRemove(chatRoomId, out _);
+
+        return Task.CompletedTask;
     }
 
     public async Task SendMessage(Guid chatRoomId, string? content)
@@ -143,15 +162,14 @@ public class ChatHub : Hub
         // Broadcasts the saved message to the chat room
         var message = result.Message;
 
-        await Clients.Group(chatRoomId.ToString("D"))
-            .SendAsync("ReceiveMessage", new
-            {
-                messageId = message.MessageId,
-                chatRoomId = message.ChatRoomId,
-                studentId = message.StudentId,
-                studentName = result.StudentName,
-                content = message.Content,
-                sentAt = message.SentAt
-            });
+        await BroadcastRoomEventAsync(_chatService, Clients, chatRoomId, "ReceiveMessage", new
+        {
+            messageId = message.MessageId,
+            chatRoomId = message.ChatRoomId,
+            studentId = message.StudentId,
+            studentName = result.StudentName,
+            content = message.Content,
+            sentAt = message.SentAt
+        });
     }
 }

@@ -12,6 +12,14 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
 
         builder.HasKey(student => student.StudentId);
 
+        builder.Property(student => student.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
+        builder.HasAlternateKey(student => new { student.UniversityId, student.StudentId });
+        builder.HasOne(student => student.University).WithMany()
+            .HasForeignKey(student => student.UniversityId).OnDelete(DeleteBehavior.Restrict);
+
         builder.Property(student => student.StudentId)
             .HasColumnName("student_id")
             .HasColumnType("char(36)");
@@ -46,7 +54,8 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
 
         builder.HasOne(student => student.Major)
             .WithMany()
-            .HasForeignKey(student => student.MajorId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.MajorId })
+            .HasForeignKey(student => new { student.UniversityId, student.MajorId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
     }

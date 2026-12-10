@@ -2,8 +2,10 @@ using Zumrah.Api.Models.Enums;
 
 namespace Zumrah.Api.Models;
 
-public class Report
+public class Report : IUniversityOwned
 {
+    public Guid UniversityId { get; set; }
+
     public Guid ReportId { get; set; }
 
     public Guid MessageId { get; set; }

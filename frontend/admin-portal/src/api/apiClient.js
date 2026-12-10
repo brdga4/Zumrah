@@ -1,5 +1,14 @@
 import { API_BASE_URL } from '../config';
 
+export function withUniversityScope(path) {
+  const scope = sessionStorage.getItem('adminUniversityScope');
+  if (!scope || !path.startsWith('/api/admin/') || path.startsWith('/api/admin/universities')) {
+    return path;
+  }
+
+  return `${path}${path.includes('?') ? '&' : '?'}universityId=${encodeURIComponent(scope)}`;
+}
+
 export async function apiRequest(
   path,
   {
@@ -27,7 +36,7 @@ export async function apiRequest(
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${API_BASE_URL}${withUniversityScope(path)}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -48,4 +57,4 @@ export async function apiRequest(
   }
 
   return data;
-}
+}

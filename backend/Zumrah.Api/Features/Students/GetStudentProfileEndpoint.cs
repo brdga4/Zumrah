@@ -57,6 +57,7 @@ public static class GetStudentProfileEndpoint
             StudentId = student.StudentId,
             Name = student.Name,
             UniversityEmail = student.UniversityEmail,
+            University = StudentUniversityResponse.From(student.University),
 
             College = new CollegeResponse
             {
@@ -136,6 +137,7 @@ public static class GetStudentProfileEndpoint
             StudentId = student.StudentId,
             Name = student.Name,
             UniversityEmail = student.UniversityEmail,
+            University = StudentUniversityResponse.From(student.University),
 
             College = new CollegeResponse
             {

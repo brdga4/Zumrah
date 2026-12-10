@@ -12,6 +12,10 @@ public class EnrollmentConfiguration : IEntityTypeConfiguration<Enrollment>
 
         builder.HasKey(enrollment => enrollment.EnrollmentId);
 
+        builder.Property(enrollment => enrollment.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
         builder.Property(enrollment => enrollment.EnrollmentId)
             .HasColumnName("enrollment_id")
             .HasColumnType("char(36)");
@@ -39,13 +43,15 @@ public class EnrollmentConfiguration : IEntityTypeConfiguration<Enrollment>
 
         builder.HasOne<Student>()
             .WithMany()
-            .HasForeignKey(enrollment => enrollment.StudentId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.StudentId })
+            .HasForeignKey(enrollment => new { enrollment.UniversityId, enrollment.StudentId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(enrollment => enrollment.Course)
             .WithMany()
-            .HasForeignKey(enrollment => enrollment.CourseId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.CourseId })
+            .HasForeignKey(enrollment => new { enrollment.UniversityId, enrollment.CourseId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
     }

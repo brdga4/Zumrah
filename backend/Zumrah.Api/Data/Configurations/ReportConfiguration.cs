@@ -13,6 +13,10 @@ public class ReportConfiguration : IEntityTypeConfiguration<Report>
 
         builder.HasKey(report => report.ReportId);
 
+        builder.Property(report => report.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
         builder.Property(report => report.ReportId)
             .HasColumnName("report_id")
             .HasColumnType("char(36)");
@@ -60,13 +64,15 @@ public class ReportConfiguration : IEntityTypeConfiguration<Report>
 
         builder.HasOne(report => report.Message)
             .WithMany()
-            .HasForeignKey(report => report.MessageId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.MessageId })
+            .HasForeignKey(report => new { report.UniversityId, report.MessageId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(report => report.ReportedByStudent)
             .WithMany()
-            .HasForeignKey(report => report.StudentId)
+            .HasPrincipalKey(owner => new { owner.UniversityId, owner.StudentId })
+            .HasForeignKey(report => new { report.UniversityId, report.StudentId })
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 

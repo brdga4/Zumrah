@@ -12,6 +12,16 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
 
         builder.HasKey(course => course.CourseId);
 
+        builder.Property(course => course.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
+        builder.HasAlternateKey(course => new { course.UniversityId, course.CourseId });
+
+        builder.HasOne<University>().WithMany()
+            .HasForeignKey(course => course.UniversityId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         builder.Property(course => course.CourseId)
             .HasColumnName("course_id")
             .HasColumnType("char(36)");
@@ -43,7 +53,7 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
             .HasColumnName("updated_at")
             .HasColumnType("datetime");
 
-        builder.HasIndex(course => course.CourseCode)
+        builder.HasIndex(course => new { course.UniversityId, course.CourseCode })
             .IsUnique();
 
         builder.HasOne<Admin>()

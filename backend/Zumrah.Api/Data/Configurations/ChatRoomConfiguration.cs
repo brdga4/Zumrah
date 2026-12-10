@@ -25,6 +25,12 @@ public class ChatRoomConfiguration : IEntityTypeConfiguration<ChatRoom>
 
         builder.HasKey(room => room.ChatRoomId);
 
+        builder.Property(room => room.UniversityId)
+            .HasColumnName("university_id")
+            .HasColumnType("char(36)");
+
+        builder.HasAlternateKey(room => new { room.UniversityId, room.ChatRoomId });
+
         builder.Property(room => room.ChatRoomId)
             .HasColumnName("chat_room_id")
             .HasColumnType("char(36)");
@@ -61,12 +67,14 @@ public class ChatRoomConfiguration : IEntityTypeConfiguration<ChatRoom>
 
         builder.HasOne<Course>()
             .WithOne(course => course.ChatRoom)
-            .HasForeignKey<ChatRoom>(room => room.CourseId)
+            .HasPrincipalKey<Course>(owner => new { owner.UniversityId, owner.CourseId })
+            .HasForeignKey<ChatRoom>(room => new { room.UniversityId, room.CourseId })
             .OnDelete(DeleteBehavior.ClientNoAction);
 
         builder.HasOne<Major>()
             .WithOne(major => major.ChatRoom)
-            .HasForeignKey<ChatRoom>(room => room.MajorId)
+            .HasPrincipalKey<Major>(owner => new { owner.UniversityId, owner.MajorId })
+            .HasForeignKey<ChatRoom>(room => new { room.UniversityId, room.MajorId })
             .OnDelete(DeleteBehavior.ClientNoAction);
     }
 }
